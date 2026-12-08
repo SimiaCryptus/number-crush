@@ -1,7 +1,6 @@
 import { themes, defaultTheme, getTheme, applyTheme } from '../../themes.js';
 import { parseOklchToOklab, tweakOklab, oklabToCss } from './oklab.js';
-
-const STORAGE_KEY = 'number-crush-theme';
+import { createThemeSync } from './themeSync.js';
 
 export const TOKEN_MAP = {
   canvas: '--color-canvas',
@@ -12,7 +11,9 @@ export const TOKEN_MAP = {
   border: '--color-border',
   link: '--color-link',
   brand: '--color-brand',
+  brandHover: '--color-brand-hover',
   accent: '--color-accent',
+  onAccent: '--color-on-accent',
   accentAlt: '--color-accent-alt',
   selected: '--color-selected',
   danger: '--color-danger',
@@ -77,14 +78,28 @@ export class ThemePalette {
 export const themePalette = new ThemePalette();
 
 export function initThemePicker({ listEl, dropdownEl, onSelect } = {}) {
-  const saved = localStorage.getItem(STORAGE_KEY) || defaultTheme;
-  const activeId = themes.some((t) => t.id === saved) ? saved : defaultTheme;
-  applyTheme(activeId);
-  themePalette.setTheme(activeId);
-  onSelect?.(activeId);
+  function syncActiveButton(activeId) {
+    if (!listEl) return;
+    for (const el of listEl.querySelectorAll('.theme-option')) {
+      el.classList.toggle('active', el.dataset.themeId === activeId);
+    }
+  }
 
-  if (!listEl) return activeId;
+  const sync = createThemeSync({
+    gameId: 'number-crush',
+    themes,
+    legacyStorageKeys: ['number-crush-theme'],
+    onApply: (themeId, meta) => {
+      applyTheme(themeId);
+      themePalette.setTheme(themeId);
+      syncActiveButton(themeId);
+      onSelect?.(themeId, meta);
+    },
+  });
 
+  if (!listEl) return sync;
+
+  const activeId = sync.getTheme();
   listEl.innerHTML = '';
   for (const t of themes) {
     const btn = document.createElement('button');
@@ -106,13 +121,7 @@ export function initThemePicker({ listEl, dropdownEl, onSelect } = {}) {
     btn.append(chips, label);
 
     btn.addEventListener('click', () => {
-      localStorage.setItem(STORAGE_KEY, t.id);
-      applyTheme(t.id);
-      themePalette.setTheme(t.id);
-      onSelect?.(t.id);
-      for (const el of listEl.querySelectorAll('.theme-option')) {
-        el.classList.toggle('active', el.dataset.themeId === t.id);
-      }
+      sync.select(t.id);
       if (dropdownEl) dropdownEl.open = false;
     });
     listEl.append(btn);
@@ -127,5 +136,5 @@ export function initThemePicker({ listEl, dropdownEl, onSelect } = {}) {
     });
   }
 
-  return activeId;
+  return sync;
 }

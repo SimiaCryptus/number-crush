@@ -29,8 +29,10 @@ window.__numberCrushAudio = audio;
 initThemePicker({
   listEl: themeList,
   dropdownEl: themeDropdown,
-  onSelect: () => {
-    audio.sfx.playUiClick();
+  onSelect: (_themeId, meta) => {
+    if (meta?.source === 'game') {
+      audio.sfx.playUiClick();
+    }
     if (game) game._draw();
   },
 });
