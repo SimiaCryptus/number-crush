@@ -23,7 +23,6 @@
   </head>
   <body>
     <nav class="top-nav">
-      <a href="/" class="home-link">← Home</a>
       <div class="nav-controls">
         <button id="btn-mute" type="button" class="nav-btn" aria-pressed="false">Sound: On</button>
         <button id="btn-audio-drawer" type="button" class="nav-btn" aria-expanded="false">
@@ -49,12 +48,10 @@
         seed="v1"
       ></tartlet-player>
     </section>
-    <header>
-      <h1>NUMBER&nbsp;CRUSH</h1>
-      <div id="rule-desc">&nbsp;</div>
-    </header>
-
     <div id="config-menu">
+      <section class="start-screen">
+        <h1>NUMBER&nbsp;CRUSH</h1>
+      </section>
       <h2>◆ GAME SETUP ◆</h2>
       <form id="config-form">
         <div class="cfg-row">
@@ -106,6 +103,7 @@
     </div>
 
     <div id="game-area" style="display: none">
+      <div id="rule-desc">&nbsp;</div>
       <div id="hud">
         <div class="hud-card">
           <span class="label">Score</span>
