@@ -3,7 +3,7 @@
   "slug": "02-arithmetic-rules",
   "title": "Episode 2 — Constraint Rules Explorer",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-08T14:38:01.620Z",
+  "generatedAt": "2026-12-08T15:28:23.489Z",
   "theme": "synthwave",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 3
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 75.24,
+    "cueCount": 8
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Switching between Product, Strictly Ascending, and Shared Factor rules",
@@ -36,7 +46,7 @@
           "alt": "Shared common factor rule active and scored."
         }
       ],
-      "durationMs": 9285
+      "durationMs": 74858
     }
   ]
 }

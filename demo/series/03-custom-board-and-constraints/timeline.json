@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-custom-board-and-constraints",
+  "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T15:29:40.774Z",
+  "clockOriginEpochMs": 1796743703619,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 70080,
+    "rawVideoDurationMs": 69560
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2489,
+      "durationMs": 2487,
+      "label": "Custom Boards & Straight Lines"
+    },
+    "gameplay": {
+      "startMs": 2489,
+      "endMs": 65264,
+      "durationMs": 62775,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 65264,
+      "endMs": 69633,
+      "durationMs": 4369,
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Custom grid size, negative tiles, suppress zero, and straight-line mode",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 69634,
+        "durationMs": 69700
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Custom Boards & Straight Lines",
+      "startMs": 2,
+      "endMs": 2489,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Custom Boards & Straight Lines",
+        "subtitle": "Configure negative tiles, zero suppression, custom board sizes, and straight-line hex chains.",
+        "commands": [
+          "6×7 Grid",
+          "Values -5..9",
+          "Straight Line"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2487
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2813,
+      "endMs": 9853,
+      "durationMs": 7040,
+      "data": {
+        "cueIndex": 1,
+        "text": "Beyond rules, Number Crush lets you reshape the board geometry, tile value range, and selection constraints.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 10310,
+      "endMs": 18230,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let us build a compact six-by-seven board with larger tiles, a target sum of five, and negative numbers down to minus five.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "cfg-target",
+      "startMs": 11303,
+      "endMs": 11565,
+      "point": {
+        "x": 841,
+        "y": 325,
+        "normX": 0.584,
+        "normY": 0.325
+      },
+      "box": {
+        "x": 801,
+        "y": 306,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.306,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-target"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10310
+      },
+      "id": 4,
+      "durationMs": 262
+    },
+    {
+      "kind": "click",
+      "label": "cfg-target",
+      "startMs": 12579,
+      "endMs": 12795,
+      "point": {
+        "x": 841,
+        "y": 325,
+        "normX": 0.584,
+        "normY": 0.325
+      },
+      "box": {
+        "x": 801,
+        "y": 306,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.306,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-target"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11590
+      },
+      "id": 5,
+      "durationMs": 216
+    },
+    {
+      "kind": "type",
+      "label": "cfg-target",
+      "startMs": 12795,
+      "endMs": 13086,
+      "point": {
+        "x": 841,
+        "y": 325,
+        "normX": 0.584,
+        "normY": 0.325
+      },
+      "box": {
+        "x": 801,
+        "y": 306,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.306,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-target"
+      },
+      "data": {
+        "text": "5"
+      },
+      "id": 6,
+      "durationMs": 291
+    },
+    {
+      "kind": "click",
+      "label": "cfg-cols",
+      "startMs": 14045,
+      "endMs": 14358,
+      "point": {
+        "x": 841,
+        "y": 377,
+        "normX": 0.584,
+        "normY": 0.377
+      },
+      "box": {
+        "x": 801,
+        "y": 358,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.358,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-cols"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13086
+      },
+      "id": 7,
+      "durationMs": 313
+    },
+    {
+      "kind": "click",
+      "label": "cfg-cols",
+      "startMs": 15383,
+      "endMs": 15580,
+      "point": {
+        "x": 841,
+        "y": 377,
+        "normX": 0.584,
+        "normY": 0.377
+      },
+      "box": {
+        "x": 801,
+        "y": 358,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.358,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-cols"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14382
+      },
+      "id": 8,
+      "durationMs": 197
+    },
+    {
+      "kind": "type",
+      "label": "cfg-cols",
+      "startMs": 15580,
+      "endMs": 15863,
+      "point": {
+        "x": 841,
+        "y": 377,
+        "normX": 0.584,
+        "normY": 0.377
+      },
+      "box": {
+        "x": 801,
+        "y": 358,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.358,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-cols"
+      },
+      "data": {
+        "text": "6"
+      },
+      "id": 9,
+      "durationMs": 283
+    },
+    {
+      "kind": "click",
+      "label": "cfg-rows",
+      "startMs": 16816,
+      "endMs": 17140,
+      "point": {
+        "x": 841,
+        "y": 429,
+        "normX": 0.584,
+        "normY": 0.429
+      },
+      "box": {
+        "x": 801,
+        "y": 410,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.41,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-rows"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15863
+      },
+      "id": 10,
+      "durationMs": 324
+    },
+    {
+      "kind": "click",
+      "label": "cfg-rows",
+      "startMs": 18144,
+      "endMs": 18366,
+      "point": {
+        "x": 841,
+        "y": 429,
+        "normX": 0.584,
+        "normY": 0.429
+      },
+      "box": {
+        "x": 801,
+        "y": 410,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.41,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-rows"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17160
+      },
+      "id": 11,
+      "durationMs": 222
+    },
+    {
+      "kind": "type",
+      "label": "cfg-rows",
+      "startMs": 18366,
+      "endMs": 18650,
+      "point": {
+        "x": 841,
+        "y": 429,
+        "normX": 0.584,
+        "normY": 0.429
+      },
+      "box": {
+        "x": 801,
+        "y": 410,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.41,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-rows"
+      },
+      "data": {
+        "text": "7"
+      },
+      "id": 12,
+      "durationMs": 284
+    },
+    {
+      "kind": "click",
+      "label": "cfg-size",
+      "startMs": 19609,
+      "endMs": 19944,
+      "point": {
+        "x": 841,
+        "y": 481,
+        "normX": 0.584,
+        "normY": 0.481
+      },
+      "box": {
+        "x": 801,
+        "y": 462,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.462,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-size"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18650
+      },
+      "id": 13,
+      "durationMs": 335
+    },
+    {
+      "kind": "click",
+      "label": "cfg-size",
+      "startMs": 20962,
+      "endMs": 21161,
+      "point": {
+        "x": 841,
+        "y": 481,
+        "normX": 0.584,
+        "normY": 0.481
+      },
+      "box": {
+        "x": 801,
+        "y": 462,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.462,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-size"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19966
+      },
+      "id": 14,
+      "durationMs": 199
+    },
+    {
+      "kind": "type",
+      "label": "cfg-size",
+      "startMs": 21161,
+      "endMs": 21541,
+      "point": {
+        "x": 841,
+        "y": 481,
+        "normX": 0.584,
+        "normY": 0.481
+      },
+      "box": {
+        "x": 801,
+        "y": 462,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.462,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-size"
+      },
+      "data": {
+        "text": "36"
+      },
+      "id": 15,
+      "durationMs": 380
+    },
+    {
+      "kind": "click",
+      "label": "cfg-val-min",
+      "startMs": 22435,
+      "endMs": 22672,
+      "point": {
+        "x": 841,
+        "y": 533,
+        "normX": 0.584,
+        "normY": 0.533
+      },
+      "box": {
+        "x": 801,
+        "y": 514,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.514,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-val-min"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21541
+      },
+      "id": 16,
+      "durationMs": 237
+    },
+    {
+      "kind": "click",
+      "label": "cfg-val-min",
+      "startMs": 23582,
+      "endMs": 23774,
+      "point": {
+        "x": 841,
+        "y": 533,
+        "normX": 0.584,
+        "normY": 0.533
+      },
+      "box": {
+        "x": 801,
+        "y": 514,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.514,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-val-min"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22696
+      },
+      "id": 17,
+      "durationMs": 192
+    },
+    {
+      "kind": "type",
+      "label": "cfg-val-min",
+      "startMs": 23774,
+      "endMs": 24044,
+      "point": {
+        "x": 841,
+        "y": 533,
+        "normX": 0.584,
+        "normY": 0.533
+      },
+      "box": {
+        "x": 801,
+        "y": 514,
+        "width": 80,
+        "height": 38,
+        "normX": 0.5563,
+        "normY": 0.514,
+        "normWidth": 0.0556,
+        "normHeight": 0.038
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-val-min"
+      },
+      "data": {
+        "text": "-5"
+      },
+      "id": 18,
+      "durationMs": 270
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24044,
+      "endMs": 33164,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 3,
+        "text": "We also enable Enforce straight-line selections so chains must stay collinear, and Suppress zero-valued tiles to keep every tile meaningful.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "click",
+      "label": "cfg-straight-line",
+      "startMs": 24931,
+      "endMs": 25303,
+      "point": {
+        "x": 871.5,
+        "y": 732,
+        "normX": 0.6052,
+        "normY": 0.732
+      },
+      "box": {
+        "x": 865,
+        "y": 725.5,
+        "width": 13,
+        "height": 13,
+        "normX": 0.6007,
+        "normY": 0.7255,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-straight-line"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24044
+      },
+      "id": 20,
+      "durationMs": 372
+    },
+    {
+      "kind": "click",
+      "label": "cfg-suppress-zero",
+      "startMs": 26185,
+      "endMs": 26557,
+      "point": {
+        "x": 871.5,
+        "y": 766,
+        "normX": 0.6052,
+        "normY": 0.766
+      },
+      "box": {
+        "x": 865,
+        "y": 759.5,
+        "width": 13,
+        "height": 13,
+        "normX": 0.6007,
+        "normY": 0.7595,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-suppress-zero"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25303
+      },
+      "id": 21,
+      "durationMs": 372
+    },
+    {
+      "kind": "screenshot",
+      "label": "custom-config",
+      "startMs": 33647,
+      "endMs": 34088,
+      "data": {
+        "slug": "custom-config",
+        "narrative": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression.",
+        "imageRelPath": "screenshots/01-custom-config.png",
+        "index": 1
+      },
+      "id": 22,
+      "durationMs": 441
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34088,
+      "endMs": 39688,
+      "durationMs": 5600,
+      "data": {
+        "cueIndex": 4,
+        "text": "Start the game to see the larger hex tiles populated with signed positive and negative values.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 34952,
+      "endMs": 35517,
+      "point": {
+        "x": 720,
+        "y": 826,
+        "normX": 0.5,
+        "normY": 0.826
+      },
+      "box": {
+        "x": 559,
+        "y": 802,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.802,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34088
+      },
+      "id": 24,
+      "durationMs": 565
+    },
+    {
+      "kind": "screenshot",
+      "label": "signed-hex-board",
+      "startMs": 40180,
+      "endMs": 40672,
+      "data": {
+        "slug": "signed-hex-board",
+        "narrative": "Compact 6×7 hex board with signed non-zero tiles.",
+        "imageRelPath": "screenshots/02-signed-hex-board.png",
+        "index": 2
+      },
+      "id": 25,
+      "durationMs": 492
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 40779,
+      "endMs": 47979,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 5,
+        "text": "Now we can combine a positive tile with a negative tile along a straight axial line to hit our target sum of five.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "screenshot",
+      "label": "negative-clear",
+      "startMs": 48522,
+      "endMs": 48947,
+      "data": {
+        "slug": "negative-clear",
+        "narrative": "Cleared a signed straight-line sum of 5 (Score: 30).",
+        "imageRelPath": "screenshots/03-negative-clear.png",
+        "index": 3
+      },
+      "id": 27,
+      "durationMs": 425
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 49153,
+      "endMs": 55633,
+      "durationMs": 6480,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every straight-line clear collapses the columns cleanly and refills with new signed non-zero tiles.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "screenshot",
+      "label": "straight-line-cascade",
+      "startMs": 56179,
+      "endMs": 56673,
+      "data": {
+        "slug": "straight-line-cascade",
+        "narrative": "Columns refilled after second straight-line clear (Score: 60).",
+        "imageRelPath": "screenshots/04-straight-line-cascade.png",
+        "index": 4
+      },
+      "id": 29,
+      "durationMs": 494
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 56673,
+      "endMs": 64753,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 7,
+        "text": "Custom dimensions, signed integers, and straight-line mode let you dial in everything from casual warmups to tactical brainteasers.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 30
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle",
+      "startMs": 65264,
+      "endMs": 69633,
+      "box": {
+        "x": 160.5,
+        "y": 216.5,
+        "width": 1119,
+        "height": 569,
+        "normX": 0.1114,
+        "normY": 0.2165,
+        "normWidth": 0.7771,
+        "normHeight": 0.569
+      },
+      "data": {
+        "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
+        "repoUrl": "https://games.cognotik.com/games/number-crush/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 952,
+          "y": 358.5,
+          "width": 256,
+          "height": 283,
+          "normX": 0.6611,
+          "normY": 0.3585,
+          "normWidth": 0.1778,
+          "normHeight": 0.283
+        }
+      },
+      "id": 31,
+      "durationMs": 4369
+    }
+  ]
+}

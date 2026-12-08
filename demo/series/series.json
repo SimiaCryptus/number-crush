@@ -1,43 +1,63 @@
 {
   "schemaVersion": 1,
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-08T14:38:18.183Z",
+  "generatedAt": "2026-12-08T15:31:05.033Z",
   "episodes": [
     {
       "slug": "01-basics-and-combos",
       "title": "Episode 1 — Hex Board Basics & Combos",
+      "duration": "74.8s",
+      "durationSec": 74.76,
+      "provider": "elevenlabs",
+      "cueCount": 7,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "02-arithmetic-rules",
       "title": "Episode 2 — Constraint Rules Explorer",
+      "duration": "75.2s",
+      "durationSec": 75.24,
+      "provider": "elevenlabs",
+      "cueCount": 8,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "03-custom-board-and-constraints",
       "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
+      "duration": "70.1s",
+      "durationSec": 70.08,
+      "provider": "elevenlabs",
+      "cueCount": 7,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "04-themes-and-synth-audio",
       "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
+      "duration": "76.4s",
+      "durationSec": 76.36,
+      "provider": "elevenlabs",
+      "cueCount": 8,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     }
   ]
 }

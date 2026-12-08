@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-synth-audio",
+  "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T15:31:04.773Z",
+  "clockOriginEpochMs": 1796743780883,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 76360,
+    "rawVideoDurationMs": 75840
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 1,
+      "endMs": 2484,
+      "durationMs": 2483,
+      "label": "Themes & Adaptive Soundtrack"
+    },
+    "gameplay": {
+      "startMs": 2484,
+      "endMs": 71320,
+      "durationMs": 68836,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 71320,
+      "endMs": 75885,
+      "durationMs": 4565,
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 75886,
+        "durationMs": 75954
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Themes & Adaptive Soundtrack",
+      "startMs": 1,
+      "endMs": 2484,
+      "box": {
+        "x": 167.2,
+        "y": 313.7,
+        "width": 1105.6,
+        "height": 403.5,
+        "normX": 0.1161,
+        "normY": 0.3137,
+        "normWidth": 0.7678,
+        "normHeight": 0.4035
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Themes & Adaptive Soundtrack",
+        "subtitle": "Switch OKLCH dark and light themes live and inspect the procedural Tartlet synth drawer.",
+        "commands": [
+          "8 OKLCH Themes",
+          "High Contrast",
+          "Tartlet Synth"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2483
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2821,
+      "endMs": 10741,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 1,
+        "text": "Number Crush pairs perceptual OKLCH themes from ThemeCAD with a procedural Tartlet soundtrack that reacts live to your play.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11198,
+      "endMs": 19998,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let us launch a game in the default Synthwave theme, then explore how switching palettes repaints both the interface and every canvas hex tile.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 12101,
+      "endMs": 12602,
+      "point": {
+        "x": 720,
+        "y": 826,
+        "normX": 0.5,
+        "normY": 0.826
+      },
+      "box": {
+        "x": 559,
+        "y": 802,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.802,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 11198
+      },
+      "id": 4,
+      "durationMs": 501
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-synthwave",
+      "startMs": 20499,
+      "endMs": 21018,
+      "data": {
+        "slug": "theme-synthwave",
+        "narrative": "Active board rendered in the default Synthwave theme.",
+        "imageRelPath": "screenshots/01-theme-synthwave.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 519
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21018,
+      "endMs": 27018,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 3,
+        "text": "Open the Theme picker and select Blueprint for a crisp technical dark palette with gold accents.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "THEME",
+      "startMs": 22142,
+      "endMs": 22645,
+      "point": {
+        "x": 1381.3,
+        "y": 27,
+        "normX": 0.9592,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1338.6,
+        "y": 12,
+        "width": 85.4,
+        "height": 30,
+        "normX": 0.9296,
+        "normY": 0.012,
+        "normWidth": 0.0593,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "summary",
+        "className": "theme-trigger",
+        "text": "THEME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21018
+      },
+      "id": 7,
+      "durationMs": 503
+    },
+    {
+      "kind": "click",
+      "label": "Hydro Zone",
+      "startMs": 23814,
+      "endMs": 24464,
+      "point": {
+        "x": 1314,
+        "y": 217.5,
+        "normX": 0.9125,
+        "normY": 0.2175
+      },
+      "box": {
+        "x": 1213,
+        "y": 201,
+        "width": 202,
+        "height": 33,
+        "normX": 0.8424,
+        "normY": 0.201,
+        "normWidth": 0.1403,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Hydro Zone"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22645
+      },
+      "id": 8,
+      "durationMs": 650
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-blueprint",
+      "startMs": 27524,
+      "endMs": 28116,
+      "data": {
+        "slug": "theme-blueprint",
+        "narrative": "Live switch to the Hydro Zone dark OKLCH palette.",
+        "imageRelPath": "screenshots/02-theme-blueprint.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 592
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 28116,
+      "endMs": 34996,
+      "durationMs": 6880,
+      "data": {
+        "cueIndex": 4,
+        "text": "Prefer a bright workspace? Matcha switches cleanly to a high-contrast light scheme while keeping every digit legible.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "THEME",
+      "startMs": 29263,
+      "endMs": 29621,
+      "point": {
+        "x": 1381.3,
+        "y": 27,
+        "normX": 0.9592,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1338.6,
+        "y": 12,
+        "width": 85.4,
+        "height": 30,
+        "normX": 0.9296,
+        "normY": 0.012,
+        "normWidth": 0.0593,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "summary",
+        "className": "theme-trigger",
+        "text": "THEME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28116
+      },
+      "id": 11,
+      "durationMs": 358
+    },
+    {
+      "kind": "click",
+      "label": "Power Up",
+      "startMs": 30943,
+      "endMs": 31578,
+      "point": {
+        "x": 1314,
+        "y": 325.5,
+        "normX": 0.9125,
+        "normY": 0.3255
+      },
+      "box": {
+        "x": 1213,
+        "y": 309,
+        "width": 202,
+        "height": 33,
+        "normX": 0.8424,
+        "normY": 0.309,
+        "normWidth": 0.1403,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Power Up"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29622
+      },
+      "id": 12,
+      "durationMs": 635
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-matcha",
+      "startMs": 35537,
+      "endMs": 36036,
+      "data": {
+        "slug": "theme-matcha",
+        "narrative": "Live switch to the Power Up light OKLCH palette.",
+        "imageRelPath": "screenshots/03-theme-matcha.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 499
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 36036,
+      "endMs": 42356,
+      "durationMs": 6320,
+      "data": {
+        "cueIndex": 5,
+        "text": "And High Contrast maximizes luminance separation for accessibility alongside digit-driven gameplay.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "THEME",
+      "startMs": 37071,
+      "endMs": 37497,
+      "point": {
+        "x": 1381.3,
+        "y": 27,
+        "normX": 0.9592,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1338.6,
+        "y": 12,
+        "width": 85.4,
+        "height": 30,
+        "normX": 0.9296,
+        "normY": 0.012,
+        "normWidth": 0.0593,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "summary",
+        "className": "theme-trigger",
+        "text": "THEME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36036
+      },
+      "id": 15,
+      "durationMs": 426
+    },
+    {
+      "kind": "click",
+      "label": "Hardcore Mode",
+      "startMs": 38441,
+      "endMs": 39097,
+      "point": {
+        "x": 1314,
+        "y": 145.5,
+        "normX": 0.9125,
+        "normY": 0.1455
+      },
+      "box": {
+        "x": 1213,
+        "y": 129,
+        "width": 202,
+        "height": 33,
+        "normX": 0.8424,
+        "normY": 0.129,
+        "normWidth": 0.1403,
+        "normHeight": 0.033
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Hardcore Mode"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37497
+      },
+      "id": 16,
+      "durationMs": 656
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-high-contrast",
+      "startMs": 42851,
+      "endMs": 43362,
+      "data": {
+        "slug": "theme-high-contrast",
+        "narrative": "High Contrast theme for maximum luminance separation.",
+        "imageRelPath": "screenshots/04-theme-high-contrast.png",
+        "index": 4
+      },
+      "id": 17,
+      "durationMs": 511
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 43362,
+      "endMs": 52082,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 6,
+        "text": "Next, open the Synth drawer to inspect the live Tartlet adaptive soundtrack player, whose parameters morph with your selection length and combo streaks.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 44527,
+      "endMs": 45144,
+      "point": {
+        "x": 1287.7,
+        "y": 27,
+        "normX": 0.8942,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1244.9,
+        "y": 12,
+        "width": 85.7,
+        "height": 30,
+        "normX": 0.8645,
+        "normY": 0.012,
+        "normWidth": 0.0595,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "nav-btn",
+        "text": "SYNTH"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43363
+      },
+      "id": 19,
+      "durationMs": 617
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-drawer-open",
+      "startMs": 52581,
+      "endMs": 53006,
+      "data": {
+        "slug": "synth-drawer-open",
+        "narrative": "Tartlet Adaptive Soundtrack drawer expanded above the board.",
+        "imageRelPath": "screenshots/05-synth-drawer-open.png",
+        "index": 5
+      },
+      "id": 20,
+      "durationMs": 425
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 53006,
+      "endMs": 61006,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 7,
+        "text": "You can also toggle Sound on or off at any time from the top bar, or clear hex chains right alongside the live synth readout.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 54118,
+      "endMs": 54634,
+      "point": {
+        "x": 1178,
+        "y": 27,
+        "normX": 0.818,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1119,
+        "y": 12,
+        "width": 117.8,
+        "height": 30,
+        "normX": 0.7771,
+        "normY": 0.012,
+        "normWidth": 0.0818,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "nav-btn",
+        "text": "SOUND: ON"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 53007
+      },
+      "id": 22,
+      "durationMs": 516
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 55865,
+      "endMs": 56310,
+      "point": {
+        "x": 1173.6,
+        "y": 27,
+        "normX": 0.815,
+        "normY": 0.027
+      },
+      "box": {
+        "x": 1110.4,
+        "y": 12,
+        "width": 126.5,
+        "height": 30,
+        "normX": 0.7711,
+        "normY": 0.012,
+        "normWidth": 0.0878,
+        "normHeight": 0.03
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "nav-btn",
+        "text": "SOUND: OFF"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54744
+      },
+      "id": 23,
+      "durationMs": 445
+    },
+    {
+      "kind": "screenshot",
+      "label": "synth-and-clear",
+      "startMs": 61508,
+      "endMs": 62021,
+      "data": {
+        "slug": "synth-and-clear",
+        "narrative": "Cleared hex chain while the Tartlet synth drawer is open.",
+        "imageRelPath": "screenshots/06-synth-and-clear.png",
+        "index": 6
+      },
+      "id": 24,
+      "durationMs": 513
+    },
+    {
+      "kind": "narration",
+      "label": "cue-8",
+      "startMs": 62022,
+      "endMs": 70822,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 8,
+        "text": "Accessible OKLCH palettes and procedural Web Audio make Number Crush crisp to read and satisfying to play in any environment.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 25
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle",
+      "startMs": 71320,
+      "endMs": 75885,
+      "box": {
+        "x": 160.1,
+        "y": 215.5,
+        "width": 1119.8,
+        "height": 569.4,
+        "normX": 0.1112,
+        "normY": 0.2155,
+        "normWidth": 0.7776,
+        "normHeight": 0.5694
+      },
+      "data": {
+        "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
+        "repoUrl": "https://games.cognotik.com/games/number-crush/index.html",
+        "installCmd": "npm run dev",
+        "theme": "hardcoreMode",
+        "qrBox": {
+          "x": 952,
+          "y": 358.5,
+          "width": 256,
+          "height": 283,
+          "normX": 0.6611,
+          "normY": 0.3585,
+          "normWidth": 0.1778,
+          "normHeight": 0.283
+        }
+      },
+      "id": 26,
+      "durationMs": 4565
+    }
+  ]
+}

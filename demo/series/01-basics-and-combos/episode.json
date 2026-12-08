@@ -3,7 +3,7 @@
   "slug": "01-basics-and-combos",
   "title": "Episode 1 — Hex Board Basics & Combos",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-08T14:37:52.243Z",
+  "generatedAt": "2026-12-08T15:27:00.514Z",
   "theme": "synthwave",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 5
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 74.76,
+    "cueCount": 7
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 1: Hex board basics, backtracking, and combo chains",
@@ -31,9 +41,9 @@
         },
         {
           "kind": "screenshot",
-          "text": "First valid clear resolved (Score: 60).",
+          "text": "First valid clear resolved (Score: 30).",
           "imageRelPath": "screenshots/03-first-clear.png",
-          "alt": "First valid clear resolved (Score: 60)."
+          "alt": "First valid clear resolved (Score: 30)."
         },
         {
           "kind": "screenshot",
@@ -48,7 +58,7 @@
           "alt": "Invalid selection is rejected with red burst particles and shake."
         }
       ],
-      "durationMs": 12091
+      "durationMs": 74441
     }
   ]
 }

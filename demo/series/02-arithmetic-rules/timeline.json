@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-arithmetic-rules",
+  "title": "Episode 2 — Constraint Rules Explorer",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T15:28:23.487Z",
+  "clockOriginEpochMs": 1796743620629,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 75240,
+    "rawVideoDurationMs": 74720
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2508,
+      "durationMs": 2506,
+      "label": "Constraint Rules Explorer"
+    },
+    "gameplay": {
+      "startMs": 2508,
+      "endMs": 70274,
+      "durationMs": 67766,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 70274,
+      "endMs": 74791,
+      "durationMs": 4517,
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Switching between Product, Strictly Ascending, and Shared Factor rules",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 74793,
+        "durationMs": 74858
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Constraint Rules Explorer",
+      "startMs": 2,
+      "endMs": 2508,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Constraint Rules Explorer",
+        "subtitle": "Switch between Product = 12, Strictly Ascending, and Shared Factor puzzles.",
+        "commands": [
+          "Product = 12",
+          "Ascending",
+          "Shared Factor"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2506
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2872,
+      "endMs": 10872,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 1,
+        "text": "Number Crush ships with ten built-in mathematical rules. Each one turns the same hexagonal grid into a completely different puzzle.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11331,
+      "endMs": 18611,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let us switch the constraint rule to Product equals target. Notice the target value automatically updates to twelve.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "select",
+      "label": "cfg-rule",
+      "startMs": 11331,
+      "endMs": 12672,
+      "point": {
+        "x": 781,
+        "y": 272,
+        "normX": 0.5424,
+        "normY": 0.272
+      },
+      "box": {
+        "x": 681,
+        "y": 252,
+        "width": 200,
+        "height": 40,
+        "normX": 0.4729,
+        "normY": 0.252,
+        "normWidth": 0.1389,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-rule",
+        "text": "Sum equals target Product equals target Difference equals target (exactly 2 tile"
+      },
+      "data": {
+        "value": "productEquals"
+      },
+      "id": 4,
+      "durationMs": 1341
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 13548,
+      "endMs": 14050,
+      "point": {
+        "x": 720,
+        "y": 826,
+        "normX": 0.5,
+        "normY": 0.826
+      },
+      "box": {
+        "x": 559,
+        "y": 802,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.802,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12681
+      },
+      "id": 5,
+      "durationMs": 502
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 19661,
+      "endMs": 27901,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now we trace adjacent tiles whose product equals twelve — such as three times four or two times six — to clear them from the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "screenshot",
+      "label": "rule-product",
+      "startMs": 28434,
+      "endMs": 28992,
+      "data": {
+        "slug": "rule-product",
+        "narrative": "Product equals 12 rule active with a cleared match.",
+        "imageRelPath": "screenshots/01-rule-product.png",
+        "index": 1
+      },
+      "id": 7,
+      "durationMs": 558
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 28993,
+      "endMs": 36913,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 4,
+        "text": "Returning to settings, let us pick Values strictly ascending. Target-less rules automatically hide the Target Value field.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "restart-btn",
+      "startMs": 30019,
+      "endMs": 30525,
+      "point": {
+        "x": 720,
+        "y": 811.2,
+        "normX": 0.5,
+        "normY": 0.8112
+      },
+      "box": {
+        "x": 584.1,
+        "y": 784.2,
+        "width": 271.7,
+        "height": 54,
+        "normX": 0.4057,
+        "normY": 0.7842,
+        "normWidth": 0.1887,
+        "normHeight": 0.054
+      },
+      "target": {
+        "tag": "button",
+        "id": "restart-btn",
+        "className": "secondary",
+        "text": "⟲ CHANGE SETTINGS"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28993
+      },
+      "id": 9,
+      "durationMs": 506
+    },
+    {
+      "kind": "select",
+      "label": "cfg-rule",
+      "startMs": 30533,
+      "endMs": 31836,
+      "point": {
+        "x": 781,
+        "y": 272,
+        "normX": 0.5424,
+        "normY": 0.272
+      },
+      "box": {
+        "x": 681,
+        "y": 252,
+        "width": 200,
+        "height": 40,
+        "normX": 0.4729,
+        "normY": 0.252,
+        "normWidth": 0.1389,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-rule",
+        "text": "Sum equals target Product equals target Difference equals target (exactly 2 tile"
+      },
+      "data": {
+        "value": "ascending"
+      },
+      "id": 10,
+      "durationMs": 1303
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 32725,
+      "endMs": 33300,
+      "point": {
+        "x": 720,
+        "y": 774,
+        "normX": 0.5,
+        "normY": 0.774
+      },
+      "box": {
+        "x": 559,
+        "y": 750,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.75,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31842
+      },
+      "id": 11,
+      "durationMs": 575
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 37659,
+      "endMs": 44139,
+      "durationMs": 6480,
+      "data": {
+        "cueIndex": 5,
+        "text": "With strictly ascending active, any connected chain whose numbers rise at every step clears cleanly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "screenshot",
+      "label": "rule-ascending",
+      "startMs": 45055,
+      "endMs": 45606,
+      "data": {
+        "slug": "rule-ascending",
+        "narrative": "Strictly ascending rule with a multi-tile chain cleared.",
+        "imageRelPath": "screenshots/02-rule-ascending.png",
+        "index": 2
+      },
+      "id": 13,
+      "durationMs": 551
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 45606,
+      "endMs": 54726,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 6,
+        "text": "Finally, let us try Tiles share a common factor greater than one, rewarding players who spot shared divisors like twos, threes, or fives.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "restart-btn",
+      "startMs": 46788,
+      "endMs": 47261,
+      "point": {
+        "x": 720,
+        "y": 811.2,
+        "normX": 0.5,
+        "normY": 0.8112
+      },
+      "box": {
+        "x": 584.1,
+        "y": 784.2,
+        "width": 271.7,
+        "height": 54,
+        "normX": 0.4057,
+        "normY": 0.7842,
+        "normWidth": 0.1887,
+        "normHeight": 0.054
+      },
+      "target": {
+        "tag": "button",
+        "id": "restart-btn",
+        "className": "secondary",
+        "text": "⟲ CHANGE SETTINGS"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45606
+      },
+      "id": 15,
+      "durationMs": 473
+    },
+    {
+      "kind": "select",
+      "label": "cfg-rule",
+      "startMs": 47269,
+      "endMs": 48556,
+      "point": {
+        "x": 781,
+        "y": 272,
+        "normX": 0.5424,
+        "normY": 0.272
+      },
+      "box": {
+        "x": 681,
+        "y": 252,
+        "width": 200,
+        "height": 40,
+        "normX": 0.4729,
+        "normY": 0.252,
+        "normWidth": 0.1389,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-rule",
+        "text": "Sum equals target Product equals target Difference equals target (exactly 2 tile"
+      },
+      "data": {
+        "value": "sharedFactor"
+      },
+      "id": 16,
+      "durationMs": 1287
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 49426,
+      "endMs": 50007,
+      "point": {
+        "x": 720,
+        "y": 774,
+        "normX": 0.5,
+        "normY": 0.774
+      },
+      "box": {
+        "x": 559,
+        "y": 750,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.75,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48556
+      },
+      "id": 17,
+      "durationMs": 581
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 55334,
+      "endMs": 61414,
+      "durationMs": 6080,
+      "data": {
+        "cueIndex": 7,
+        "text": "Trace neighboring multiples that share a common divisor to clear the cluster and keep the score climbing.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "screenshot",
+      "label": "rule-shared-factor",
+      "startMs": 62587,
+      "endMs": 63141,
+      "data": {
+        "slug": "rule-shared-factor",
+        "narrative": "Shared common factor rule active and scored.",
+        "imageRelPath": "screenshots/03-rule-shared-factor.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 554
+    },
+    {
+      "kind": "narration",
+      "label": "cue-8",
+      "startMs": 63141,
+      "endMs": 69781,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 8,
+        "text": "From sums and products to sequences and shared factors, Number Crush lets you pick the math challenge you want.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle",
+      "startMs": 70274,
+      "endMs": 74791,
+      "box": {
+        "x": 160.1,
+        "y": 215.6,
+        "width": 1119.7,
+        "height": 569.3,
+        "normX": 0.1112,
+        "normY": 0.2156,
+        "normWidth": 0.7776,
+        "normHeight": 0.5693
+      },
+      "data": {
+        "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
+        "repoUrl": "https://games.cognotik.com/games/number-crush/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 952,
+          "y": 358.5,
+          "width": 256,
+          "height": 283,
+          "normX": 0.6611,
+          "normY": 0.3585,
+          "normWidth": 0.1778,
+          "normHeight": 0.283
+        }
+      },
+      "id": 21,
+      "durationMs": 4517
+    }
+  ]
+}

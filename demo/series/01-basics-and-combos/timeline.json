@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-basics-and-combos",
+  "title": "Episode 1 — Hex Board Basics & Combos",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T15:27:00.512Z",
+  "clockOriginEpochMs": 1796743538153,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 74760,
+    "rawVideoDurationMs": 74240
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2540,
+      "durationMs": 2531,
+      "label": "Hex Board Basics & Combos"
+    },
+    "gameplay": {
+      "startMs": 2540,
+      "endMs": 69789,
+      "durationMs": 67249,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 69789,
+      "endMs": 74333,
+      "durationMs": 4544,
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Hex board basics, backtracking, and combo chains",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 74335,
+        "durationMs": 74441
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Hex Board Basics & Combos",
+      "startMs": 9,
+      "endMs": 2540,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Hex Board Basics & Combos",
+        "subtitle": "Trace adjacent hex chains that sum to 10, backtrack mid-drag, and stack combo multipliers.",
+        "commands": [
+          "Sum = 10",
+          "Drag & Backtrack",
+          "Combo ×3"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2531
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3009,
+      "endMs": 13089,
+      "durationMs": 10080,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Number Crush, a hexagonal arithmetic puzzle. We start on the Game Setup screen with the default rule: connect adjacent tiles that sum to ten.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "setup-menu",
+      "startMs": 13558,
+      "endMs": 14031,
+      "data": {
+        "slug": "setup-menu",
+        "narrative": "Game Setup screen configured for Sum equals 10.",
+        "imageRelPath": "screenshots/01-setup-menu.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 473
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 14031,
+      "endMs": 21871,
+      "durationMs": 7840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click Start Game to generate the eight-by-nine hex board, complete with glowing OKLCH tile palettes and live score HUD.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "▶ START GAME",
+      "startMs": 14980,
+      "endMs": 15586,
+      "point": {
+        "x": 720,
+        "y": 826,
+        "normX": 0.5,
+        "normY": 0.826
+      },
+      "box": {
+        "x": 559,
+        "y": 802,
+        "width": 322,
+        "height": 48,
+        "normX": 0.3882,
+        "normY": 0.802,
+        "normWidth": 0.2236,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "▶ START GAME"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14031
+      },
+      "id": 5,
+      "durationMs": 606
+    },
+    {
+      "kind": "screenshot",
+      "label": "initial-board",
+      "startMs": 22380,
+      "endMs": 22988,
+      "data": {
+        "slug": "initial-board",
+        "narrative": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
+        "imageRelPath": "screenshots/02-initial-board.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 608
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23244,
+      "endMs": 32684,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 3,
+        "text": "Drag across neighboring hex tiles to trace a chain. The live indicator tracks your running sum, and releasing a match bursts the tiles and drops fresh ones down.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-clear",
+      "startMs": 33242,
+      "endMs": 33799,
+      "data": {
+        "slug": "first-clear",
+        "narrative": "First valid clear resolved (Score: 30).",
+        "imageRelPath": "screenshots/03-first-clear.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 557
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34098,
+      "endMs": 40258,
+      "durationMs": 6160,
+      "data": {
+        "cueIndex": 4,
+        "text": "Changed your mind mid-drag? Slide back onto the previous tile to undo the last step before releasing.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 43446,
+      "endMs": 53126,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 5,
+        "text": "Chain two clears within the combo window to build a multiplier. Watch the HUD bump from times one to times two and times three with extra particle bursts.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "screenshot",
+      "label": "combo-chain",
+      "startMs": 47011,
+      "endMs": 47547,
+      "data": {
+        "slug": "combo-chain",
+        "narrative": "Stacked combo multiplier active (×3).",
+        "imageRelPath": "screenshots/04-combo-chain.png",
+        "index": 4
+      },
+      "id": 11,
+      "durationMs": 536
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 53814,
+      "endMs": 61414,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 6,
+        "text": "If a selection misses the target sum, the board shakes and sparks red so you get immediate feedback without losing your board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "screenshot",
+      "label": "invalid-reject",
+      "startMs": 61917,
+      "endMs": 62416,
+      "data": {
+        "slug": "invalid-reject",
+        "narrative": "Invalid selection is rejected with red burst particles and shake.",
+        "imageRelPath": "screenshots/05-invalid-reject.png",
+        "index": 5
+      },
+      "id": 13,
+      "durationMs": 499
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 62416,
+      "endMs": 69296,
+      "durationMs": 6880,
+      "data": {
+        "cueIndex": 7,
+        "text": "That is the core loop of Number Crush: trace, clear, cascade, and chain combos across the hex grid.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Number Crush · Hex Arithmetic Puzzle",
+      "startMs": 69789,
+      "endMs": 74333,
+      "box": {
+        "x": 160.2,
+        "y": 215.9,
+        "width": 1119.6,
+        "height": 569.2,
+        "normX": 0.1113,
+        "normY": 0.2159,
+        "normWidth": 0.7775,
+        "normHeight": 0.5692
+      },
+      "data": {
+        "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
+        "repoUrl": "https://games.cognotik.com/games/number-crush/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 952,
+          "y": 358.5,
+          "width": 256,
+          "height": 283,
+          "normX": 0.6611,
+          "normY": 0.3585,
+          "normWidth": 0.1778,
+          "normHeight": 0.283
+        }
+      },
+      "id": 15,
+      "durationMs": 4544
+    }
+  ]
+}
