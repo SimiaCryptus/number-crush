@@ -2,6 +2,8 @@
 
 import { Game } from './game/Game.js';
 import { makeRule, RULE_REGISTRY } from './rules/rules/index.js';
+import { initThemePicker } from './color/palette.js';
+import { AudioManager } from './audio/audioManager.js';
 
 const canvas = document.getElementById('board');
 const form = document.getElementById('config-form');
@@ -11,8 +13,50 @@ const restartBtn = document.getElementById('restart-btn');
 const ruleSelect = document.getElementById('cfg-rule');
 const targetField = document.getElementById('cfg-target-field');
 const targetInput = document.getElementById('cfg-target');
+const themeList = document.getElementById('theme-list');
+const themeDropdown = document.querySelector('.theme-dropdown');
+const tartletPlayer = document.getElementById('soundtrack-player');
+const muteBtn = document.getElementById('btn-mute');
+const audioDrawerBtn = document.getElementById('btn-audio-drawer');
+const audioDrawer = document.getElementById('audio-drawer');
 
 let game = null;
+
+const audio = new AudioManager(tartletPlayer);
+audio.loadSoundtrack('./audio/soundtrack.tartlet');
+window.__numberCrushAudio = audio;
+
+initThemePicker({
+  listEl: themeList,
+  dropdownEl: themeDropdown,
+  onSelect: () => {
+    audio.sfx.playUiClick();
+    if (game) game._draw();
+  },
+});
+
+muteBtn?.addEventListener('click', async () => {
+  if (!audio.unlocked) {
+    await audio.unlockAndStartMusic();
+  }
+  const muted = audio.toggleMute();
+  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+  muteBtn.setAttribute('aria-pressed', String(muted));
+  if (!muted) audio.sfx.playUiClick();
+});
+
+audioDrawerBtn?.addEventListener('click', () => {
+  const open = !audioDrawer.hidden;
+  audioDrawer.hidden = open;
+  audioDrawerBtn.setAttribute('aria-expanded', String(!open));
+  audio.sfx.playUiClick();
+});
+
+canvas?.addEventListener('pointerdown', () => {
+  if (!audio.unlocked) {
+    audio.unlockAndStartMusic();
+  }
+});
 
 // Populate rule options from the registry.
 for (const [id, meta] of Object.entries(RULE_REGISTRY)) {
@@ -82,19 +126,22 @@ function readConfig() {
 function startGame() {
   if (game) game.destroy();
   const config = readConfig();
-  game = new Game(canvas, config);
+  game = new Game(canvas, { ...config, audio });
   // Expose for debugging in the console.
   window.__numberCrush = game;
 }
 
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  await audio.unlockAndStartMusic();
+  audio.sfx.playUiClick();
   menu.style.display = 'none';
   gameArea.style.display = '';
   startGame();
 });
 
 restartBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
   gameArea.style.display = 'none';
   menu.style.display = '';
   if (game) {

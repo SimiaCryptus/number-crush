@@ -5,27 +5,15 @@
 // plus a small amount of transient visual state (particles, flashes).
 
 import { coordKey } from '../model/coords.js';
-
-// Vibrant per-value palette for a punchy arcade look.
-const VALUE_PALETTE = [
-  { base: '#38bdf8', glow: '#7dd3fc' }, // 0
-  { base: '#34d399', glow: '#6ee7b7' }, // 1
-  { base: '#a3e635', glow: '#d9f99d' }, // 2
-  { base: '#facc15', glow: '#fde68a' }, // 3
-  { base: '#fb923c', glow: '#fdba74' }, // 4
-  { base: '#f87171', glow: '#fca5a5' }, // 5
-  { base: '#f472b6', glow: '#f9a8d4' }, // 6
-  { base: '#c084fc', glow: '#d8b4fe' }, // 7
-  { base: '#818cf8', glow: '#a5b4fc' }, // 8
-  { base: '#22d3ee', glow: '#67e8f9' }, // 9
-];
+import { themePalette } from '../color/palette.js';
 
 export class Renderer {
-  constructor(canvas, board) {
+  constructor(canvas, board, palette = themePalette) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.board = board;
     this.size = board.grid.size;
+    this.palette = palette;
 
     // Transient visual systems.
     this.particles = [];
@@ -34,16 +22,10 @@ export class Renderer {
     this._shake = { mag: 0, until: 0 };
     this._time = 0;
     this._pulse = new Map(); // tileId -> spawn time for pop-in
-
-    this.colors = {
-      text: '#ffffff',
-      selectedText: '#0b1020',
-    };
   }
 
   paletteFor(value) {
-    const idx = ((value % VALUE_PALETTE.length) + VALUE_PALETTE.length) % VALUE_PALETTE.length;
-    return VALUE_PALETTE[idx];
+    return this.palette.tileStyle(value);
   }
 
   // ---- Effects API (called by Game) ----
@@ -68,7 +50,7 @@ export class Renderer {
     }
   }
 
-  spawnFloater(x, y, text, color = '#ffe066', big = false) {
+  spawnFloater(x, y, text, color = this.palette.get('warning'), big = false) {
     this.floaters.push({
       x,
       y,
@@ -119,22 +101,25 @@ export class Renderer {
     const ctx = this.ctx;
     const w = this.canvas.width;
     const h = this.canvas.height;
+    const pal = this.palette;
+
     const g = ctx.createRadialGradient(w / 2, h * 0.35, 40, w / 2, h / 2, Math.max(w, h) * 0.8);
-    g.addColorStop(0, '#1b2440');
-    g.addColorStop(0.5, '#131a30');
-    g.addColorStop(1, '#0a0e1c');
+    g.addColorStop(0, pal.get('surface1'));
+    g.addColorStop(0.55, pal.tinted('canvas', { dL: pal.isLight ? -0.02 : 0.03 }));
+    g.addColorStop(1, pal.get('canvas'));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     // Subtle animated vignette shimmer.
     const t = this._time * 0.0015;
+    const shimmerKeys = ['brand', 'accent', 'accentAlt'];
     ctx.save();
-    ctx.globalAlpha = 0.06;
+    ctx.globalAlpha = pal.isLight ? 0.08 : 0.07;
     for (let i = 0; i < 3; i++) {
       const cx = w / 2 + Math.cos(t + i * 2.1) * w * 0.25;
       const cy = h / 2 + Math.sin(t * 0.8 + i * 1.7) * h * 0.25;
       const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.4);
-      rg.addColorStop(0, ['#59c2ff', '#c084fc', '#34d399'][i]);
+      rg.addColorStop(0, pal.get(shimmerKeys[i]));
       rg.addColorStop(1, 'transparent');
       ctx.fillStyle = rg;
       ctx.fillRect(0, 0, w, h);
@@ -144,19 +129,21 @@ export class Renderer {
 
   _drawCellSocket(cx, cy) {
     const ctx = this.ctx;
+    const pal = this.palette;
     // Recessed empty-cell socket for depth.
     this._traceHex(cx, cy, this.size * 0.96);
-    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.fillStyle = pal.isLight ? pal.get('surface2', 0.45) : 'rgba(0,0,0,0.28)';
     ctx.fill();
     this._traceHex(cx, cy, this.size * 0.96);
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = pal.get('border', pal.isLight ? 0.28 : 0.16);
     ctx.stroke();
   }
 
   _drawTile(cx, cy, value, selected, scale = 1, tileId = null) {
     const ctx = this.ctx;
     const pal = this.paletteFor(value);
+    const theme = this.palette;
     const size = this.size * scale;
 
     // Pop-in animation.
@@ -175,19 +162,19 @@ export class Renderer {
     ctx.save();
 
     // Glow halo.
-    ctx.shadowColor = selected ? '#ffffff' : pal.glow;
-    ctx.shadowBlur = selected ? 26 : 14;
+    ctx.shadowColor = selected ? theme.get('selected') : pal.glow;
+    ctx.shadowBlur = selected ? 24 : 12;
 
     // Body gradient (glossy gem).
     const grad = ctx.createLinearGradient(cx, cy - s, cx, cy + s);
     if (selected) {
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.4, pal.glow);
+      grad.addColorStop(0, theme.get('selected'));
+      grad.addColorStop(0.45, pal.glow);
       grad.addColorStop(1, pal.base);
     } else {
       grad.addColorStop(0, pal.glow);
       grad.addColorStop(0.55, pal.base);
-      grad.addColorStop(1, this._darken(pal.base, 0.4));
+      grad.addColorStop(1, pal.shade);
     }
 
     this._traceHex(cx, cy, s * 0.92);
@@ -201,7 +188,7 @@ export class Renderer {
     this._traceHex(cx, cy, s * 0.92);
     ctx.clip();
     const hi = ctx.createLinearGradient(cx, cy - s, cx, cy);
-    hi.addColorStop(0, 'rgba(255,255,255,0.55)');
+    hi.addColorStop(0, theme.isLight ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.45)');
     hi.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = hi;
     this._traceHex(cx, cy - s * 0.18, s * 0.7);
@@ -211,36 +198,19 @@ export class Renderer {
     // Rim.
     this._traceHex(cx, cy, s * 0.92);
     ctx.lineWidth = selected ? 3.5 : 2;
-    ctx.strokeStyle = selected ? '#ffffff' : this._lighten(pal.glow, 0.2);
+    ctx.strokeStyle = selected ? theme.get('selected') : pal.rim;
     ctx.stroke();
 
-    // Value text with shadow for punch.
+    // Value text: canvas ink contrasts >= 4.5:1 against every solved tile in both dark and light themes.
     ctx.font = `800 ${Math.round(this.size * 0.86)}px "Segoe UI", system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.fillText(String(value), cx, cy + 2);
-    ctx.fillStyle = selected ? this.colors.selectedText : '#ffffff';
+    ctx.fillStyle = theme.isLight ? 'rgba(0,0,0,0.22)' : 'rgba(0,0,0,0.25)';
+    ctx.fillText(String(value), cx, cy + 1.5);
+    ctx.fillStyle = theme.get('canvas');
     ctx.fillText(String(value), cx, cy);
 
     ctx.restore();
-  }
-
-  _darken(hex, amt) {
-    const { r, g, b } = this._hexToRgb(hex);
-    return `rgb(${Math.round(r * (1 - amt))},${Math.round(g * (1 - amt))},${Math.round(b * (1 - amt))})`;
-  }
-  _lighten(hex, amt) {
-    const { r, g, b } = this._hexToRgb(hex);
-    return `rgb(${Math.round(r + (255 - r) * amt)},${Math.round(g + (255 - g) * amt)},${Math.round(b + (255 - b) * amt)})`;
-  }
-  _hexToRgb(hex) {
-    const h = hex.replace('#', '');
-    return {
-      r: parseInt(h.substring(0, 2), 16),
-      g: parseInt(h.substring(2, 4), 16),
-      b: parseInt(h.substring(4, 6), 16),
-    };
   }
 
   _updateEffects(dt) {
@@ -306,7 +276,7 @@ export class Renderer {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+      ctx.strokeStyle = this.palette.get('canvas', 0.85);
       ctx.strokeText(f.text, f.x, f.y);
       ctx.shadowColor = f.color;
       ctx.shadowBlur = 12;
@@ -344,7 +314,7 @@ export class Renderer {
     // Draw selection glow-line UNDER selected tiles.
     if (!offsets && selectionCoords.length > 1) {
       const first = this.board.getTile(selectionCoords[0]);
-      const pal = first ? this.paletteFor(first.value) : { glow: '#fff' };
+      const pal = first ? this.paletteFor(first.value) : { glow: this.palette.get('selected') };
       ctx.save();
       ctx.beginPath();
       selectionCoords.forEach((coord, i) => {
@@ -352,7 +322,7 @@ export class Renderer {
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = this.palette.get('selected');
       ctx.shadowColor = pal.glow;
       ctx.shadowBlur = 20;
       ctx.lineWidth = 8 + Math.sin(this._time * 0.02) * 1.5;

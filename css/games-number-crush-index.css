@@ -1,13 +1,3 @@
-:root {
-  --bg0: #05070f;
-  --bg1: #0b1226;
-  --panel: rgba(22, 30, 55, 0.72);
-  --accent: #59c2ff;
-  --accent2: #c084fc;
-  --accent3: #34f5c5;
-  --text: #eaf0ff;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -20,10 +10,18 @@ body {
 
 body {
   background:
-    radial-gradient(1200px 800px at 20% -10%, #1a2450 0%, transparent 55%),
-    radial-gradient(1000px 700px at 90% 10%, #3a1a55 0%, transparent 55%),
-    linear-gradient(160deg, var(--bg1), var(--bg0));
-  color: var(--text);
+    radial-gradient(
+      1200px 800px at 20% -10%,
+      color-mix(in oklab, var(--color-brand) 24%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      1000px 700px at 90% 10%,
+      color-mix(in oklab, var(--color-accent) 20%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(160deg, var(--color-surface-1), var(--color-canvas));
+  color: var(--color-text);
   font-family: 'Rajdhani', system-ui, sans-serif;
   display: flex;
   flex-direction: column;
@@ -41,8 +39,12 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(89, 194, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(89, 194, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(color-mix(in oklab, var(--color-brand) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-brand) 8%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
   animation: drift 30s linear infinite;
@@ -54,9 +56,183 @@ body::before {
   }
 }
 
+.top-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 0;
+  z-index: 20;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn,
+.theme-trigger {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  color: var(--color-text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.nav-btn:hover,
+.theme-trigger:hover {
+  border-color: var(--color-brand);
+  background: var(--color-surface-2);
+}
+
+.nav-btn[aria-pressed='true'],
+.nav-btn[aria-expanded='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-brand);
+}
+
+/* ---- Tartlet collapsible Synth drawer & ThemeCAD bridge ---- */
+.audio-drawer {
+  width: min(760px, 92vw);
+  margin: 12px auto 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--color-surface-1) 92%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  z-index: 15;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.drawer-header strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+}
+
+.drawer-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+tartlet-player {
+  display: block;
+  --tt-accent: var(--color-brand);
+  --tt-accent-2: var(--color-accent);
+  --tt-bg: var(--color-surface-2);
+  --tt-fg: var(--color-text);
+  --tt-muted: var(--color-text-muted);
+  --tt-border: var(--color-border);
+  --tt-error: var(--color-danger);
+  --tt-warning: var(--color-warning);
+  --tt-info: var(--color-accent);
+}
+
+.home-link {
+  color: var(--color-link);
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.home-link:hover {
+  color: var(--color-accent);
+}
+
+/* ---- ThemeCAD swatch picker ---- */
+.theme-dropdown {
+  position: relative;
+}
+
+.theme-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.theme-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 220px;
+  padding: 8px;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  z-index: 40;
+}
+
+.theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.theme-option:hover,
+.theme-option.active {
+  background: var(--color-surface-2);
+  color: var(--color-brand);
+}
+
+.theme-chips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.theme-chips i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+}
+
 header {
   text-align: center;
-  padding: 28px 16px 8px;
+  padding: 20px 16px 8px;
   z-index: 1;
 }
 
@@ -66,12 +242,18 @@ header h1 {
   font-weight: 900;
   font-size: clamp(2rem, 6vw, 3.4rem);
   letter-spacing: 0.14em;
-  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  background: linear-gradient(
+    90deg,
+    var(--color-brand),
+    var(--color-accent),
+    var(--color-accent-alt),
+    var(--color-brand)
+  );
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(89, 194, 255, 0.35));
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--color-brand) 38%, transparent));
   animation: hue 6s linear infinite;
 }
 @keyframes hue {
@@ -81,11 +263,10 @@ header h1 {
 }
 
 #rule-desc {
-  color: var(--accent);
+  color: var(--color-brand);
   font-size: 1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.9;
   margin-top: 6px;
 }
 
@@ -99,30 +280,30 @@ header h1 {
 }
 
 .hud-card {
-  background: var(--panel);
+  background: color-mix(in oklab, var(--color-surface-1) 86%, transparent);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(120, 160, 255, 0.18);
+  border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
   border-radius: 14px;
   padding: 10px 22px;
   min-width: 130px;
   text-align: center;
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 8px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .hud-card .label {
   display: block;
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--color-text-muted);
 }
 .hud-card .value {
   font-family: 'Orbitron', sans-serif;
   font-weight: 700;
   font-size: 1.7rem;
   line-height: 1.2;
-  color: #fff;
+  color: var(--color-text);
 }
 #score {
   transition: transform 0.12s ease;
@@ -133,13 +314,17 @@ header h1 {
 
 #board-wrap {
   position: relative;
-  background: linear-gradient(180deg, rgba(30, 42, 78, 0.5), rgba(10, 16, 32, 0.6));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-surface-2) 72%, transparent),
+    color-mix(in oklab, var(--color-canvas) 82%, transparent)
+  );
   border-radius: 22px;
   padding: 14px;
-  border: 1px solid rgba(120, 160, 255, 0.22);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    0 0 60px rgba(89, 194, 255, 0.12),
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 50px color-mix(in oklab, var(--color-brand) 16%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   z-index: 1;
 }
@@ -152,17 +337,17 @@ header h1 {
   padding: 2px;
   background: linear-gradient(
     120deg,
-    var(--accent),
+    var(--color-brand),
     transparent 30%,
     transparent 70%,
-    var(--accent2)
+    var(--color-accent)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.6;
+  opacity: 0.65;
   animation: hue 6s linear infinite;
   pointer-events: none;
 }
@@ -184,13 +369,13 @@ canvas {
   transition: transform 0.15s ease;
 }
 #indicator.valid {
-  color: #7dffb0;
-  text-shadow: 0 0 18px rgba(80, 255, 150, 0.7);
+  color: var(--color-success);
+  text-shadow: 0 0 18px color-mix(in oklab, var(--color-success) 65%, transparent);
   animation: pop 0.35s ease;
 }
 #indicator.invalid {
-  color: #ff6b8a;
-  text-shadow: 0 0 16px rgba(255, 80, 110, 0.6);
+  color: var(--color-danger);
+  text-shadow: 0 0 16px color-mix(in oklab, var(--color-danger) 60%, transparent);
   animation: shakeText 0.35s ease;
 }
 @keyframes pop {
@@ -221,14 +406,14 @@ canvas {
 /* ---- Config menu ---- */
 #config-menu {
   position: relative;
-  background: var(--panel);
+  background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
   backdrop-filter: blur(16px);
   border-radius: 20px;
   padding: 30px 28px;
-  border: 1px solid rgba(120, 160, 255, 0.22);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.6),
-    0 0 50px rgba(120, 100, 255, 0.15);
+    0 24px 70px rgba(0, 0, 0, 0.35),
+    0 0 50px color-mix(in oklab, var(--color-brand) 16%, transparent);
   width: 380px;
   max-width: 92vw;
   z-index: 1;
@@ -240,7 +425,7 @@ canvas {
   font-size: 1.3rem;
   letter-spacing: 0.12em;
   text-align: center;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -253,15 +438,15 @@ canvas {
   gap: 12px;
 }
 .cfg-row label {
-  opacity: 0.85;
+  color: var(--color-text);
   font-size: 0.98rem;
   letter-spacing: 0.03em;
 }
 .cfg-row input,
 .cfg-row select {
-  background: rgba(10, 16, 32, 0.7);
-  color: var(--text);
-  border: 1px solid rgba(120, 160, 255, 0.28);
+  background: color-mix(in oklab, var(--color-surface-2) 85%, transparent);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
   border-radius: 8px;
   padding: 8px 10px;
   font-family: 'Rajdhani', sans-serif;
@@ -273,8 +458,8 @@ canvas {
 .cfg-row input:focus,
 .cfg-row select:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(89, 194, 255, 0.2);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand) 25%, transparent);
 }
 .cfg-row input[type='number'] {
   width: 80px;
@@ -300,25 +485,25 @@ button.secondary {
     filter 0.2s;
 }
 button.primary {
-  color: #05070f;
-  background: linear-gradient(120deg, var(--accent), var(--accent3));
-  box-shadow: 0 10px 30px rgba(52, 245, 197, 0.35);
+  color: var(--color-canvas);
+  background: linear-gradient(120deg, var(--color-brand), var(--color-accent));
+  box-shadow: 0 10px 30px color-mix(in oklab, var(--color-brand) 32%, transparent);
 }
 button.primary:hover {
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.08);
-  box-shadow: 0 14px 40px rgba(52, 245, 197, 0.5);
+  box-shadow: 0 14px 40px color-mix(in oklab, var(--color-brand) 48%, transparent);
 }
 button.primary:active {
   transform: translateY(0) scale(0.99);
 }
 button.secondary {
-  color: var(--text);
-  background: rgba(30, 42, 78, 0.8);
-  border: 1px solid rgba(120, 160, 255, 0.3);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
   width: auto;
 }
 button.secondary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
 }

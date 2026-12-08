@@ -16,7 +16,8 @@ import { Selection } from '../input/Selection.js';
 import { InputController } from '../input/InputController.js';
 import { ScoreManager } from './ScoreManager.js';
 import { Renderer } from '../render/Renderer.js';
-import { keyOf, coordKey } from '../model/coords.js';
+import { themePalette } from '../color/palette.js';
+import { coordKey } from '../model/coords.js';
 
 export class Game {
   constructor(canvas, config = {}) {
@@ -33,8 +34,10 @@ export class Game {
       maxSelection = 4,
       straightLine = false,
       suppressZero = false,
+      audio = null,
     } = config;
 
+    this.audio = audio;
     this.suppressZero = suppressZero;
     this.board = new Board({ cols, rows, size, valueRange, suppressZero });
 
@@ -95,10 +98,25 @@ export class Game {
       this._combo = 0;
       if (this.comboEl) this.comboEl.textContent = '×1';
     }
+    if (this.audio) {
+      const remainingMs = Math.max(0, this._comboUntil - now);
+      const comboPressure = this._combo > 0 ? Math.max(0, Math.min(1, 1 - remainingMs / 2600)) : 0;
+      this.audio.update(dt / 1000, {
+        combo: this._combo,
+        selectionLen: this.selection.length,
+        comboPressure,
+      });
+    }
     if (!this._animating) {
       this.renderer.render(this.selection.coords, null, dt);
     }
     requestAnimationFrame(this._loop);
+  }
+
+  _xNorm(coord) {
+    if (!coord || !this.canvas.width) return 0.5;
+    const p = this.board.grid.toPixel(coord);
+    return Math.max(0, Math.min(1, p.x / this.canvas.width));
   }
 
   _selectionTiles() {
@@ -110,6 +128,7 @@ export class Game {
     console.log('[Game] Selection start at coord:', coord);
     this.selection.clear();
     this.selection.add(coord);
+    this.audio?.sfx.playTileSelect({ stepIndex: 0, xNorm: this._xNorm(coord) });
     this._updateIndicator();
     this._draw();
   }
@@ -119,12 +138,20 @@ export class Game {
     // Allow drag-back to remove the last tile.
     if (this.selection.tryBacktrack(coord)) {
       console.log('[Game] Backtracked to coord:', coord);
+      this.audio?.sfx.playTileBacktrack({
+        stepIndex: Math.max(0, this.selection.length - 1),
+        xNorm: this._xNorm(coord),
+      });
       this._updateIndicator();
       this._draw();
       return;
     }
     if (this.selection.add(coord)) {
       console.log('[Game] Added coord to selection:', coord, '- length:', this.selection.length);
+      this.audio?.sfx.playTileSelect({
+        stepIndex: this.selection.length - 1,
+        xNorm: this._xNorm(coord),
+      });
       this._updateIndicator();
       this._draw();
     }
@@ -198,18 +225,23 @@ export class Game {
       const tile = this.board.getTile(coord);
       const pal = this.renderer.paletteFor(tile ? tile.value : 0);
       this.renderer.spawnBurst(p.x, p.y, pal.base, 16, 1 + multiplier * 0.25);
-      this.renderer.spawnBurst(p.x, p.y, '#ffffff', 6, 0.8);
+      this.renderer.spawnBurst(p.x, p.y, themePalette.get('selected'), 6, 0.8);
       this.renderer.spawnRipple(p.x, p.y, pal.glow);
     }
     cx /= coords.length;
     cy /= coords.length;
-    this.renderer.spawnFloater(cx, cy - 6, `+${gained}`, '#ffe066', true);
+    this.audio?.sfx.playClear({
+      count: coords.length,
+      combo: multiplier,
+      xNorm: this.canvas.width ? cx / this.canvas.width : 0.5,
+    });
+    this.renderer.spawnFloater(cx, cy - 6, `+${gained}`, themePalette.get('warning'), true);
     if (multiplier > 1) {
       this.renderer.spawnFloater(
         cx,
         cy - this.board.grid.size * 1.4,
         `${multiplier}x COMBO`,
-        '#ff6ad5',
+        themePalette.get('accent'),
         true
       );
     }
@@ -306,7 +338,10 @@ export class Game {
         this._rafId = 0;
         // Little landing sparkle burst.
         for (const m of a.moves) {
-          this.renderer.spawnBurst(m.to.x, m.to.y, '#ffffff', 3, 0.5);
+          this.renderer.spawnBurst(m.to.x, m.to.y, themePalette.get('selected'), 3, 0.5);
+        }
+        if (a.moves.length > 0) {
+          this.audio?.sfx.playTileLand();
         }
         this._draw();
       }
@@ -334,10 +369,11 @@ export class Game {
   _rejectFeedback() {
     console.log('[Game] Selection rejected - no match');
     this._showIndicator('No match', 'invalid');
+    this.audio?.sfx.playReject();
     this.renderer.addShake(6, 180);
     for (const coord of this.selection.coords) {
       const p = this.board.grid.toPixel(coord);
-      this.renderer.spawnBurst(p.x, p.y, '#ff5c7c', 8, 0.7);
+      this.renderer.spawnBurst(p.x, p.y, themePalette.get('danger'), 8, 0.7);
     }
   }
 

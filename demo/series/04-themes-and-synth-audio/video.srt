@@ -1,0 +1,32 @@
+1
+00:00:02,772 --> 00:00:10,692
+Number Crush pairs perceptual OKLCH themes from ThemeCAD with a procedural Tartlet soundtrack that reacts live to your play.
+
+2
+00:00:11,183 --> 00:00:19,983
+Let us launch a game in the default Synthwave theme, then explore how switching palettes repaints both the interface and every canvas hex tile.
+
+3
+00:00:21,007 --> 00:00:27,007
+Open the Theme picker and select Blueprint for a crisp technical dark palette with gold accents.
+
+4
+00:00:28,032 --> 00:00:34,912
+Prefer a bright workspace? Matcha switches cleanly to a high-contrast light scheme while keeping every digit legible.
+
+5
+00:00:35,923 --> 00:00:42,243
+And High Contrast maximizes luminance separation for accessibility alongside digit-driven gameplay.
+
+6
+00:00:43,218 --> 00:00:51,938
+Next, open the Synth drawer to inspect the live Tartlet adaptive soundtrack player, whose parameters morph with your selection length and combo streaks.
+
+7
+00:00:52,929 --> 00:01:00,929
+You can also toggle Sound on or off at any time from the top bar, or clear hex chains right alongside the live synth readout.
+
+8
+00:01:02,269 --> 00:01:11,069
+Accessible OKLCH palettes and procedural Web Audio make Number Crush crisp to read and satisfying to play in any environment.
+

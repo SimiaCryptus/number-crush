@@ -1,0 +1,87 @@
+// Number Crush — Swung Lo-Fi Jazz Lounge Soundtrack (F major, 102 BPM)
+setcpm(102 / 4);
+
+// --- Global adaptive soundtrack parameters ---
+const filterHz = param('cutoff', 1200, 350, 4200);
+const spaceAmt = param('space', 0.28, 0.05, 0.72);
+const energyLvl = param('energy', 0.42, 0.15, 0.95);
+const tensionLvl = param('tension', 0.18, 0.1, 0.9);
+
+// --- Backing bed (orbit 0): Swung brushed jazz kit ---
+drums: stack(
+  s('bd ~ [~ bd?0.4] ~').seed('crush').lpf(240).gain(0.44),
+  s('~ rim ~ rim').room(0.22).gain(0.32),
+  s('rd [rd@2 rd] rd [rd@2 rd]').pan(0.64).gain(0.26),
+  s('pink*8').hpf(3200).lpf(7600).decay(0.06).sustain(0).swing(4).pan(0.36).gain(0.045)
+)
+  .orbit(0)
+  .room(0.14);
+
+// --- Plucked upright bass walking line (Fmaj7 -> Dm7 -> Gm7 -> C7) ---
+bass: note('<[f1 a1 c2 e2] [d2 f2 a2 c3] [g1 bb1 d2 f2] [c2 e2 g2 bb2]>')
+  .s('sine')
+  .shape(0.14)
+  .orbit(0)
+  .lpf(filterHz)
+  .attack(0.005)
+  .decay(0.34)
+  .sustain(0.28)
+  .release(0.14)
+  .gain(0.48);
+
+// --- Warm Rhodes Electric Piano comping (FM ratio 2 + gentle tremolo) ---
+chords: note('<[f3,a3,c4,e4] [d3,f3,a3,c4] [g3,bb3,d4,f4] [e3,g3,bb3,c4]>')
+  .struct('x ~ ~ [~ x] ~ x ~ ~')
+  .s('sine')
+  .fm(1.1)
+  .fmh(2)
+  .trem(4.2)
+  .tremdepth(0.22)
+  .orbit(0)
+  .lpf(2400)
+  .attack(0.004)
+  .decay(0.85)
+  .sustain(0.22)
+  .release(0.55)
+  .room(spaceAmt)
+  .gain(0.26);
+
+// --- Warm jazz clarinet guide-tone counter-line rising with board tension ---
+tension: n('<2 4 6 5 4 2 1 0>*2')
+  .scale('F4:major')
+  .s('square')
+  .pw(0.5)
+  .swing(4)
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.025)
+  .decay(0.2)
+  .sustain(0.35)
+  .release(0.18)
+  .gain(tensionLvl)
+  .velocity(0.38)
+  .slow(2);
+
+// --- Sparkling motor-tremolo Vibraphone melody (orbit 1) ---
+arp: n('0 2 4 6 7 6 4 2')
+  .iter(4)
+  .scale('F4:major')
+  .swing(4)
+  .s('sine')
+  .fm(1.9)
+  .fmh(4)
+  .trem(5.2)
+  .tremdepth(0.28)
+  .orbit(1)
+  .lpf(filterHz)
+  .delay(0.24)
+  .delaytime(3 / 16)
+  .delayfeedback(0.3)
+  .pan(sine.range(0.22, 0.78).slow(6))
+  .attack(0.002)
+  .decay(0.42)
+  .sustain(0)
+  .release(0.45)
+  .gain(energyLvl)
+  .velocity(0.4);
