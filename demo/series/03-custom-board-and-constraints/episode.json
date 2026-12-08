@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-custom-board-and-constraints",
+  "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T14:38:08.583Z",
+  "theme": "synthwave",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Custom grid size, negative tiles, suppress zero, and straight-line mode",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression.",
+          "imageRelPath": "screenshots/01-custom-config.png",
+          "alt": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Compact 6×7 hex board with signed non-zero tiles.",
+          "imageRelPath": "screenshots/02-signed-hex-board.png",
+          "alt": "Compact 6×7 hex board with signed non-zero tiles."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cleared a signed straight-line sum of 5 (Score: 100).",
+          "imageRelPath": "screenshots/03-negative-clear.png",
+          "alt": "Cleared a signed straight-line sum of 5 (Score: 100)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Columns refilled after second straight-line clear (Score: 160).",
+          "imageRelPath": "screenshots/04-straight-line-cascade.png",
+          "alt": "Columns refilled after second straight-line clear (Score: 160)."
+        }
+      ],
+      "durationMs": 6885
+    }
+  ]
+}

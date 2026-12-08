@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T14:38:18.183Z",
+  "episodes": [
+    {
+      "slug": "01-basics-and-combos",
+      "title": "Episode 1 — Hex Board Basics & Combos",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-arithmetic-rules",
+      "title": "Episode 2 — Constraint Rules Explorer",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-custom-board-and-constraints",
+      "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-themes-and-synth-audio",
+      "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}

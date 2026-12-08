@@ -96,17 +96,17 @@ test("Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer", 
   };
 
   await narrator.speakDuring(page, NARRATION.blueprint, async () => {
-    await selectTheme("blueprint");
+    await selectTheme("hydroZone");
   });
-  await demo.capture(page, "theme-blueprint", "Live switch to the Blueprint dark OKLCH palette.");
+  await demo.capture(page, "theme-blueprint", "Live switch to the Hydro Zone dark OKLCH palette.");
 
   await narrator.speakDuring(page, NARRATION.matcha, async () => {
-    await selectTheme("matcha");
+    await selectTheme("powerUp");
   });
-  await demo.capture(page, "theme-matcha", "Live switch to the Matcha light OKLCH palette.");
+  await demo.capture(page, "theme-matcha", "Live switch to the Power Up light OKLCH palette.");
 
   await narrator.speakDuring(page, NARRATION.highContrast, async () => {
-    await selectTheme("highContrast");
+    await selectTheme("hardcoreMode");
   });
   await demo.capture(page, "theme-high-contrast", "High Contrast theme for maximum luminance separation.");
 

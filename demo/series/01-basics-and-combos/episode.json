@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-basics-and-combos",
+  "title": "Episode 1 — Hex Board Basics & Combos",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T14:37:52.243Z",
+  "theme": "synthwave",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Hex board basics, backtracking, and combo chains",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Game Setup screen configured for Sum equals 10.",
+          "imageRelPath": "screenshots/01-setup-menu.png",
+          "alt": "Game Setup screen configured for Sum equals 10."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
+          "imageRelPath": "screenshots/02-initial-board.png",
+          "alt": "Fresh 8×9 hexagonal board with Score and Combo HUD."
+        },
+        {
+          "kind": "screenshot",
+          "text": "First valid clear resolved (Score: 60).",
+          "imageRelPath": "screenshots/03-first-clear.png",
+          "alt": "First valid clear resolved (Score: 60)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stacked combo multiplier active (×3).",
+          "imageRelPath": "screenshots/04-combo-chain.png",
+          "alt": "Stacked combo multiplier active (×3)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Invalid selection is rejected with red burst particles and shake.",
+          "imageRelPath": "screenshots/05-invalid-reject.png",
+          "alt": "Invalid selection is rejected with red burst particles and shake."
+        }
+      ],
+      "durationMs": 12091
+    }
+  ]
+}

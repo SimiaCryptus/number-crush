@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-synth-audio",
+  "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-08T14:38:17.869Z",
+  "theme": "synthwave",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Active board rendered in the default Synthwave theme.",
+          "imageRelPath": "screenshots/01-theme-synthwave.png",
+          "alt": "Active board rendered in the default Synthwave theme."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live switch to the Hydro Zone dark OKLCH palette.",
+          "imageRelPath": "screenshots/02-theme-blueprint.png",
+          "alt": "Live switch to the Hydro Zone dark OKLCH palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live switch to the Power Up light OKLCH palette.",
+          "imageRelPath": "screenshots/03-theme-matcha.png",
+          "alt": "Live switch to the Power Up light OKLCH palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "High Contrast theme for maximum luminance separation.",
+          "imageRelPath": "screenshots/04-theme-high-contrast.png",
+          "alt": "High Contrast theme for maximum luminance separation."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Tartlet Adaptive Soundtrack drawer expanded above the board.",
+          "imageRelPath": "screenshots/05-synth-drawer-open.png",
+          "alt": "Tartlet Adaptive Soundtrack drawer expanded above the board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cleared hex chain while the Tartlet synth drawer is open.",
+          "imageRelPath": "screenshots/06-synth-and-clear.png",
+          "alt": "Cleared hex chain while the Tartlet synth drawer is open."
+        }
+      ],
+      "durationMs": 9208
+    }
+  ]
+}
