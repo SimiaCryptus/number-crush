@@ -918,7 +918,391 @@ kbd {
   .start-screen h1,
   #board-wrap::after,
   #indicator.valid,
-  #indicator.invalid {
+  #indicator.invalid,
+  #mp-timer-card.mp-timer-warn,
+  #mp-timer-card.mp-timer-urgent,
+  #board-wrap.mp-attack-flash {
     animation: none;
+  }
+}
+
+/* ---- Multiplayer Lobby Banner, Rival Strip, Timer & Results ---- */
+.mp-banner {
+  width: min(620px, 94vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 6px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--color-surface-1) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklab, var(--color-brand) 55%, var(--color-border));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.mp-banner[hidden] {
+  display: none;
+}
+
+.mp-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mp-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-banner-status {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mp-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-btn {
+  width: auto !important;
+  margin-top: 0 !important;
+  padding: 9px 14px !important;
+  font-size: 0.8rem !important;
+  min-height: 40px;
+}
+
+.mp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  filter: none !important;
+}
+
+.mp-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mp-qr {
+  padding: 4px;
+  border-radius: 10px;
+  background: #ffffff;
+  line-height: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+}
+
+.mp-qr svg {
+  display: block;
+  border-radius: 6px;
+}
+
+.mp-qr-caption {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.mp-rivals {
+  width: min(680px, 96vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 4px;
+  z-index: 2;
+}
+
+.mp-rivals[hidden] {
+  display: none;
+}
+
+.mp-rival-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  max-width: 190px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition:
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mp-rival-card.is-self {
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-brand) 14%, var(--color-surface-1));
+}
+
+.mp-rival-card.is-leader {
+  border-color: var(--color-accent);
+}
+
+.mp-rival-card.is-offline {
+  opacity: 0.5;
+}
+
+.mp-rival-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex-shrink: 0;
+}
+
+.mp-rival-card.is-offline .mp-dot {
+  background: var(--color-text-muted);
+}
+
+.mp-rival-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-rival-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-rival-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.mp-badge-combo {
+  background: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface-2));
+  color: var(--color-accent);
+}
+
+.mp-badge-lock {
+  background: color-mix(in oklab, var(--color-danger) 22%, var(--color-surface-2));
+  color: var(--color-danger);
+}
+
+.mp-badge-done {
+  margin-left: auto;
+  background: color-mix(in oklab, var(--color-success) 22%, var(--color-surface-2));
+  color: var(--color-success);
+}
+
+#mp-timer-card[hidden] {
+  display: none;
+}
+
+#mp-timer-card.mp-timer-warn {
+  border-color: var(--color-warning);
+  animation: mpTimerPulse 1s ease-in-out infinite;
+}
+
+#mp-timer-card.mp-timer-warn .value {
+  color: var(--color-warning);
+}
+
+#mp-timer-card.mp-timer-urgent {
+  border-color: var(--color-danger);
+  animation: mpTimerPulse 0.55s ease-in-out infinite;
+}
+
+#mp-timer-card.mp-timer-urgent .value {
+  color: var(--color-danger);
+}
+
+@keyframes mpTimerPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 24px color-mix(in oklab, var(--color-warning) 55%, transparent);
+  }
+}
+
+#board-wrap.mp-attack-flash {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 38px color-mix(in oklab, var(--color-danger) 75%, transparent),
+    inset 0 0 24px color-mix(in oklab, var(--color-danger) 35%, transparent);
+  border-color: var(--color-danger);
+}
+
+.mp-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 6;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.mp-toast[hidden] {
+  display: none;
+}
+
+.mp-toast-incoming {
+  background: color-mix(in oklab, var(--color-danger) 28%, var(--color-surface-1));
+  border: 1px solid var(--color-danger);
+  color: var(--color-text);
+}
+
+.mp-toast-outgoing {
+  background: color-mix(in oklab, var(--color-brand) 24%, var(--color-surface-1));
+  border: 1px solid var(--color-brand);
+  color: var(--color-text);
+}
+
+.mp-toast-info {
+  background: color-mix(in oklab, var(--color-surface-2) 92%, transparent);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.mp-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--color-canvas) 62%, transparent);
+  backdrop-filter: blur(4px);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.4rem, 9vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--color-brand);
+  text-shadow: 0 0 28px color-mix(in oklab, var(--color-brand) 70%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mp-countdown[hidden] {
+  display: none;
+}
+
+.mp-results-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-result-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-surface-2) 78%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
+}
+
+.mp-result-row.is-winner {
+  border-color: var(--color-accent);
+  background: color-mix(in oklab, var(--color-accent) 16%, var(--color-surface-2));
+}
+
+.mp-result-row.is-self {
+  border-color: var(--color-brand);
+}
+
+.mp-result-rank {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.mp-result-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-result-detail {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.mp-result-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+@media (max-width: 640px) {
+  .mp-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  .mp-banner-head,
+  .mp-banner-actions {
+    justify-content: center;
+  }
+
+  .mp-result-row {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .mp-result-detail {
+    display: none;
   }
 }

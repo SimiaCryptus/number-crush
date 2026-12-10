@@ -18,6 +18,7 @@ import { ScoreManager } from './ScoreManager.js';
 import { Renderer } from '../render/Renderer.js';
 import { themePalette } from '../color/palette.js';
 import { coordKey } from '../model/coords.js';
+import { createSeededRng } from '../model/rng.js';
 
 export class Game {
   constructor(canvas, config = {}) {
@@ -36,8 +37,11 @@ export class Game {
       suppressZero = false,
       classic = false,
       topology = classic ? 'square' : 'hex',
+      rng = Math.random,
       audio = null,
       onScoreChange = null,
+      onClear = null,
+      multiplayer = false,
     } = config;
 
     this.audio = audio;
@@ -45,7 +49,13 @@ export class Game {
     this.topology = topology;
     this.suppressZero = suppressZero;
     this.onScoreChange = onScoreChange;
-    this.board = new Board({ cols, rows, size, valueRange, suppressZero, topology });
+    this.onClear = onClear;
+    this.multiplayer = Boolean(multiplayer);
+    this._frozen = false;
+    this._clears = 0;
+    this._maxCombo = 0;
+    this._attackRng = createSeededRng((Date.now() ^ 0x5bf03635) >>> 0);
+    this.board = new Board({ cols, rows, size, valueRange, rng, suppressZero, topology });
 
     // Size the canvas to comfortably fit the configured grid.
     const bounds = this.board.grid.pixelBounds ? this.board.grid.pixelBounds() : null;
@@ -107,6 +117,113 @@ export class Game {
     return this._paused;
   }
 
+  isFrozen() {
+    return this._frozen;
+  }
+
+  setFrozen(frozen) {
+    this._frozen = Boolean(frozen);
+    if (this._frozen) {
+      this.cancelSelection();
+    }
+  }
+
+  getLockedCount() {
+    let locked = 0;
+    this.board.forEachTile((tile) => {
+      if (tile.special === 'stone') locked += 1;
+    });
+    return locked;
+  }
+
+  getStats() {
+    return {
+      score: this.score.score,
+      combo: this._combo,
+      clears: this._clears,
+      maxCombo: this._maxCombo,
+      locked: this.getLockedCount(),
+    };
+  }
+
+  applyLockAttack(count, senderName = 'Rival') {
+    const requested = Math.max(0, Math.floor(Number(count) || 0));
+    if (requested <= 0 || !this._running) {
+      return { lockedApplied: 0, extended: 0, totalLocked: this.getLockedCount() };
+    }
+
+    const now = performance.now();
+    const lockDurationMs = 12000;
+    const maxLocked = Math.max(1, Math.floor(this.board.tiles.size * 0.4));
+    const selectedKeys = new Set(this.selection.coords.map(coordKey));
+
+    const lockedTiles = [];
+    const unlockedCandidates = [];
+    const unlockedSelectedFallback = [];
+
+    this.board.forEachTile((tile) => {
+      if (tile.special === 'stone') {
+        lockedTiles.push(tile);
+      } else if (selectedKeys.has(coordKey(tile.coord))) {
+        unlockedSelectedFallback.push(tile);
+      } else {
+        unlockedCandidates.push(tile);
+      }
+    });
+
+    const pool = unlockedCandidates.length > 0 ? unlockedCandidates : unlockedSelectedFallback;
+    const availableSlots = Math.max(0, maxLocked - lockedTiles.length);
+    const toLock = Math.min(requested, availableSlots, pool.length);
+
+    let lockedApplied = 0;
+    for (let i = 0; i < toLock; i++) {
+      const idx = Math.floor(this._attackRng() * pool.length);
+      const [tile] = pool.splice(idx, 1);
+      if (!tile) break;
+      tile.special = 'stone';
+      tile.lockUntil = now + lockDurationMs;
+      lockedTiles.push(tile);
+      lockedApplied += 1;
+
+      const p = this.board.grid.toPixel(tile.coord);
+      this.renderer.markPop(tile.id);
+      this.renderer.spawnBurst(p.x, p.y, themePalette.get('danger'), 12, 0.9);
+      this.renderer.spawnRipple(p.x, p.y, themePalette.get('danger'));
+      this.renderer.spawnFloater(p.x, p.y - 6, 'LOCKED!', themePalette.get('danger'), false);
+    }
+
+    // Any excess locks beyond the 40% board cap extend existing locks by +2s.
+    let extended = 0;
+    const overflow = requested - lockedApplied;
+    if (overflow > 0 && lockedTiles.length > 0) {
+      const maxCapUntil = now + 16000;
+      for (const tile of lockedTiles) {
+        tile.lockUntil = Math.min(maxCapUntil, Math.max(now, tile.lockUntil) + overflow * 2000);
+      }
+      extended = overflow;
+    }
+
+    if (lockedApplied > 0 || extended > 0) {
+      // Cancel selection if a selected tile got locked.
+      if (
+        !this.selection.isEmpty() &&
+        this.selection.coords.some((c) => this.board.getTile(c)?.special === 'stone')
+      ) {
+        this.cancelSelection();
+      }
+      this.renderer.addShake(8, 220);
+      this.audio?.sfx.playReject();
+      const label =
+        lockedApplied > 0
+          ? `${senderName} locked ${lockedApplied} tile${lockedApplied > 1 ? 's' : ''}!`
+          : `${senderName} reinforced locks!`;
+      this._showIndicator(label, 'invalid');
+      this._draw();
+    }
+
+    return { lockedApplied, extended, totalLocked: lockedTiles.length };
+  }
+
   pause() {
     if (!this._running || this._paused) return;
     this._paused = true;
@@ -149,6 +266,15 @@ export class Game {
       this._combo = 0;
       if (this.comboEl) this.comboEl.textContent = '×1';
     }
+    // Auto-thaw expired stone locks (12s max duration).
+    this.board.forEachTile((tile) => {
+      if (tile.special === 'stone' && tile.lockUntil > 0 && now >= tile.lockUntil) {
+        tile.special = null;
+        tile.lockUntil = 0;
+        const p = this.board.grid.toPixel(tile.coord);
+        this.renderer.spawnRipple(p.x, p.y, themePalette.get('warning'));
+      }
+    });
     if (this.audio) {
       const remainingMs = Math.max(0, this._comboUntil - now);
       const comboPressure = this._combo > 0 ? Math.max(0, Math.min(1, 1 - remainingMs / 2600)) : 0;
@@ -175,7 +301,14 @@ export class Game {
   }
 
   _onStart(coord) {
-    if (this._animating || this._paused) return;
+    if (this._animating || this._paused || this._frozen) return;
+    const tile = this.board.getTile(coord);
+    if (!tile) return;
+    if (tile.special === 'stone') {
+      this._showIndicator('Locked! Clear an adjacent tile', 'invalid');
+      this.audio?.sfx.playReject();
+      return;
+    }
     console.log('[Game] Selection start at coord:', coord);
     this.selection.clear();
     this.selection.add(coord);
@@ -185,7 +318,9 @@ export class Game {
   }
 
   _onMove(coord) {
-    if (this._animating || this._paused) return;
+    if (this._animating || this._paused || this._frozen) return;
+    const tile = this.board.getTile(coord);
+    if (!tile || tile.special === 'stone') return;
     // Allow drag-back to remove the last tile.
     if (this.selection.tryBacktrack(coord)) {
       console.log('[Game] Backtracked to coord:', coord);
@@ -209,7 +344,7 @@ export class Game {
   }
 
   _onEnd() {
-    if (this._animating || this._paused) return;
+    if (this._animating || this._paused || this._frozen) return;
     const tiles = this._selectionTiles();
     const longEnough = this.selection.hasValidLength();
     const result = longEnough ? this.rules.evaluate(tiles) : { valid: false };
@@ -240,9 +375,34 @@ export class Game {
     else this._combo = 1;
     this._comboUntil = now + 2600;
     const multiplier = this._combo;
+    this._clears += 1;
+    if (multiplier > this._maxCombo) this._maxCombo = multiplier;
+
+    // Shatter any adjacent 'stone' locked tiles (+5 bonus pts each).
+    const clearedKeys = new Set(coords.map(coordKey));
+    const shatteredSet = new Set();
+    let shatteredLocks = 0;
+    for (const coord of coords) {
+      for (const nCoord of this.board.neighborCoords(coord)) {
+        const nKey = coordKey(nCoord);
+        if (clearedKeys.has(nKey) || shatteredSet.has(nKey)) continue;
+        const nTile = this.board.getTile(nCoord);
+        if (nTile && nTile.special === 'stone') {
+          shatteredSet.add(nKey);
+          nTile.special = null;
+          nTile.lockUntil = 0;
+          shatteredLocks += 1;
+          const np = this.board.grid.toPixel(nCoord);
+          this.renderer.spawnBurst(np.x, np.y, themePalette.get('success'), 12, 1.0);
+          this.renderer.spawnRipple(np.x, np.y, themePalette.get('warning'));
+          this.renderer.spawnFloater(np.x, np.y - 6, '+5 UNLOCK!', themePalette.get('success'), false);
+        }
+      }
+    }
+    const shatterBonus = shatteredLocks * 5;
 
     const base = this.score.scoreClear(coords.length);
-    const gained = base * multiplier;
+    const gained = base * multiplier + shatterBonus;
     this.score.score += gained - base;
     console.log(
       '[Game] Clear resolved - cleared',
@@ -254,6 +414,16 @@ export class Game {
     );
     if (this.scoreEl) this.scoreEl.textContent = String(this.score.score);
     this.onScoreChange?.(this.score.score);
+    this.onClear?.({
+      count: coords.length,
+      combo: multiplier,
+      gained,
+      score: this.score.score,
+      clears: this._clears,
+      maxCombo: this._maxCombo,
+      locked: this.getLockedCount(),
+      shatteredLocks,
+    });
     if (this.scoreEl) {
       this.scoreEl.classList.remove('bump');
       // Force reflow to restart the animation.
@@ -324,7 +494,7 @@ export class Game {
 
         if (i < emptyCount) {
           // Fresh tile spawned above the column, falling into place.
-          const tile = new Tile(this._randomValue(), cell);
+          const tile = new Tile(this.board.nextValue(), cell);
           const rowStep = grid.rowStep ? grid.rowStep() : grid.size * Math.sqrt(3);
           const rise = rowStep * (emptyCount - i);
           moves.push({
@@ -409,14 +579,7 @@ export class Game {
   }
 
   _randomValue() {
-    const [min, max] = this.board.valueRange;
-    let v = min + Math.floor(Math.random() * (max - min + 1));
-    if (this.suppressZero && v === 0 && !(min === 0 && max === 0)) {
-      while (v === 0) {
-        v = min + Math.floor(Math.random() * (max - min + 1));
-      }
-    }
-    return v;
+    return this.board.nextValue();
   }
 
   _rejectFeedback() {

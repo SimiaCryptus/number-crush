@@ -5,6 +5,8 @@ import { makeRule, RULE_REGISTRY } from './rules/rules/index.js';
 import { initThemePicker } from './color/palette.js';
 import { AudioManager } from './audio/audioManager.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { createSeededRng } from './model/rng.js';
+import { initMultiplayer } from './multiplayer.js';
 
 const BEST_STORAGE_KEY = 'cognotik:number-crush:best';
 
@@ -51,6 +53,7 @@ let game = null;
 let isClassicMode = false;
 let lastFocusBeforeModal = null;
 let pausedByHelp = false;
+let mp = { isActive: () => false, leave: () => {} };
 
 // ---- High Score Persistence (isolated between Signature and Classic modes) ----
 function loadBestScores() {
@@ -416,6 +419,7 @@ function startGame() {
   syncBestDisplays();
   if (classicBadge) classicBadge.hidden = !isClassicMode;
   if (pauseBtn) pauseBtn.hidden = false;
+  if (newBoardBtn) newBoardBtn.hidden = false;
   const config = readConfig();
   game = new Game(canvas, {
     ...config,
@@ -429,6 +433,26 @@ function startGame() {
   window.__numberCrush = game;
 }
 
+function launchSeededGame({ seed, onClear } = {}) {
+  menu.style.display = 'none';
+  gameArea.style.display = '';
+  if (game) game.destroy();
+  if (pauseModal) pauseModal.hidden = true;
+  syncBestDisplays();
+  if (classicBadge) classicBadge.hidden = !isClassicMode;
+  if (pauseBtn) pauseBtn.hidden = true;
+  if (newBoardBtn) newBoardBtn.hidden = true;
+  const config = readConfig();
+  game = new Game(canvas, {
+    ...config,
+    rng: createSeededRng(seed),
+    multiplayer: true,
+    onClear,
+    audio,
+  });
+  window.__numberCrush = game;
+}
+
 function launchGame() {
   menu.style.display = 'none';
   gameArea.style.display = '';
@@ -438,6 +462,8 @@ function launchGame() {
 function returnToMenu() {
   if (pauseModal) pauseModal.hidden = true;
   if (pauseBtn) pauseBtn.hidden = true;
+  if (newBoardBtn) newBoardBtn.hidden = false;
+  if (restartBtn) restartBtn.textContent = '⟲ CHANGE SETTINGS';
   gameArea.style.display = 'none';
   menu.style.display = '';
   if (game) {
@@ -449,7 +475,7 @@ function returnToMenu() {
 }
 
 function pauseGame() {
-  if (!isPlaying() || game.isPaused()) return;
+  if (mp.isActive() || !isPlaying() || game.isPaused()) return;
   game.pause();
   if (pauseSummary) {
     const modeLabel = isClassicMode ? 'Classic Square' : 'Signature Hex';
@@ -473,7 +499,7 @@ function resumeGame() {
 }
 
 function togglePause() {
-  if (!isPlaying()) return;
+  if (mp.isActive() || !isPlaying()) return;
   if (game.isPaused()) resumeGame();
   else pauseGame();
 }
@@ -482,7 +508,7 @@ function togglePause() {
 function openHelp() {
   if (!helpModal || !helpModal.hidden) return;
   lastFocusBeforeModal = document.activeElement;
-  if (isPlaying() && !game.isPaused()) {
+  if (!mp.isActive() && isPlaying() && !game.isPaused()) {
     game.pause();
     pausedByHelp = true;
   } else {
@@ -520,10 +546,14 @@ form.addEventListener('submit', async (e) => {
 
 restartBtn?.addEventListener('click', () => {
   audio.sfx.playUiClick();
+  if (mp.isActive()) {
+    mp.leave();
+  }
   returnToMenu();
 });
 
 newBoardBtn?.addEventListener('click', () => {
+  if (mp.isActive()) return;
   audio.sfx.playUiClick();
   startGame();
 });
@@ -578,7 +608,7 @@ helpModal?.addEventListener('click', (e) => {
 
 // ---- Background Tab Auto-Pause ----
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && isPlaying() && !game.isPaused()) {
+  if (document.hidden && !mp.isActive() && isPlaying() && !game.isPaused()) {
     pauseGame();
   }
 });
@@ -646,13 +676,19 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  if ((e.key === 'p' || e.key === 'P') && isPlaying() && helpModal?.hidden) {
+  if ((e.key === 'p' || e.key === 'P') && !mp.isActive() && isPlaying() && helpModal?.hidden) {
     e.preventDefault();
     togglePause();
     return;
   }
 
-  if ((e.key === 'r' || e.key === 'R') && isPlaying() && helpModal?.hidden && pauseModal?.hidden) {
+  if (
+    (e.key === 'r' || e.key === 'R') &&
+    !mp.isActive() &&
+    isPlaying() &&
+    helpModal?.hidden &&
+    pauseModal?.hidden
+  ) {
     e.preventDefault();
     startGame();
     return;
@@ -670,14 +706,31 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+// ---- Multiplayer Registration ----
+mp = initMultiplayer({
+  applyStateToForm,
+  launchSeededGame,
+  getGame: () => game,
+  readFormState,
+  returnToMenu,
+  audio,
+  onActiveChange: (isMpActive) => {
+    if (pauseBtn) pauseBtn.hidden = isMpActive || !isPlaying();
+    if (newBoardBtn) newBoardBtn.hidden = isMpActive;
+    if (restartBtn) {
+      restartBtn.textContent = isMpActive ? '⟲ LEAVE ROOM' : '⟲ CHANGE SETTINGS';
+    }
+  },
+});
+
 // ---- Initial Boot: Autostart or Focus Primary CTA ----
+// When ?room= is present, CognotikMultiplayer auto-joins and calls applyRoomConfig.
 const shouldAutostart =
-  bootParams.get('autostart') === '1' ||
-  bootParams.get('autostart') === 'true' ||
-  bootParams.has('room');
+  !bootParams.has('room') &&
+  (bootParams.get('autostart') === '1' || bootParams.get('autostart') === 'true');
 
 if (shouldAutostart) {
   launchGame();
-} else {
+} else if (!bootParams.has('room')) {
   startBtn?.focus();
 }

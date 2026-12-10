@@ -180,7 +180,7 @@ export class Renderer {
     ctx.stroke();
   }
 
-  _drawTile(cx, cy, value, selected, scale = 1, tileId = null) {
+  _drawTile(cx, cy, value, selected, scale = 1, tileId = null, special = null, lockRemainingMs = 0) {
     const ctx = this.ctx;
     const pal = this.paletteFor(value);
     const theme = this.palette;
@@ -249,6 +249,57 @@ export class Renderer {
     ctx.fillText(String(value), cx, cy + 1.5);
     ctx.fillStyle = theme.get('canvas');
     ctx.fillText(String(value), cx, cy);
+
+    // Stone / Frost lock overlay for multiplayer attack tiles.
+    if (special === 'stone') {
+      const thawingSoon = lockRemainingMs > 0 && lockRemainingMs < 3000;
+      const pulse = thawingSoon ? 0.55 + 0.45 * Math.sin(this._time * 0.018) : 1;
+      const lockColor = thawingSoon ? theme.get('warning') : theme.get('danger');
+
+      ctx.save();
+      this._traceCell(cx, cy, s * 0.92);
+      ctx.clip();
+
+      // Frosted / stony veil so value remains legible for planning.
+      ctx.fillStyle = theme.get('surface2', 0.56);
+      ctx.fillRect(cx - s, cy - s, s * 2, s * 2);
+
+      // Diagonal frost/crack lines.
+      ctx.strokeStyle = theme.get('text', 0.35);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.75, cy - s * 0.3);
+      ctx.lineTo(cx - s * 0.15, cy + s * 0.05);
+      ctx.lineTo(cx + s * 0.55, cy - s * 0.45);
+      ctx.moveTo(cx - s * 0.2, cy + s * 0.55);
+      ctx.lineTo(cx + s * 0.35, cy + s * 0.12);
+      ctx.lineTo(cx + s * 0.75, cy + s * 0.42);
+      ctx.stroke();
+      ctx.restore();
+
+      // Cracked warning/danger rim.
+      ctx.save();
+      this._traceCell(cx, cy, s * 0.92);
+      ctx.lineWidth = 3;
+      ctx.globalAlpha = pulse;
+      ctx.strokeStyle = lockColor;
+      ctx.stroke();
+
+      // Small padlock glyph at bottom-right of tile.
+      const lx = cx + s * 0.36;
+      const ly = cy + s * 0.34;
+      const bw = Math.max(7, s * 0.34);
+      const bh = Math.max(6, s * 0.28);
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = lockColor;
+      ctx.lineWidth = Math.max(1.5, s * 0.075);
+      ctx.beginPath();
+      ctx.arc(lx, ly - bh * 0.45, bw * 0.32, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = lockColor;
+      ctx.fillRect(lx - bw / 2, ly - bh * 0.45, bw, bh);
+      ctx.restore();
+    }
 
     ctx.restore();
   }
@@ -374,6 +425,7 @@ export class Renderer {
     }
 
     // Draw tiles.
+    const now = performance.now();
     this.board.forEachTile((tile) => {
       let { x, y } = this.board.grid.toPixel(tile.coord);
       if (offsets && offsets.has(tile.id)) {
@@ -383,7 +435,9 @@ export class Renderer {
       }
       const selected = selectedSet.has(coordKey(tile.coord));
       const scale = selected ? 1.08 + Math.sin(this._time * 0.015) * 0.03 : 1;
-      this._drawTile(x, y, tile.value, selected, scale, tile.id);
+      const lockRemainingMs =
+        tile.special === 'stone' && tile.lockUntil > 0 ? Math.max(0, tile.lockUntil - now) : 0;
+      this._drawTile(x, y, tile.value, selected, scale, tile.id, tile.special, lockRemainingMs);
     });
 
     this._drawParticles();

@@ -14,5 +14,6 @@ export class Tile {
     this.value = value;
     this.coord = { q: coord.q, r: coord.r };
     this.special = special; // 'wildcard' | 'multiplier' | 'bomb' | 'stone' | null
+    this.lockUntil = 0;
   }
 }

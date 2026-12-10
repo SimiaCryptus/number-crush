@@ -41,6 +41,10 @@ export class Board {
     return v;
   }
 
+  nextValue() {
+    return this._randomValue();
+  }
+
   _fill() {
     for (const cell of this.grid.allCells()) {
       const tile = new Tile(this._randomValue(), cell);
