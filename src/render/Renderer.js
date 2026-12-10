@@ -13,7 +13,12 @@ export class Renderer {
     this.ctx = canvas.getContext('2d');
     this.board = board;
     this.size = board.grid.size;
+    this.isSquare = board.grid.topology === 'square';
     this.palette = palette;
+    this._reducedMotionQuery =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
 
     // Transient visual systems.
     this.particles = [];
@@ -29,7 +34,12 @@ export class Renderer {
   }
 
   // ---- Effects API (called by Game) ----
+  _prefersReducedMotion() {
+    return Boolean(this._reducedMotionQuery?.matches);
+  }
+
   addShake(mag = 8, ms = 220) {
+    if (this._prefersReducedMotion()) return;
     this._shake = { mag, until: this._time + ms };
   }
 
@@ -97,6 +107,35 @@ export class Renderer {
     ctx.closePath();
   }
 
+  _traceSquare(cx, cy, size) {
+    const ctx = this.ctx;
+    const half = size * 0.86;
+    const r = Math.min(half * 0.35, size * 0.28);
+    const x = cx - half;
+    const y = cy - half;
+    const w = half * 2;
+    const h = half * 2;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  _traceCell(cx, cy, size) {
+    if (this.isSquare) {
+      this._traceSquare(cx, cy, size);
+    } else {
+      this._traceHex(cx, cy, size);
+    }
+  }
+
   _drawBackground() {
     const ctx = this.ctx;
     const w = this.canvas.width;
@@ -110,7 +149,8 @@ export class Renderer {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle animated vignette shimmer.
+    // Subtle animated vignette shimmer (disabled when reduced motion is preferred).
+    if (this._prefersReducedMotion()) return;
     const t = this._time * 0.0015;
     const shimmerKeys = ['brand', 'accent', 'accentAlt'];
     ctx.save();
@@ -131,10 +171,10 @@ export class Renderer {
     const ctx = this.ctx;
     const pal = this.palette;
     // Recessed empty-cell socket for depth.
-    this._traceHex(cx, cy, this.size * 0.96);
+    this._traceCell(cx, cy, this.size * 0.96);
     ctx.fillStyle = pal.isLight ? pal.get('surface2', 0.45) : 'rgba(0,0,0,0.28)';
     ctx.fill();
-    this._traceHex(cx, cy, this.size * 0.96);
+    this._traceCell(cx, cy, this.size * 0.96);
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = pal.get('border', pal.isLight ? 0.28 : 0.16);
     ctx.stroke();
@@ -177,7 +217,7 @@ export class Renderer {
       grad.addColorStop(1, pal.shade);
     }
 
-    this._traceHex(cx, cy, s * 0.92);
+    this._traceCell(cx, cy, s * 0.92);
     ctx.fillStyle = grad;
     ctx.fill();
 
@@ -185,18 +225,18 @@ export class Renderer {
 
     // Inner top highlight (glass reflection).
     ctx.save();
-    this._traceHex(cx, cy, s * 0.92);
+    this._traceCell(cx, cy, s * 0.92);
     ctx.clip();
     const hi = ctx.createLinearGradient(cx, cy - s, cx, cy);
     hi.addColorStop(0, theme.isLight ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.45)');
     hi.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = hi;
-    this._traceHex(cx, cy - s * 0.18, s * 0.7);
+    this._traceCell(cx, cy - s * 0.18, s * 0.7);
     ctx.fill();
     ctx.restore();
 
     // Rim.
-    this._traceHex(cx, cy, s * 0.92);
+    this._traceCell(cx, cy, s * 0.92);
     ctx.lineWidth = selected ? 3.5 : 2;
     ctx.strokeStyle = selected ? theme.get('selected') : pal.rim;
     ctx.stroke();
@@ -260,7 +300,7 @@ export class Renderer {
       ctx.globalAlpha = Math.max(0, r.life) * 0.5;
       ctx.strokeStyle = r.color;
       ctx.lineWidth = 3 * r.life;
-      this._traceHex(r.x, r.y, r.r);
+      this._traceCell(r.x, r.y, r.r);
       ctx.stroke();
     }
     ctx.restore();

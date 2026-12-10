@@ -43,6 +43,7 @@ body {
   user-select: none;
   -webkit-user-select: none;
   overflow-x: hidden;
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
 }
 
 /* Animated scanline / grid overlay for arcade vibe */
@@ -76,13 +77,15 @@ body::before {
   justify-content: flex-end;
   gap: 12px;
   padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0
-    max(16px, var(--cognotik-safe-left, 0px));
+    max(16px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
   z-index: 20;
 }
 
 .nav-controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }
 
@@ -90,6 +93,7 @@ body::before {
 .theme-trigger {
   list-style: none;
   cursor: pointer;
+  min-height: 38px;
   padding: 6px 14px;
   border-radius: 10px;
   background: color-mix(in oklab, var(--color-surface-1) 88%, transparent);
@@ -104,10 +108,18 @@ body::before {
     background 0.15s ease;
 }
 
-.nav-btn:hover,
-.theme-trigger:hover {
-  border-color: var(--color-brand);
-  background: var(--color-surface-2);
+.nav-btn-icon {
+  min-width: 38px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .nav-btn:hover,
+  .theme-trigger:hover {
+    border-color: var(--color-brand);
+    background: var(--color-surface-2);
+  }
 }
 
 .nav-btn[aria-pressed='true'],
@@ -190,6 +202,7 @@ tartlet-player {
   gap: 3px;
   max-height: 290px;
   overflow-y: auto;
+  touch-action: pan-y;
 }
 
 .theme-option {
@@ -233,7 +246,105 @@ tartlet-player {
 
 .start-screen {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.start-hook {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+/* ---- Mode Switcher (Signature Hex vs Classic Square) ---- */
+.mode-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-surface-2) 85%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  margin-bottom: 8px;
+}
+
+.mode-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.mode-btn.active,
+.mode-btn[aria-pressed='true'] {
+  background: linear-gradient(120deg, var(--color-brand), var(--color-accent));
+  color: var(--color-on-accent);
+  box-shadow: 0 4px 16px color-mix(in oklab, var(--color-brand) 30%, transparent);
+}
+
+.mode-subtitle {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.welcome-best {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+}
+
+.welcome-best strong {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--color-brand);
+}
+
+#config-menu.classic-mode .signature-only {
+  display: none;
+}
+
+.welcome-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.secondary-subtle {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.secondary-subtle:hover {
+  color: var(--color-text);
+  border-color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-surface-2) 65%, transparent);
 }
 
 .start-screen h1 {
@@ -262,13 +373,51 @@ tartlet-player {
   }
 }
 
+#game-area {
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0
+    max(12px, env(safe-area-inset-left, 0px));
+}
+
+#rule-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+  z-index: 1;
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-brand) 22%, var(--color-surface-2));
+  border: 1px solid var(--color-brand);
+  color: var(--color-brand);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mode-badge[hidden] {
+  display: none;
+}
+
 #rule-desc {
   color: var(--color-brand);
   font-size: 1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: center;
-  margin: 8px 0 4px;
 }
 
 #hud {
@@ -315,6 +464,7 @@ tartlet-player {
 
 #board-wrap {
   position: relative;
+  max-width: 100%;
   background: linear-gradient(
     180deg,
     color-mix(in oklab, var(--color-surface-2) 72%, transparent),
@@ -328,6 +478,9 @@ tartlet-player {
     0 0 50px color-mix(in oklab, var(--color-brand) 16%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   z-index: 1;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
 }
 /* Neon border sweep */
 #board-wrap::after {
@@ -355,8 +508,21 @@ tartlet-player {
 
 canvas {
   display: block;
+  max-width: 100%;
+  height: auto;
   touch-action: none;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
   border-radius: 12px;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  z-index: 1;
 }
 
 #indicator {
@@ -515,6 +681,236 @@ input:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+/* ---- Modals (Pause & Help) ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(380px, 100%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: var(--color-surface-1);
+  border: 1px solid color-mix(in oklab, var(--color-border) 65%, transparent);
+  border-radius: 20px;
+  padding: 24px 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  color: var(--color-text);
+}
+
+.modal-card-wide {
+  width: min(500px, 100%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-card h2 {
+  margin: 0 0 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--color-brand);
+}
+
+.modal-header h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-subtitle {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-stack button {
+  width: 100%;
+  margin-top: 0;
+  min-height: 44px;
+}
+
+.modal-body {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.modal-body p {
+  margin: 0 0 12px;
+}
+
+.modal-body ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.modal-body li {
+  margin-bottom: 6px;
+}
+
+.modal-body h3 {
+  margin: 14px 0 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.shortcut-list {
+  margin: 0 0 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.shortcut-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-surface-2) 70%, transparent);
+}
+
+.shortcut-list dt {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.shortcut-list dd {
+  margin: 0;
+  text-align: right;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--color-border) 75%, transparent);
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.74rem;
+}
+
+/* ---- Mobile & Touch Responsive Breakpoints ---- */
+@media (max-width: 640px) {
+  .top-nav {
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 0
+      max(12px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
+  }
+
+  .nav-controls {
+    gap: 6px;
+  }
+
+  .nav-btn,
+  .theme-trigger {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  #config-menu {
+    padding: 20px 16px;
+    width: 94vw;
+  }
+
+  #hud {
+    gap: 8px;
+    margin: 6px 0 10px;
+  }
+
+  .hud-card {
+    padding: 6px 12px;
+    min-width: 88px;
+    border-radius: 10px;
+  }
+
+  .hud-card .value {
+    font-size: 1.25rem;
+  }
+
+  #board-wrap {
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .game-actions button.secondary {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+  #hud {
+    gap: 8px;
+    margin: 4px 0 6px;
+  }
+
+  .hud-card {
+    padding: 4px 10px;
+    min-width: 78px;
+  }
+
+  .hud-card .value {
+    font-size: 1.1rem;
+  }
+
+  #indicator {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+
+  .game-actions {
+    margin-top: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

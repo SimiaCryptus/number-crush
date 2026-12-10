@@ -8,10 +8,16 @@
 import { areNeighbors, coordKey } from '../model/coords.js';
 
 export class Selection {
-  constructor({ minLength = 2, maxLength = 4, straightLine = false } = {}) {
+  constructor({
+    minLength = 2,
+    maxLength = 4,
+    straightLine = false,
+    areNeighborsFn = areNeighbors,
+  } = {}) {
     this.minLength = minLength;
     this.maxLength = maxLength;
     this.straightLine = straightLine;
+    this._areNeighbors = areNeighborsFn;
     this.coords = []; // array of {q, r}
     this._set = new Set();
   }
@@ -36,7 +42,7 @@ export class Selection {
     if (this.coords.length >= this.maxLength) return false;
     if (this.contains(coord)) return false;
     if (this.coords.length === 0) return true;
-    if (!areNeighbors(this.last(), coord)) return false;
+    if (!this._areNeighbors(this.last(), coord)) return false;
     if (this.straightLine && this.coords.length >= 2) {
       const dir = this._lineDirection(coord);
       if (!dir) return false;

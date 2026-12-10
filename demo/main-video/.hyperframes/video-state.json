@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "historyId": "58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d",
+  "currentRevision": "f96cf4c3-bc1a-45e1-975e-116462a8e227",
+  "pendingChanges": false,
+  "files": {
+    "build-composition.mjs": {
+      "hash": "999b7073022f7c5e0d092cba6c91de6da6b6deb0a70d7bfade2ddc410d8057db",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/99/999b7073022f7c5e0d092cba6c91de6da6b6deb0a70d7bfade2ddc410d8057db"
+    },
+    "compositions/chapter-banner.html": {
+      "hash": "5ac66a74d2ded36febd23f52582d587f349962cf2edef094fe0a02a6215fca29",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/5a/5ac66a74d2ded36febd23f52582d587f349962cf2edef094fe0a02a6215fca29"
+    },
+    "compositions/fx-overlay.html": {
+      "hash": "a0fcf7034f1608edf38e1980876c68c53e9b79c0fc1081f40142bc40e39a5811",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/a0/a0fcf7034f1608edf38e1980876c68c53e9b79c0fc1081f40142bc40e39a5811"
+    },
+    "compositions/generated/banner-1.html": {
+      "hash": "79e49a0d6e14b317fdb947ab4ff49a6e922a3c55b78fe310717f87dfc5e07558",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/79/79e49a0d6e14b317fdb947ab4ff49a6e922a3c55b78fe310717f87dfc5e07558"
+    },
+    "compositions/generated/banner-2.html": {
+      "hash": "687a47859ea8567f9a0d394d2b993c8cf37fc0a5adbe59daaf3968340e305981",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/68/687a47859ea8567f9a0d394d2b993c8cf37fc0a5adbe59daaf3968340e305981"
+    },
+    "compositions/generated/banner-3.html": {
+      "hash": "c0a75703f37bf2c04a274d9a3fe3e35ea7c790d81eb60a79400f1414e6ffb47f",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/c0/c0a75703f37bf2c04a274d9a3fe3e35ea7c790d81eb60a79400f1414e6ffb47f"
+    },
+    "compositions/generated/banner-4.html": {
+      "hash": "03821d152b53c9044f8d64778027da9ca3bd0954e520ab41bba1a68c93155810",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/03/03821d152b53c9044f8d64778027da9ca3bd0954e520ab41bba1a68c93155810"
+    },
+    "compositions/generated/fx-2-1.html": {
+      "hash": "e2510cd2d68fe5aa0f8c9f56b1cb854f8749c412859c302ae7bfe4e03ec108d3",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/e2/e2510cd2d68fe5aa0f8c9f56b1cb854f8749c412859c302ae7bfe4e03ec108d3"
+    },
+    "compositions/generated/fx-4-1.html": {
+      "hash": "e24b2cc95ad07f80a8f0a98a54f5909ba06be6afe7f29713ec217eadb137aeef",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/e2/e24b2cc95ad07f80a8f0a98a54f5909ba06be6afe7f29713ec217eadb137aeef"
+    },
+    "compositions/intro.html": {
+      "hash": "210f352030c7f2c3d7bed047028463e5b236c52b5a80cf4f9b2a91870607fed5",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/21/210f352030c7f2c3d7bed047028463e5b236c52b5a80cf4f9b2a91870607fed5"
+    },
+    "compositions/outro.html": {
+      "hash": "9d96d7cd2e58c0cb2149febc5b44bcc001d004ff33f2dd2fc5628124df383ea2",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/9d/9d96d7cd2e58c0cb2149febc5b44bcc001d004ff33f2dd2fc5628124df383ea2"
+    },
+    "index.html": {
+      "hash": "764267c24fa8af810811fa6ee7766a1a215f0cf90b17f38a49e53a740678e090",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/76/764267c24fa8af810811fa6ee7766a1a215f0cf90b17f38a49e53a740678e090"
+    },
+    "render.sh": {
+      "hash": "b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/b0/b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4"
+    },
+    "trailer.config.json": {
+      "hash": "a6d88548fae99336382a6ce638ee0abbfdec912ce9e6c82a9d3d6062990834d0",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/a6/a6d88548fae99336382a6ce638ee0abbfdec912ce9e6c82a9d3d6062990834d0"
+    },
+    "assets/clips/01-basics-and-combos.mp4": {
+      "hash": "3eb63f341d6f8818de9392225de3cde132994c34f299c8a7f936c74bb332e82d",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/3e/3eb63f341d6f8818de9392225de3cde132994c34f299c8a7f936c74bb332e82d"
+    },
+    "assets/clips/02-arithmetic-rules.mp4": {
+      "hash": "2fd3813d009f86da24f7bf64c5c78580a8215668ecab5b4560f6808d333db9d5",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/2f/2fd3813d009f86da24f7bf64c5c78580a8215668ecab5b4560f6808d333db9d5"
+    },
+    "assets/clips/03-custom-board-and-constraints.mp4": {
+      "hash": "317835256e881af9f74bf193758682f096d405bedd441bd970301f79e5f92896",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/31/317835256e881af9f74bf193758682f096d405bedd441bd970301f79e5f92896"
+    },
+    "assets/clips/04-themes-and-synth-audio.mp4": {
+      "hash": "62e36f8b9bbbfee10ac28385709093a5ed484c35dd8c1bab19b6b963aa0e1f55",
+      "content": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/62/62e36f8b9bbbfee10ac28385709093a5ed484c35dd8c1bab19b6b963aa0e1f55"
+    }
+  },
+  "revisions": {
+    "f96cf4c3-bc1a-45e1-975e-116462a8e227": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796933221485,
+      "endedAt": 1796933221857,
+      "files": {
+        "assets/clips/01-basics-and-combos.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/89/8944d2442c645117c562e7e15d2e250921b3c3bd59784087d373f452b0c1bc58",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/3e/3eb63f341d6f8818de9392225de3cde132994c34f299c8a7f936c74bb332e82d"
+        },
+        "assets/clips/02-arithmetic-rules.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/02/0212d7b62a8628838772609aa3788e040f971fc65e357254ef1ed4f06d695b02",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/2f/2fd3813d009f86da24f7bf64c5c78580a8215668ecab5b4560f6808d333db9d5"
+        },
+        "assets/clips/03-custom-board-and-constraints.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/52/526ce3771012146e9fba4b7eca16b8882d9093817a358f12383107cca305e2be",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/31/317835256e881af9f74bf193758682f096d405bedd441bd970301f79e5f92896"
+        },
+        "assets/clips/04-themes-and-synth-audio.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/41/419e8e36716ff8e826846e1a140b16374a7d4311fb787864f2a1438e591ec141",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/62/62e36f8b9bbbfee10ac28385709093a5ed484c35dd8c1bab19b6b963aa0e1f55"
+        },
+        "compositions/generated/fx-2-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/8d/8df7a417b28287eb4afa25534af94f7a110f79f794271d46c915e55b2c6ab9f8",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/e2/e2510cd2d68fe5aa0f8c9f56b1cb854f8749c412859c302ae7bfe4e03ec108d3"
+        },
+        "compositions/generated/fx-3-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/5b/5b23144a9077cc095787eff7f0b2ee54e4566390cd6cebb4be48039c22828662",
+          "after": null
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/ba/ba564f6828adb6c4d57e769192503dad9025248d0df29b5eee68728140a08824",
+          "after": "/home/andrew/.cache/hyperframes/history/58fcd5f9-0b4a-43fa-b906-07fe40fe1c4d/blobs/76/764267c24fa8af810811fa6ee7766a1a215f0cf90b17f38a49e53a740678e090"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "f96cf4c3-bc1a-45e1-975e-116462a8e227",
+      "id": "4c8f4e86-e869-4451-ac77-b47c6312b0cc"
+    },
+    "revisions": {
+      "f96cf4c3-bc1a-45e1-975e-116462a8e227": [
+        {
+          "id": "4c8f4e86-e869-4451-ac77-b47c6312b0cc",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/checks/4c8f4e86-e869-4451-ac77-b47c6312b0cc.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796933229054,
+          "contentHash": "0e7c91aee67dea637b7436f953d05139f4995be3f9b0588696c3f83e47095d5d",
+          "revision": "f96cf4c3-bc1a-45e1-975e-116462a8e227",
+          "inputFingerprint": "76301ea56c5f3ef156fd724e9cc48eb3e564abb75ff754afc48352b1adb2e451",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "0256e4d9-539e-4b80-961a-427fd0b31092",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/checks/0256e4d9-539e-4b80-961a-427fd0b31092.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796927374662,
+        "contentHash": "cf4cbe06a8ae84777be252bc4394e3f6b99dc332edc29a8897e65a2bd50e3d07",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "bd5e2c05-e728-4bfe-9f41-fd6b42c1bf4d",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/checks/bd5e2c05-e728-4bfe-9f41-fd6b42c1bf4d.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796927428013,
+        "contentHash": "cf4cbe06a8ae84777be252bc4394e3f6b99dc332edc29a8897e65a2bd50e3d07",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "2eeaa1de-99b7-45ec-b03b-a588fd38691d-3"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "7706c925-a442-4e0f-a82a-385714ae2840-0",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/ef755506-6af6-4544-bb39-d3b79a649701/frame-00-at-57s.png",
+        "time": 57,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927385736,
+        "contentHash": "d4299c983cebd8470ac8b81cbd15afb024bc03685ebaf221dd71e6f6937862b8",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "7706c925-a442-4e0f-a82a-385714ae2840-1",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/ef755506-6af6-4544-bb39-d3b79a649701/frame-01-at-58.65s.png",
+        "time": 58.65,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927385736,
+        "contentHash": "d4299c983cebd8470ac8b81cbd15afb024bc03685ebaf221dd71e6f6937862b8",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "2eeaa1de-99b7-45ec-b03b-a588fd38691d-0",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/6d4d21e2-6f7d-469c-9560-27e1a2a74a79/frame-00-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927397641,
+        "contentHash": "16e4476abb5e1c172a216e7807e1dad09f0e026411f5201773b1d9c71d64e9e2",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "2eeaa1de-99b7-45ec-b03b-a588fd38691d-1",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/6d4d21e2-6f7d-469c-9560-27e1a2a74a79/frame-01-at-5s.png",
+        "time": 5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927397642,
+        "contentHash": "5c68b1f03af41ac4f91b7ca1cb5b1a8e02129767fe568a37a63ff1fe7988b946",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "2eeaa1de-99b7-45ec-b03b-a588fd38691d-2",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/6d4d21e2-6f7d-469c-9560-27e1a2a74a79/frame-02-at-57s.png",
+        "time": 57,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927397642,
+        "contentHash": "d4299c983cebd8470ac8b81cbd15afb024bc03685ebaf221dd71e6f6937862b8",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "2eeaa1de-99b7-45ec-b03b-a588fd38691d-3",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/main-video/.hyperframes/artifacts/snapshots/6d4d21e2-6f7d-469c-9560-27e1a2a74a79/frame-03-at-58.65s.png",
+        "time": 58.65,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927397642,
+        "contentHash": "d4299c983cebd8470ac8b81cbd15afb024bc03685ebaf221dd71e6f6937862b8",
+        "revision": null,
+        "inputFingerprint": "05e7fc0574688ba33c9127817813d59c42db936de370af7d791269b441140fa3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "78677bc2-20cb-407b-a572-520a492e1d32",
+      "completedAt": 1796933267539,
+      "output": "/home/andrew/code/cognotik-sites/Games/games/number-crush/demo/demo.mp4",
+      "status": "completed",
+      "revision": "f96cf4c3-bc1a-45e1-975e-116462a8e227"
+    },
+    "retainedRevisions": [
+      "f96cf4c3-bc1a-45e1-975e-116462a8e227"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

@@ -34,12 +34,18 @@ export class Game {
       maxSelection = 4,
       straightLine = false,
       suppressZero = false,
+      classic = false,
+      topology = classic ? 'square' : 'hex',
       audio = null,
+      onScoreChange = null,
     } = config;
 
     this.audio = audio;
+    this.classic = Boolean(classic);
+    this.topology = topology;
     this.suppressZero = suppressZero;
-    this.board = new Board({ cols, rows, size, valueRange, suppressZero });
+    this.onScoreChange = onScoreChange;
+    this.board = new Board({ cols, rows, size, valueRange, suppressZero, topology });
 
     // Size the canvas to comfortably fit the configured grid.
     const bounds = this.board.grid.pixelBounds ? this.board.grid.pixelBounds() : null;
@@ -54,6 +60,7 @@ export class Game {
       minLength: minSelection,
       maxLength: maxSelection,
       straightLine,
+      areNeighborsFn: (a, b) => this.board.grid.areNeighbors(a, b),
     });
     this.score = new ScoreManager();
     this.renderer = new Renderer(canvas, this.board);
@@ -62,6 +69,7 @@ export class Game {
       onStart: (coord) => this._onStart(coord),
       onMove: (coord) => this._onMove(coord),
       onEnd: () => this._onEnd(),
+      onCancel: () => this.cancelSelection(),
     });
 
     // DOM hooks (optional).
@@ -81,16 +89,59 @@ export class Game {
     // Combo tracking + continuous render loop.
     this._combo = 0;
     this._comboUntil = 0;
+    this._comboRemainingMs = 0;
+    this._paused = false;
+    this._loopRafId = 0;
     this._lastFrame = performance.now();
     this._loop = this._loop.bind(this);
     this._running = true;
-    requestAnimationFrame(this._loop);
+    if (this.scoreEl) this.scoreEl.textContent = '0';
+    if (this.comboEl) this.comboEl.textContent = '×1';
+    this._showIndicator('\u00a0', '');
+    this._loopRafId = requestAnimationFrame(this._loop);
 
     this._draw();
   }
+
+  isPaused() {
+    return this._paused;
+  }
+
+  pause() {
+    if (!this._running || this._paused) return;
+    this._paused = true;
+    const now = performance.now();
+    this._comboRemainingMs = this._combo > 0 ? Math.max(0, this._comboUntil - now) : 0;
+    this.cancelSelection();
+    if (this._loopRafId) {
+      cancelAnimationFrame(this._loopRafId);
+      this._loopRafId = 0;
+    }
+  }
+
+  resume() {
+    if (!this._running || !this._paused) return;
+    this._paused = false;
+    const now = performance.now();
+    if (this._combo > 0 && this._comboRemainingMs > 0) {
+      this._comboUntil = now + this._comboRemainingMs;
+    }
+    this._comboRemainingMs = 0;
+    this._lastFrame = now;
+    this._loopRafId = requestAnimationFrame(this._loop);
+  }
+
+  cancelSelection() {
+    if (!this.selection.isEmpty()) {
+      this.selection.clear();
+      this._updateIndicator();
+      this._draw();
+    }
+  }
+
   // Continuous render loop keeps particles/glow alive every frame.
   _loop(now) {
-    if (!this._running) return;
+    if (!this._running || this._paused) return;
     const dt = Math.min(48, now - this._lastFrame);
     this._lastFrame = now;
     // Expire stale combos in the HUD.
@@ -110,7 +161,7 @@ export class Game {
     if (!this._animating) {
       this.renderer.render(this.selection.coords, null, dt);
     }
-    requestAnimationFrame(this._loop);
+    this._loopRafId = requestAnimationFrame(this._loop);
   }
 
   _xNorm(coord) {
@@ -124,7 +175,7 @@ export class Game {
   }
 
   _onStart(coord) {
-    if (this._animating) return;
+    if (this._animating || this._paused) return;
     console.log('[Game] Selection start at coord:', coord);
     this.selection.clear();
     this.selection.add(coord);
@@ -134,7 +185,7 @@ export class Game {
   }
 
   _onMove(coord) {
-    if (this._animating) return;
+    if (this._animating || this._paused) return;
     // Allow drag-back to remove the last tile.
     if (this.selection.tryBacktrack(coord)) {
       console.log('[Game] Backtracked to coord:', coord);
@@ -158,7 +209,7 @@ export class Game {
   }
 
   _onEnd() {
-    if (this._animating) return;
+    if (this._animating || this._paused) return;
     const tiles = this._selectionTiles();
     const longEnough = this.selection.hasValidLength();
     const result = longEnough ? this.rules.evaluate(tiles) : { valid: false };
@@ -202,6 +253,7 @@ export class Game {
       this.score.score
     );
     if (this.scoreEl) this.scoreEl.textContent = String(this.score.score);
+    this.onScoreChange?.(this.score.score);
     if (this.scoreEl) {
       this.scoreEl.classList.remove('bump');
       // Force reflow to restart the animation.
@@ -273,7 +325,8 @@ export class Game {
         if (i < emptyCount) {
           // Fresh tile spawned above the column, falling into place.
           const tile = new Tile(this._randomValue(), cell);
-          const rise = grid.size * Math.sqrt(3) * (emptyCount - i);
+          const rowStep = grid.rowStep ? grid.rowStep() : grid.size * Math.sqrt(3);
+          const rise = rowStep * (emptyCount - i);
           moves.push({
             tile,
             from: { x: to.x, y: to.y - rise },
@@ -402,6 +455,11 @@ export class Game {
 
   destroy() {
     this._running = false;
+    this._paused = false;
+    if (this._loopRafId) {
+      cancelAnimationFrame(this._loopRafId);
+      this._loopRafId = 0;
+    }
     this._cancelAnimation();
     this.input.destroy();
   }

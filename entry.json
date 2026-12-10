@@ -8,7 +8,7 @@
   "href": "index.html",
   "readme": "README.md",
   "launchLabel": "Open Number Crush",
-  "video": "/videos/demo_number_crush.mp4",
+  "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
-  "pitch": "A hex-grid match-and-clear puzzle where arithmetic replaces color-matching. Drag connected paths that hit a target sum, shared factor, or sequence to trigger cascading combos."
+  "pitch": "Drag across connected number tiles on a honeycomb board to make chains that add up, multiply, or follow a pattern. Clear tiles, watch fresh numbers drop in, and build fast-paced combos across ten playful rules."
 }

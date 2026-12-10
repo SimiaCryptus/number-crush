@@ -1,4 +1,4 @@
-// Entry point: bootstrap the game onto the canvas from a config menu.
+// Entry point: bootstrap the game onto the canvas from the welcome/config menu.
 
 import { Game } from './game/Game.js';
 import { makeRule, RULE_REGISTRY } from './rules/rules/index.js';
@@ -6,11 +6,15 @@ import { initThemePicker } from './color/palette.js';
 import { AudioManager } from './audio/audioManager.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 
+const BEST_STORAGE_KEY = 'cognotik:number-crush:best';
+
 const canvas = document.getElementById('board');
 const form = document.getElementById('config-form');
 const menu = document.getElementById('config-menu');
 const gameArea = document.getElementById('game-area');
 const restartBtn = document.getElementById('restart-btn');
+const newBoardBtn = document.getElementById('btn-new-board');
+const startBtn = document.getElementById('btn-start-game');
 const ruleSelect = document.getElementById('cfg-rule');
 const targetField = document.getElementById('cfg-target-field');
 const targetInput = document.getElementById('cfg-target');
@@ -20,9 +24,79 @@ const tartletPlayer = document.getElementById('soundtrack-player');
 const muteBtn = document.getElementById('btn-mute');
 const audioDrawerBtn = document.getElementById('btn-audio-drawer');
 const audioDrawer = document.getElementById('audio-drawer');
+const pauseBtn = document.getElementById('btn-pause');
+const helpBtn = document.getElementById('btn-help');
+const welcomeHelpBtn = document.getElementById('btn-welcome-help');
+
+// Classic Mode UI elements
+const modeSignatureBtn = document.getElementById('btn-mode-signature');
+const modeClassicBtn = document.getElementById('btn-mode-classic');
+const modeSubtitle = document.getElementById('mode-subtitle');
+const classicBadge = document.getElementById('classic-badge');
+const welcomeBestVal = document.getElementById('welcome-best-val');
+const bestScoreEl = document.getElementById('best-score');
+
+// Modals
+const pauseModal = document.getElementById('pause-modal');
+const pauseSummary = document.getElementById('pause-summary');
+const resumeBtn = document.getElementById('btn-resume');
+const pauseRestartBtn = document.getElementById('btn-pause-restart');
+const pauseMenuBtn = document.getElementById('btn-pause-menu');
+
+const helpModal = document.getElementById('help-modal');
+const helpCloseBtn = document.getElementById('btn-help-close');
+const helpOkBtn = document.getElementById('btn-help-ok');
 
 let game = null;
+let isClassicMode = false;
+let lastFocusBeforeModal = null;
+let pausedByHelp = false;
 
+// ---- High Score Persistence (isolated between Signature and Classic modes) ----
+function loadBestScores() {
+  try {
+    const raw = window.localStorage.getItem(BEST_STORAGE_KEY);
+    if (!raw) return { signature: 0, classic: 0 };
+    const parsed = JSON.parse(raw);
+    return {
+      signature: Number.isFinite(parsed?.signature) ? Math.max(0, parsed.signature) : 0,
+      classic: Number.isFinite(parsed?.classic) ? Math.max(0, parsed.classic) : 0,
+    };
+  } catch {
+    return { signature: 0, classic: 0 };
+  }
+}
+
+function saveBestScores(scores) {
+  try {
+    window.localStorage.setItem(BEST_STORAGE_KEY, JSON.stringify(scores));
+  } catch {
+    /* ignore storage quota / privacy errors */
+  }
+}
+
+function getBestScore(classic) {
+  const scores = loadBestScores();
+  return classic ? scores.classic : scores.signature;
+}
+
+function recordScore(classic, score) {
+  const scores = loadBestScores();
+  const bucket = classic ? 'classic' : 'signature';
+  if (score > scores[bucket]) {
+    scores[bucket] = score;
+    saveBestScores(scores);
+  }
+  return scores[bucket];
+}
+
+function syncBestDisplays() {
+  const best = getBestScore(isClassicMode);
+  if (welcomeBestVal) welcomeBestVal.textContent = String(best);
+  if (bestScoreEl) bestScoreEl.textContent = String(best);
+}
+
+// ---- Audio & Theme Setup ----
 function syncMuteButton(muted) {
   if (!muteBtn) return;
   muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
@@ -47,7 +121,7 @@ initThemePicker({
   },
 });
 
-muteBtn?.addEventListener('click', async () => {
+async function toggleMuteAction() {
   const muted = audio.toggleMute();
   if (!muted) {
     if (!audio.unlocked) {
@@ -55,7 +129,9 @@ muteBtn?.addEventListener('click', async () => {
     }
     audio.sfx.playUiClick();
   }
-});
+}
+
+muteBtn?.addEventListener('click', toggleMuteAction);
 
 audioDrawerBtn?.addEventListener('click', () => {
   const open = !audioDrawer.hidden;
@@ -70,7 +146,7 @@ canvas?.addEventListener('pointerdown', () => {
   }
 });
 
-// Populate rule options from the registry.
+// ---- Rules & URL Settings ----
 const RULE_IDS = Object.keys(RULE_REGISTRY);
 for (const [id, meta] of Object.entries(RULE_REGISTRY)) {
   const opt = document.createElement('option');
@@ -81,6 +157,11 @@ for (const [id, meta] of Object.entries(RULE_REGISTRY)) {
 
 const urlSettings = createUrlSettings({
   schema: {
+    classic: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     rule: {
       default: 'sumEquals',
       parse: parsers.enumOf(RULE_IDS, 'sumEquals'),
@@ -136,8 +217,12 @@ const urlSettings = createUrlSettings({
   },
 });
 
-// Show/hide the target input based on whether the rule uses it.
 function syncTargetVisibility() {
+  if (isClassicMode) {
+    targetField.style.display = '';
+    if (targetInput.value === '') targetInput.value = '10';
+    return;
+  }
   const meta = RULE_REGISTRY[ruleSelect.value];
   if (meta && meta.usesTarget) {
     targetField.style.display = '';
@@ -149,6 +234,31 @@ function syncTargetVisibility() {
   }
 }
 
+function setClassicMode(classic, { syncUrl = true } = {}) {
+  isClassicMode = Boolean(classic);
+  menu?.classList.toggle('classic-mode', isClassicMode);
+  modeSignatureBtn?.classList.toggle('active', !isClassicMode);
+  modeSignatureBtn?.setAttribute('aria-pressed', String(!isClassicMode));
+  modeClassicBtn?.classList.toggle('active', isClassicMode);
+  modeClassicBtn?.setAttribute('aria-pressed', String(isClassicMode));
+
+  if (modeSubtitle) {
+    modeSubtitle.textContent = isClassicMode
+      ? 'Orthogonal square grid · 4-way neighbors · Classic Sum to target'
+      : 'Honeycomb hex grid · 6 neighbors · 10 math rules';
+  }
+  if (classicBadge) {
+    classicBadge.hidden = !isClassicMode;
+  }
+
+  if (isClassicMode) {
+    ruleSelect.value = 'sumEquals';
+  }
+  syncTargetVisibility();
+  syncBestDisplays();
+  if (syncUrl) syncUrlFromForm();
+}
+
 function readFormState() {
   const num = (id, fallback) => {
     const v = Number(document.getElementById(id).value);
@@ -158,19 +268,26 @@ function readFormState() {
   const cols = Math.max(2, Math.min(16, num('cfg-cols', 8)));
   const rows = Math.max(2, Math.min(16, num('cfg-rows', 9)));
   const size = Math.max(12, Math.min(48, num('cfg-size', 30)));
-  // Allow negative tiles: min value ranges -9..1, max value 1..9.
-  const valMin = Math.max(-9, Math.min(1, num('cfg-val-min', 1)));
-  const valMax = Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', 9))));
+  const valMin = isClassicMode ? 1 : Math.max(-9, Math.min(1, num('cfg-val-min', 1)));
+  const valMax = isClassicMode ? 9 : Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', 9))));
   const minSelection = Math.max(1, Math.min(16, num('cfg-min-sel', 2)));
   const maxSelection = Math.max(minSelection, Math.min(16, num('cfg-max-sel', 4)));
-  const rule = RULE_REGISTRY[ruleSelect.value] ? ruleSelect.value : 'sumEquals';
+  const rule = isClassicMode
+    ? 'sumEquals'
+    : RULE_REGISTRY[ruleSelect.value]
+      ? ruleSelect.value
+      : 'sumEquals';
   const meta = RULE_REGISTRY[rule];
-  // Target number ranges 2..20.
   const target = Math.max(2, Math.min(20, num('cfg-target', meta?.defaultTarget ?? 10)));
-  const straightLine = document.getElementById('cfg-straight-line')?.checked ?? false;
-  const suppressZero = document.getElementById('cfg-suppress-zero')?.checked ?? false;
+  const straightLine = isClassicMode
+    ? false
+    : (document.getElementById('cfg-straight-line')?.checked ?? false);
+  const suppressZero = isClassicMode
+    ? false
+    : (document.getElementById('cfg-suppress-zero')?.checked ?? false);
 
   return {
+    classic: isClassicMode,
     rule,
     target,
     cols,
@@ -208,7 +325,8 @@ function applyStateToForm(state, { useRuleDefaultTarget = false } = {}) {
   document.getElementById('cfg-max-sel').value = String(maxSel);
   document.getElementById('cfg-straight-line').checked = Boolean(state.straightLine);
   document.getElementById('cfg-suppress-zero').checked = Boolean(state.suppressZero);
-  syncTargetVisibility();
+
+  setClassicMode(Boolean(state.classic), { syncUrl: false });
 }
 
 function syncUrlFromForm() {
@@ -216,21 +334,43 @@ function syncUrlFromForm() {
   const meta = RULE_REGISTRY[state.rule];
   urlSettings.write({
     ...state,
-    target: meta?.usesTarget ? state.target : null,
+    target: meta?.usesTarget || state.classic ? state.target : null,
   });
 }
 
-// Hydrate initial form values from URL query params (if any).
+// Hydrate initial form values from URL query params (supporting ?mode=classic alias).
 const bootParams = new URLSearchParams(window.location.search);
-applyStateToForm(urlSettings.read(), {
+const initialUrlState = urlSettings.read();
+if (bootParams.get('mode') === 'classic' && !bootParams.has('classic')) {
+  initialUrlState.classic = true;
+}
+applyStateToForm(initialUrlState, {
   useRuleDefaultTarget: bootParams.has('rule') && !bootParams.has('target'),
 });
+if (bootParams.get('mode') === 'classic' && !bootParams.has('classic')) {
+  syncUrlFromForm();
+}
 
 urlSettings.onNavigate((next) => {
   const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'classic' && !params.has('classic')) {
+    next.classic = true;
+  }
   applyStateToForm(next, {
     useRuleDefaultTarget: params.has('rule') && !params.has('target'),
   });
+});
+
+modeSignatureBtn?.addEventListener('click', () => {
+  if (!isClassicMode) return;
+  audio.sfx.playUiClick();
+  setClassicMode(false);
+});
+
+modeClassicBtn?.addEventListener('click', () => {
+  if (isClassicMode) return;
+  audio.sfx.playUiClick();
+  setClassicMode(true);
 });
 
 ruleSelect.addEventListener('change', () => {
@@ -247,9 +387,16 @@ form.addEventListener('change', (e) => {
   syncUrlFromForm();
 });
 
+// ---- Gameplay Lifecycle ----
+function isPlaying() {
+  return Boolean(game && gameArea && gameArea.style.display !== 'none');
+}
+
 function readConfig() {
   const state = readFormState();
   return {
+    classic: state.classic,
+    topology: state.classic ? 'square' : 'hex',
     cols: state.cols,
     rows: state.rows,
     size: state.size,
@@ -264,28 +411,273 @@ function readConfig() {
 
 function startGame() {
   if (game) game.destroy();
+  if (pauseModal) pauseModal.hidden = true;
   syncUrlFromForm();
+  syncBestDisplays();
+  if (classicBadge) classicBadge.hidden = !isClassicMode;
+  if (pauseBtn) pauseBtn.hidden = false;
   const config = readConfig();
-  game = new Game(canvas, { ...config, audio });
-  // Expose for debugging in the console.
+  game = new Game(canvas, {
+    ...config,
+    audio,
+    onScoreChange: (newScore) => {
+      const best = recordScore(isClassicMode, newScore);
+      if (bestScoreEl) bestScoreEl.textContent = String(best);
+      if (welcomeBestVal) welcomeBestVal.textContent = String(best);
+    },
+  });
   window.__numberCrush = game;
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  await audio.unlockAndStartMusic();
-  audio.sfx.playUiClick();
+function launchGame() {
   menu.style.display = 'none';
   gameArea.style.display = '';
   startGame();
-});
+}
 
-restartBtn?.addEventListener('click', () => {
-  audio.sfx.playUiClick();
+function returnToMenu() {
+  if (pauseModal) pauseModal.hidden = true;
+  if (pauseBtn) pauseBtn.hidden = true;
   gameArea.style.display = 'none';
   menu.style.display = '';
   if (game) {
     game.destroy();
     game = null;
   }
+  syncBestDisplays();
+  startBtn?.focus();
+}
+
+function pauseGame() {
+  if (!isPlaying() || game.isPaused()) return;
+  game.pause();
+  if (pauseSummary) {
+    const modeLabel = isClassicMode ? 'Classic Square' : 'Signature Hex';
+    pauseSummary.textContent = `${modeLabel} · ${game.rules.description}`;
+  }
+  if (pauseModal) {
+    lastFocusBeforeModal = document.activeElement;
+    pauseModal.hidden = false;
+    resumeBtn?.focus();
+  }
+}
+
+function resumeGame() {
+  if (!isPlaying()) return;
+  if (pauseModal) pauseModal.hidden = true;
+  game.resume();
+  if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
+    lastFocusBeforeModal.focus();
+  }
+  lastFocusBeforeModal = null;
+}
+
+function togglePause() {
+  if (!isPlaying()) return;
+  if (game.isPaused()) resumeGame();
+  else pauseGame();
+}
+
+// ---- Help Modal ----
+function openHelp() {
+  if (!helpModal || !helpModal.hidden) return;
+  lastFocusBeforeModal = document.activeElement;
+  if (isPlaying() && !game.isPaused()) {
+    game.pause();
+    pausedByHelp = true;
+  } else {
+    pausedByHelp = false;
+  }
+  helpModal.hidden = false;
+  helpCloseBtn?.focus();
+}
+
+function closeHelp() {
+  if (!helpModal || helpModal.hidden) return;
+  helpModal.hidden = true;
+  if (pausedByHelp && isPlaying() && pauseModal?.hidden) {
+    game.resume();
+  }
+  pausedByHelp = false;
+  if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
+    lastFocusBeforeModal.focus();
+  }
+  lastFocusBeforeModal = null;
+}
+
+function toggleHelp() {
+  if (helpModal?.hidden) openHelp();
+  else closeHelp();
+}
+
+// ---- Button Listeners ----
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  await audio.unlockAndStartMusic();
+  audio.sfx.playUiClick();
+  launchGame();
 });
+
+restartBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  returnToMenu();
+});
+
+newBoardBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  startGame();
+});
+
+pauseBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  togglePause();
+});
+
+resumeBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  resumeGame();
+});
+
+pauseRestartBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  startGame();
+});
+
+pauseMenuBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  returnToMenu();
+});
+
+pauseModal?.addEventListener('click', (e) => {
+  if (e.target === pauseModal) resumeGame();
+});
+
+helpBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  toggleHelp();
+});
+
+welcomeHelpBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  openHelp();
+});
+
+helpCloseBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  closeHelp();
+});
+
+helpOkBtn?.addEventListener('click', () => {
+  audio.sfx.playUiClick();
+  closeHelp();
+});
+
+helpModal?.addEventListener('click', (e) => {
+  if (e.target === helpModal) closeHelp();
+});
+
+// ---- Background Tab Auto-Pause ----
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && isPlaying() && !game.isPaused()) {
+    pauseGame();
+  }
+});
+
+// ---- Canonical Keyboard Shortcuts ----
+function isEditableFocused() {
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+window.addEventListener('keydown', (e) => {
+  // Never swallow browser shortcuts or <cognotik-game-bar> Alt+G.
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === 'Escape') {
+    if (helpModal && !helpModal.hidden) {
+      e.preventDefault();
+      closeHelp();
+      return;
+    }
+    if (pauseModal && !pauseModal.hidden) {
+      e.preventDefault();
+      resumeGame();
+      return;
+    }
+    if (themeDropdown?.open) {
+      e.preventDefault();
+      themeDropdown.open = false;
+      return;
+    }
+    if (audioDrawer && !audioDrawer.hidden) {
+      e.preventDefault();
+      audioDrawer.hidden = true;
+      audioDrawerBtn?.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    if (isEditableFocused()) {
+      document.activeElement?.blur();
+      return;
+    }
+    if (isPlaying()) {
+      e.preventDefault();
+      if (!game.selection.isEmpty()) {
+        game.cancelSelection();
+      } else {
+        togglePause();
+      }
+    }
+    return;
+  }
+
+  if (isEditableFocused()) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    toggleHelp();
+    return;
+  }
+
+  if (e.key === 'm' || e.key === 'M') {
+    e.preventDefault();
+    toggleMuteAction();
+    return;
+  }
+
+  if ((e.key === 'p' || e.key === 'P') && isPlaying() && helpModal?.hidden) {
+    e.preventDefault();
+    togglePause();
+    return;
+  }
+
+  if ((e.key === 'r' || e.key === 'R') && isPlaying() && helpModal?.hidden && pauseModal?.hidden) {
+    e.preventDefault();
+    startGame();
+    return;
+  }
+
+  if (
+    (e.key === 'Enter' || e.key === ' ') &&
+    menu &&
+    menu.style.display !== 'none' &&
+    helpModal?.hidden &&
+    document.activeElement === document.body
+  ) {
+    e.preventDefault();
+    form.requestSubmit();
+  }
+});
+
+// ---- Initial Boot: Autostart or Focus Primary CTA ----
+const shouldAutostart =
+  bootParams.get('autostart') === '1' ||
+  bootParams.get('autostart') === 'true' ||
+  bootParams.has('room');
+
+if (shouldAutostart) {
+  launchGame();
+} else {
+  startBtn?.focus();
+}

@@ -1,12 +1,25 @@
-// Board holds the tiles keyed by coordinate, over a HexGrid.
+// Board holds the tiles keyed by coordinate, over a HexGrid or SquareGrid.
 
 import { HexGrid } from './HexGrid.js';
+import { SquareGrid } from './SquareGrid.js';
 import { Tile } from './Tile.js';
 import { keyOf, coordKey } from './coords.js';
 
 export class Board {
-  constructor({ cols, rows, size, valueRange = [1, 9], rng = Math.random, suppressZero = false }) {
-    this.grid = new HexGrid({ cols, rows, size });
+  constructor({
+    cols,
+    rows,
+    size,
+    valueRange = [1, 9],
+    rng = Math.random,
+    suppressZero = false,
+    topology = 'hex',
+  }) {
+    this.topology = topology === 'square' ? 'square' : 'hex';
+    this.grid =
+      this.topology === 'square'
+        ? new SquareGrid({ cols, rows, size })
+        : new HexGrid({ cols, rows, size });
     this.valueRange = valueRange;
     this.rng = rng;
     this.suppressZero = suppressZero;

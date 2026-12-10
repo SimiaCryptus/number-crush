@@ -5,10 +5,17 @@
 // horizontal line of `cols` cells; successive rows shift to produce the
 // hex packing when rendered pointy-top.
 
-import { axialToPixel, keyOf, neighbors as axialNeighbors } from './coords.js';
+import {
+  axialToPixel,
+  pixelToAxial,
+  keyOf,
+  neighbors as axialNeighbors,
+  areNeighbors as axialAreNeighbors,
+} from './coords.js';
 
 export class HexGrid {
   constructor({ cols, rows, size }) {
+    this.topology = 'hex';
     this.cols = cols;
     this.rows = rows;
     this.size = size; // hex radius in px
@@ -36,6 +43,14 @@ export class HexGrid {
 
   has(coord) {
     return this._cellSet.has(keyOf(coord.q, coord.r));
+  }
+
+  areNeighbors(a, b) {
+    return axialAreNeighbors(a, b);
+  }
+
+  rowStep() {
+    return this.size * Math.sqrt(3);
   }
   // The "visual column" index of a cell in the offset layout.
   // Since q = col - floor(row/2), we recover col = q + floor(r/2).
@@ -108,5 +123,10 @@ export class HexGrid {
     const gridH = maxY - minY + this.size * 2;
     this._offsetX = (canvasWidth - gridW) / 2 - minX + this.size;
     this._offsetY = (canvasHeight - gridH) / 2 - minY + this.size;
+  }
+
+  pixelToCoord(canvasX, canvasY) {
+    const coord = pixelToAxial(canvasX - this._offsetX, canvasY - this._offsetY, this.size);
+    return this.has(coord) ? coord : null;
   }
 }

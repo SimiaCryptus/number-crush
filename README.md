@@ -1,45 +1,62 @@
 # Number Crush
 
-**A hex-grid match-and-clear puzzle where arithmetic replaces color-matching.**
+**Drag across connected number tiles on a honeycomb board to clear chains, drop fresh tiles, and build fast-paced combos.**
 
 ## What is this?
 
-Number Crush puts a hexagonal grid of numbered tiles in front of you and asks you to trace connected paths across adjacent tiles that satisfy a mathematical rule. Instead of lining up three matching colors, you might hunt for tiles whose sum equals 10, whose product equals 12, that share a common factor greater than one, or that form an ascending, arithmetic, geometric, or Fibonacci sequence.
+Number Crush puts a honeycomb board of numbered tiles in front of you and challenges you to trace connected paths through neighboring tiles that fit a simple rule. Instead of matching three gems of the same color, you might drag across tiles that add up to 10, multiply to 12, climb steadily upward, or share a number that divides them all evenly.
 
-When you release a valid path, those tiles burst off the board, tiles above drop smoothly under gravity, and fresh numbers fall in from the top. Chaining valid clears quickly builds a live combo multiplier that amplifies your score and shifts the intensity of the adaptive soundtrack. If a path does not satisfy the active rule, the selection gives a brief shake and clears with no harsh penalty so you can immediately try another route.
+When you let go of a valid chain, those tiles pop off the board, the tiles above tumble down into the empty spaces, and fresh numbers drop in from the top. Stringing valid clears together quickly builds a live combo multiplier that boosts your score and ramps up the energy of the soundtrack. If a path doesn't quite fit the rule, the tiles give a quick shake and let go with no penalty, so you can immediately try another route.
 
-The ten built-in rules cover a wide spectrum of mental math:
+Longer chains earn extra points, and keeping a steady rhythm pushes your combo multiplier higher before the timer cools down. There is no sudden game-over screen — you can play at a relaxed pace while exploring a new rule, or chase a fast, high-scoring streak once your eyes lock onto the patterns.
 
-- **Sum equals target** — add selected tiles to hit an exact total.
-- **Product equals target** — multiply selected tiles to match the target number.
-- **Difference equals target** — pick two adjacent tiles separated by an exact gap.
-- **Sum is a multiple of target** — clear any chain whose sum divides cleanly by the target.
-- **All tiles share the same value** — classic value matching on a hex grid.
-- **Values strictly ascending** — trace paths where every step climbs higher.
-- **Tiles share a common factor (> 1)** — find chains linked by a shared divisor.
-- **Arithmetic, geometric, and Fibonacci sequences** — spot structured progressions winding across the board.
+The ten built-in rules each give the board a different feel:
+
+- **Add up to a target** — connect tiles whose total hits an exact number.
+- **Multiply to a target** — link tiles that multiply together to match the goal.
+- **Hit an exact gap** — pick two touching tiles separated by a specific difference.
+- **Land on a multiple** — clear any chain whose total divides cleanly by the target number.
+- **Match the same number** — link identical numbers together for a relaxed, familiar clear.
+- **Climb in order** — trace paths where every tile is bigger than the one before it.
+- **Share a common divider** — connect numbers that can all be divided evenly by the same number (greater than 1).
+- **Evenly spaced steps** — spot chains that jump by the same amount each step, like 2, 5, 8.
+- **Multiplying steps** — trace chains where each tile multiplies the previous one by the same amount, like 2, 4, 8.
+- **Add-the-last-two chains** — link tiles where each new number equals the two before it added together, like 1, 2, 3, 5.
 
 ## The idea in brief
 
-Classic matching games are effortlessly readable because your eye scans for local patterns while your hands stay in rhythm. Number Crush keeps that tactile loop — drag, clear, drop, chain — and swaps the matching predicate from color to arithmetic.
+Tile-matching games feel great because your eyes naturally scan for nearby patterns while your hands stay in a smooth rhythm. Number Crush keeps that exact drag, pop, drop, and chain loop, and swaps matching colors for quick number patterns.
 
-Because every interior tile on a hexagonal grid touches six neighbors rather than four, paths can weave, branch, or lock into straight lines depending on how you configure the board. A live running indicator tracks your selection mid-drag so you can focus on spotting relationships rather than doing bookkeeping in your head, and because all the information lives in the digits, the game is naturally colorblind-friendly.
+Because every tile in a honeycomb touches six neighbors instead of four, paths can curve, weave, or lock into straight lines depending on how you set up the board. A live readout tracks your running total or pattern while you drag, so you can focus on spotting clever routes instead of doing bookkeeping in your head. And because every clue is right there in the digits, the game is naturally friendly for colorblind players.
 
 ## Why it's interesting
 
-- **One gesture, ten rules.** Every rule uses the exact same press-and-drag control, so switching from simple sums to shared factors or Fibonacci sequences feels immediate while completely changing how you read the board.
-- **Deep board customization.** Before starting, tune the grid columns and rows, tile size, numeric range (including negative integers and optional zero suppression), minimum and maximum path lengths, and an optional straight-line constraint.
-- **Hexagonal geometry opens richer paths.** Six neighbors per tile create far more candidate chains than a square grid, letting you spot overlapping combos and backtrack mid-drag if you see a better continuation.
-- **Adaptive procedural audio and themes.** An interactive Tartlet synthesizer soundtrack and procedural sound effects respond dynamically to your chain length and combo pressure, paired with selectable perceptual color themes.
+- **One simple move, ten different games.** Every rule uses the exact same press-and-drag motion, so switching from simple sums to climbing runs or evenly spaced steps feels effortless while completely changing how you read the board.
+
+- **Tune the board to your mood.** Before you start, adjust the board width and height, tile size, number range (including negative numbers and the option to skip zeros), shortest and longest allowed chains, and an optional straight-line mode.
+
+- **Six neighbors mean richer paths.** A honeycomb layout creates far more possible chains than a square grid, letting you spot overlapping combos and backtrack mid-drag if you spy a better finish.
+
+- **Music and colors that react to your streak.** The built-in soundtrack and sound effects pick up energy as your combo grows, paired with selectable color themes so the board always looks the way you like.
 
 ## Who might enjoy this
 
-- Fans of match-and-clear puzzles who want a more cerebral twist on the familiar cascade loop.
-- Students, teachers, and parents looking for light, playful mental-math practice with sums, factors, multiples, and sequences.
-- Puzzle tinkerers who enjoy inventing their own rule-and-board variants — like straight-line Fibonacci runs or negative-number boards — and sharing them with friends.
+- Players who enjoy relaxing, tactile tile-clearing puzzles and want a fresh twist on the usual color-matching formula.
+
+- Students, teachers, parents, and curious minds looking for playful, low-pressure number puzzles with adding, multiplying, and pattern spotting.
+
+- Puzzle tinkerers who love inventing their own board setups — like straight-line climbing runs or boards with negative numbers — and challenging friends to beat their score.
+
+- Anyone looking for a quick, colorblind-friendly browser puzzle they can jump into for five minutes or an hour.
 
 ## Playing a game
 
-Use a mouse or touch screen to press on a tile and drag through adjacent tiles; drag back over the previous tile to undo a step, and release to submit your path. Open the setup screen at any time with **Change Settings** to switch rules, targets, value ranges, or board dimensions, or toggle **Sound**, **Synth**, and **Theme** from the top controls.
+Press on any tile with a mouse or finger and drag through touching tiles to build a chain. Drag back over the previous tile to undo a step, and release to clear your path.
 
-Every setup option is stored cleanly in the URL, so you can bookmark or share any custom board and rule combination with a single link. Number Crush runs directly in your browser with zero installs or external dependencies.
+Open the setup screen anytime with **Change Settings** to switch rules, targets, number ranges, or board size, or toggle **Sound**, **Synth**, and **Theme** from the top controls.
+
+Every setting is saved right in the page URL, so you can bookmark or share any custom board and rule setup with a single link. Number Crush runs right in your browser — no installs, no accounts, just open and play.
+
+## Have an idea? Make it real on GitHub
+
+This game is open source on [GitHub](https://github.com/Simiacryptus/number-crush). Whether you spotted a bug, want to share feedback, have an idea for a new rule or mode, or want to fork the project and turn your own twist into a playable game, you're warmly invited to jump in — opening an issue with a rough idea from a non-coder is just as welcome as a pull request.

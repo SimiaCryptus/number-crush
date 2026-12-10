@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'"
@@ -25,8 +25,11 @@
     <!-- cognotik:game-bar:end -->
   </head>
   <body>
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Game utilities">
       <div class="nav-controls">
+        <button id="btn-pause" type="button" class="nav-btn" hidden aria-label="Pause game">
+          ❚❚ Pause
+        </button>
         <button id="btn-mute" type="button" class="nav-btn" aria-pressed="false">Sound: On</button>
         <button id="btn-audio-drawer" type="button" class="nav-btn" aria-expanded="false">
           Synth
@@ -37,12 +40,21 @@
             <div id="theme-list" class="theme-list"></div>
           </div>
         </details>
+        <button
+          id="btn-help"
+          type="button"
+          class="nav-btn nav-btn-icon"
+          aria-label="How to play and keyboard shortcuts"
+          title="Help &amp; Shortcuts (?)"
+        >
+          ?
+        </button>
       </div>
     </nav>
     <section id="audio-drawer" class="audio-drawer" hidden>
       <div class="drawer-header">
         <strong>Tartlet Adaptive Soundtrack</strong>
-        <span class="drawer-hint">Parameters morph live with combos &amp; hex chains</span>
+        <span class="drawer-hint">Parameters morph live with combos &amp; chains</span>
       </div>
       <tartlet-player
         id="soundtrack-player"
@@ -51,13 +63,45 @@
         seed="v1"
       ></tartlet-player>
     </section>
+
     <div id="config-menu">
       <section class="start-screen">
         <h1>NUMBER&nbsp;CRUSH</h1>
+        <p class="start-hook">
+          Drag across neighboring numbers that satisfy the rule to clear tiles and chain combos.
+        </p>
       </section>
+
+      <div class="mode-switcher" role="group" aria-label="Game Mode">
+        <button
+          id="btn-mode-signature"
+          type="button"
+          class="mode-btn active"
+          aria-pressed="true"
+          data-classic="false"
+        >
+          Signature Hex
+        </button>
+        <button
+          id="btn-mode-classic"
+          type="button"
+          class="mode-btn"
+          aria-pressed="false"
+          data-classic="true"
+        >
+          Classic Square
+        </button>
+      </div>
+      <p id="mode-subtitle" class="mode-subtitle">
+        Honeycomb hex grid · 6 neighbors · 10 math rules
+      </p>
+      <div class="welcome-best" id="welcome-best" aria-live="polite">
+        Personal Best: <strong id="welcome-best-val">0</strong>
+      </div>
+
       <h2>◆ GAME SETUP ◆</h2>
       <form id="config-form">
-        <div class="cfg-row">
+        <div class="cfg-row signature-only">
           <label for="cfg-rule">Constraint rule</label>
           <select id="cfg-rule"></select>
         </div>
@@ -77,11 +121,11 @@
           <label for="cfg-size">Tile size (px)</label>
           <input type="number" id="cfg-size" value="30" min="12" max="48" />
         </div>
-        <div class="cfg-row">
+        <div class="cfg-row signature-only">
           <label for="cfg-val-min">Min tile value</label>
           <input type="number" id="cfg-val-min" value="1" min="-9" max="1" step="1" />
         </div>
-        <div class="cfg-row">
+        <div class="cfg-row signature-only">
           <label for="cfg-val-max">Max tile value</label>
           <input type="number" id="cfg-val-max" value="9" min="1" max="9" step="1" />
         </div>
@@ -93,24 +137,36 @@
           <label for="cfg-max-sel">Max selection length</label>
           <input type="number" id="cfg-max-sel" value="4" min="1" />
         </div>
-        <div class="cfg-row">
+        <div class="cfg-row signature-only">
           <label for="cfg-straight-line">Enforce straight-line selections</label>
           <input type="checkbox" id="cfg-straight-line" />
         </div>
-        <div class="cfg-row">
+        <div class="cfg-row signature-only">
           <label for="cfg-suppress-zero">Suppress 0-valued tiles</label>
           <input type="checkbox" id="cfg-suppress-zero" />
         </div>
-        <button type="submit" class="primary">▶ START GAME</button>
+        <button type="submit" id="btn-start-game" class="primary">▶ START GAME</button>
+        <div class="welcome-actions">
+          <button type="button" id="btn-welcome-help" class="secondary-subtle">
+            How to Play (?)
+          </button>
+        </div>
       </form>
     </div>
 
     <div id="game-area" style="display: none">
-      <div id="rule-desc">&nbsp;</div>
+      <div id="rule-bar">
+        <span id="classic-badge" class="mode-badge" hidden>CLASSIC</span>
+        <div id="rule-desc">&nbsp;</div>
+      </div>
       <div id="hud">
         <div class="hud-card">
           <span class="label">Score</span>
-          <span class="value" id="score">0</span>
+          <span class="value" id="score" aria-live="polite">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="label">Best</span>
+          <span class="value" id="best-score">0</span>
         </div>
         <div class="hud-card">
           <span class="label">Combo</span>
@@ -120,9 +176,95 @@
       <div id="board-wrap">
         <canvas id="board" width="560" height="560"></canvas>
       </div>
-      <div id="indicator">&nbsp;</div>
-      <div style="text-align: center; margin-top: 18px; z-index: 1">
-        <button id="restart-btn" class="secondary">⟲ CHANGE SETTINGS</button>
+      <div id="indicator" aria-live="polite">&nbsp;</div>
+      <div class="game-actions">
+        <button id="btn-new-board" type="button" class="secondary">↻ NEW BOARD</button>
+        <button id="restart-btn" type="button" class="secondary">⟲ CHANGE SETTINGS</button>
+      </div>
+    </div>
+
+    <div
+      id="pause-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pause-modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="pause-modal-title">PAUSED</h2>
+        <p id="pause-summary" class="modal-subtitle">Signature Hex · Sum equals 10</p>
+        <div class="modal-stack">
+          <button id="btn-resume" type="button" class="primary">▶ RESUME</button>
+          <button id="btn-pause-restart" type="button" class="secondary">↻ NEW BOARD</button>
+          <button id="btn-pause-menu" type="button" class="secondary">⟲ CHANGE SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="help-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <h2 id="help-modal-title">HOW TO PLAY</h2>
+          <button id="btn-help-close" type="button" class="modal-close" aria-label="Close help">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Press and drag across adjacent numbered tiles to form a chain that matches the active
+            rule. Release to clear the tiles, let new numbers fall in, and chain quick clears to
+            build a combo multiplier.
+          </p>
+          <ul>
+            <li>
+              <strong>Signature Hex:</strong> 6-neighbor honeycomb grid with 10 math rules (sums,
+              products, Fibonacci, shared factors, and more).
+            </li>
+            <li>
+              <strong>Classic Square (<code>?classic=1</code>):</strong> Orthogonal 4-way square
+              grid with straightforward classic sum-to-target matching and its own personal best.
+            </li>
+            <li>
+              <strong>Backtrack:</strong> Drag back onto the previous tile to undo the last step.
+            </li>
+          </ul>
+          <h3>Keyboard Shortcuts</h3>
+          <dl class="shortcut-list">
+            <div>
+              <dt><kbd>Esc</kbd></dt>
+              <dd>Close open modal/drawer or toggle Pause</dd>
+            </div>
+            <div>
+              <dt><kbd>P</kbd></dt>
+              <dd>Pause / Resume active game</dd>
+            </div>
+            <div>
+              <dt><kbd>R</kbd></dt>
+              <dd>Deal a fresh board</dd>
+            </div>
+            <div>
+              <dt><kbd>M</kbd></dt>
+              <dd>Toggle sound mute</dd>
+            </div>
+            <div>
+              <dt><kbd>?</kbd></dt>
+              <dd>Toggle this Help &amp; Shortcuts modal</dd>
+            </div>
+            <div>
+              <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt>
+              <dd>Start game from Welcome screen or Resume from Pause</dd>
+            </div>
+          </dl>
+        </div>
+        <button id="btn-help-ok" type="button" class="primary">GOT IT</button>
       </div>
     </div>
 

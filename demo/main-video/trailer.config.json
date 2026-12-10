@@ -1,0 +1,67 @@
+{
+  "projectName": "Number Crush",
+  "tagline": "Drag connected hex tiles to form sums, products, sequences, and shared-factor chains with live combos.",
+  "repoUrl": "games.cognotik.com/games/number-crush/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0c111d",
+    "surface": "#1c1e2b",
+    "brand": "#60b0ff",
+    "accent": "#ea942f",
+    "text": "#e2ecf9",
+    "textMuted": "#afb8c4"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Number Crush",
+    "subtitle": "Hexagonal arithmetic chains, cascading combos, and ten playful math rules.",
+    "badges": ["10 Math Rules", "Hex Grid Combos", "Adaptive Tartlet Audio"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Number Crush",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/number-crush/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 18,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-basics-and-combos",
+      "label": "Hex Board Basics & Chain Clears",
+      "offsetSec": 20.46,
+      "maxDurationSec": 10.3
+    },
+    {
+      "slug": "02-arithmetic-rules",
+      "label": "10 Built-in Arithmetic Rules",
+      "offsetSec": 8.5,
+      "maxDurationSec": 17.4
+    },
+    {
+      "slug": "03-custom-board-and-constraints",
+      "label": "Custom Boards, Negatives & Straight Lines",
+      "offsetSec": 31.31,
+      "maxDurationSec": 14.7
+    },
+    {
+      "slug": "04-themes-and-synth-audio",
+      "label": "OKLCH Themes & Adaptive Synth Audio",
+      "offsetSec": 40.52,
+      "maxDurationSec": 9.5
+    }
+  ]
+}
