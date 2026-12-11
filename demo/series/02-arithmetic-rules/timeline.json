@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Constraint Rules Explorer",
         "subtitle": "Switch between Product = 12, Strictly Ascending, and Shared Factor puzzles.",
-        "commands": [
-          "Product = 12",
-          "Ascending",
-          "Shared Factor"
-        ],
+        "commands": ["Product = 12", "Ascending", "Shared Factor"],
         "theme": "system"
       },
       "id": 1,

@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "Themes & Adaptive Soundtrack",
         "subtitle": "Switch OKLCH dark and light themes live and inspect the procedural Tartlet synth drawer.",
-        "commands": [
-          "8 OKLCH Themes",
-          "High Contrast",
-          "Tartlet Synth"
-        ],
+        "commands": ["8 OKLCH Themes", "High Contrast", "Tartlet Synth"],
         "theme": "system"
       },
       "id": 1,

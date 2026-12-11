@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Hex Board Basics & Combos",
         "subtitle": "Trace adjacent hex chains that sum to 10, backtrack mid-drag, and stack combo multipliers.",
-        "commands": [
-          "Sum = 10",
-          "Drag & Backtrack",
-          "Combo ×3"
-        ],
+        "commands": ["Sum = 10", "Drag & Backtrack", "Combo ×3"],
         "theme": "system"
       },
       "id": 1,

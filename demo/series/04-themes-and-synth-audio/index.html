@@ -1,71 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="synthwave" data-default-theme="synthwave">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 4 — Perceptual Themes &amp; Adaptive Soundtrack</title>
-  <meta name="demo-duration" content="76.2s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="8" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-  <script src="../../theme.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 4 — Perceptual Themes &amp; Adaptive Soundtrack</title>
+    <meta name="demo-duration" content="76.2s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="8" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+    <script src="../../theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+          <label class="theme-picker"
+            >Theme
+            <select id="demo-theme-select" aria-label="Color theme"></select
+          ></label>
+        </div>
+        <h1>Episode 4 — Perceptual Themes &amp; Adaptive Soundtrack</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T20:06:59.171Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 6</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (76.2s, 8 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 4 — Perceptual Themes &amp; Adaptive Soundtrack</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T20:06:59.171Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 6</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (76.2s, 8 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer <span class="status-badge passed">PASS (75.8s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer
+          <span class="status-badge passed">PASS (75.8s)</span>
+        </h2>
         <figure class="screenshot-card">
           <figcaption>Active board rendered in the default Synthwave theme.</figcaption>
-          <img src="screenshots/01-theme-synthwave.png" alt="Active board rendered in the default Synthwave theme." loading="lazy" />
+          <img
+            src="screenshots/01-theme-synthwave.png"
+            alt="Active board rendered in the default Synthwave theme."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Live switch to the Hydro Zone dark OKLCH palette.</figcaption>
-          <img src="screenshots/02-theme-blueprint.png" alt="Live switch to the Hydro Zone dark OKLCH palette." loading="lazy" />
+          <img
+            src="screenshots/02-theme-blueprint.png"
+            alt="Live switch to the Hydro Zone dark OKLCH palette."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Live switch to the Power Up light OKLCH palette.</figcaption>
-          <img src="screenshots/03-theme-matcha.png" alt="Live switch to the Power Up light OKLCH palette." loading="lazy" />
+          <img
+            src="screenshots/03-theme-matcha.png"
+            alt="Live switch to the Power Up light OKLCH palette."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>High Contrast theme for maximum luminance separation.</figcaption>
-          <img src="screenshots/04-theme-high-contrast.png" alt="High Contrast theme for maximum luminance separation." loading="lazy" />
+          <img
+            src="screenshots/04-theme-high-contrast.png"
+            alt="High Contrast theme for maximum luminance separation."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Tartlet Adaptive Soundtrack drawer expanded above the board.</figcaption>
-          <img src="screenshots/05-synth-drawer-open.png" alt="Tartlet Adaptive Soundtrack drawer expanded above the board." loading="lazy" />
+          <img
+            src="screenshots/05-synth-drawer-open.png"
+            alt="Tartlet Adaptive Soundtrack drawer expanded above the board."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Cleared hex chain while the Tartlet synth drawer is open.</figcaption>
-          <img src="screenshots/06-synth-and-clear.png" alt="Cleared hex chain while the Tartlet synth drawer is open." loading="lazy" />
+          <img
+            src="screenshots/06-synth-and-clear.png"
+            alt="Cleared hex chain while the Tartlet synth drawer is open."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Number Crush</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Generated by <code>Number Crush</code> Playwright demo suite.
+    </footer>
+  </body>
 </html>

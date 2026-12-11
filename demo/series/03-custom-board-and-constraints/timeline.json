@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Custom Boards & Straight Lines",
         "subtitle": "Configure negative tiles, zero suppression, custom board sizes, and straight-line hex chains.",
-        "commands": [
-          "6×7 Grid",
-          "Values -5..9",
-          "Straight Line"
-        ],
+        "commands": ["6×7 Grid", "Values -5..9", "Straight Line"],
         "theme": "system"
       },
       "id": 1,
