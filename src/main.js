@@ -229,7 +229,11 @@ function syncTargetVisibility() {
   const meta = RULE_REGISTRY[ruleSelect.value];
   if (meta && meta.usesTarget) {
     targetField.style.display = '';
-    if (meta.defaultTarget != null && targetInput.value === '') {
+    if (
+      meta.defaultTarget !== null &&
+      meta.defaultTarget !== undefined &&
+      targetInput.value === ''
+    ) {
       targetInput.value = String(meta.defaultTarget);
     }
   } else {
@@ -272,7 +276,9 @@ function readFormState() {
   const rows = Math.max(2, Math.min(16, num('cfg-rows', 9)));
   const size = Math.max(12, Math.min(48, num('cfg-size', 30)));
   const valMin = isClassicMode ? 1 : Math.max(-9, Math.min(1, num('cfg-val-min', 1)));
-  const valMax = isClassicMode ? 9 : Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', 9))));
+  const valMax = isClassicMode
+    ? 9
+    : Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', 9))));
   const minSelection = Math.max(1, Math.min(16, num('cfg-min-sel', 2)));
   const maxSelection = Math.max(minSelection, Math.min(16, num('cfg-max-sel', 4)));
   const rule = isClassicMode
@@ -309,7 +315,10 @@ function applyStateToForm(state, { useRuleDefaultTarget = false } = {}) {
   ruleSelect.value = RULE_REGISTRY[state.rule] ? state.rule : 'sumEquals';
   const meta = RULE_REGISTRY[ruleSelect.value];
   const targetVal =
-    useRuleDefaultTarget && meta?.usesTarget && meta.defaultTarget != null
+    useRuleDefaultTarget &&
+    meta?.usesTarget &&
+    meta.defaultTarget !== null &&
+    meta.defaultTarget !== undefined
       ? meta.defaultTarget
       : state.target;
   targetInput.value = String(targetVal);
@@ -378,7 +387,7 @@ modeClassicBtn?.addEventListener('click', () => {
 
 ruleSelect.addEventListener('change', () => {
   const meta = RULE_REGISTRY[ruleSelect.value];
-  if (meta && meta.usesTarget && meta.defaultTarget != null) {
+  if (meta && meta.usesTarget && meta.defaultTarget !== null && meta.defaultTarget !== undefined) {
     targetInput.value = String(meta.defaultTarget);
   }
   syncTargetVisibility();

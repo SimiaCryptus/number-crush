@@ -1,31 +1,34 @@
 {
   "name": "number-crush",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "Match-and-clear puzzle game driven by arithmetic logic.",
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "setup": "./setup",
+    "serve": "vite --port ${PORT:-8080}",
+    "dev": "npm run serve",
+    "build": "node scripts/build.mjs",
+    "build:vite": "vite build",
+    "preview": "vite preview --port ${PORT:-8080}",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
     "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
     "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8",
-    "check": "npm run lint && npm run format:check && npm run test"
+    "check": "./check"
   },
   "devDependencies": {
-    "vite": "^5.0.0",
-    "vitest": "^1.0.0",
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-prettier": "^9.1.0",
     "globals": "^15.0.0",
     "prettier": "^3.2.0",
-    "typescript": "^5.4.0"
+    "vite": "^5.0.0"
   }
 }

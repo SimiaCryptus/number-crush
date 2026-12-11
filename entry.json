@@ -1,23 +1,23 @@
 {
-    "id": "number-crush",
-    "title": "Number Crush",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
-        "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
-        "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
-        "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
-        "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
-        "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 5,
-    "section": "games",
-    "icon": "NC",
-    "launchLabel": "Open Number Crush",
-    "pitch": "Drag across connected number tiles on a honeycomb board to make chains that add up, multiply, or follow a pattern. Clear tiles, watch fresh numbers drop in, and build fast-paced combos across ten playful rules."
+  "id": "number-crush",
+  "title": "Number Crush",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
+    "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
+    "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
+    "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
+    "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
+    "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 5,
+  "section": "games",
+  "icon": "NC",
+  "launchLabel": "Open Number Crush",
+  "pitch": "Drag across connected number tiles on a honeycomb board to make chains that add up, multiply, or follow a pattern. Clear tiles, watch fresh numbers drop in, and build fast-paced combos across ten playful rules."
 }

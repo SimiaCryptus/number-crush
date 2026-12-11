@@ -150,7 +150,10 @@ export class AudioManager {
     this._paramAccum = 0;
     this._urgentDirty = false;
 
-    const targetCutoff = Math.min(4000, 1100 + combo * 260 + selectionLen * 180 + comboPressure * 420);
+    const targetCutoff = Math.min(
+      4000,
+      1100 + combo * 260 + selectionLen * 180 + comboPressure * 420
+    );
     const targetEnergy = Math.min(0.92, 0.34 + combo * 0.08 + selectionLen * 0.04);
     const targetSpace = Math.min(0.7, 0.24 + selectionLen * 0.08 + (combo >= 2 ? 0.12 : 0));
     const targetTension = Math.max(

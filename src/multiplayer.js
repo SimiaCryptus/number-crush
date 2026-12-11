@@ -25,7 +25,7 @@ function generateSeed() {
     crypto.getRandomValues(buf);
     return buf[0] || 1;
   } catch {
-    return (Math.floor(Math.random() * 0xffffffff) >>> 0) || 1;
+    return Math.floor(Math.random() * 0xffffffff) >>> 0 || 1;
   }
 }
 
@@ -487,7 +487,9 @@ export function initMultiplayer({
 
     if (finishSentForRound !== round && myUid) {
       finishSentForRound = round;
-      const stats = game ? game.getStats() : { score: 0, combo: 0, clears: 0, maxCombo: 0, locked: 0 };
+      const stats = game
+        ? game.getStats()
+        : { score: 0, combo: 0, clears: 0, maxCombo: 0, locked: 0 };
       flushScoreUpdate(
         {
           score: stats.score,

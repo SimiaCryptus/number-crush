@@ -395,7 +395,13 @@ export class Game {
           const np = this.board.grid.toPixel(nCoord);
           this.renderer.spawnBurst(np.x, np.y, themePalette.get('success'), 12, 1.0);
           this.renderer.spawnRipple(np.x, np.y, themePalette.get('warning'));
-          this.renderer.spawnFloater(np.x, np.y - 6, '+5 UNLOCK!', themePalette.get('success'), false);
+          this.renderer.spawnFloater(
+            np.x,
+            np.y - 6,
+            '+5 UNLOCK!',
+            themePalette.get('success'),
+            false
+          );
         }
       }
     }

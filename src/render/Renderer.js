@@ -180,7 +180,16 @@ export class Renderer {
     ctx.stroke();
   }
 
-  _drawTile(cx, cy, value, selected, scale = 1, tileId = null, special = null, lockRemainingMs = 0) {
+  _drawTile(
+    cx,
+    cy,
+    value,
+    selected,
+    scale = 1,
+    tileId = null,
+    special = null,
+    lockRemainingMs = 0
+  ) {
     const ctx = this.ctx;
     const pal = this.paletteFor(value);
     const theme = this.palette;

@@ -51,9 +51,9 @@ export function pixelToAxial(x, y, size) {
 // Round fractional axial coordinates to the nearest hex.
 export function axialRound(q, r) {
   // Convert to cube for rounding.
-  let x = q;
-  let z = r;
-  let y = -x - z;
+  const x = q;
+  const z = r;
+  const y = -x - z;
 
   let rx = Math.round(x);
   let ry = Math.round(y);

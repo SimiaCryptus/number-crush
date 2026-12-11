@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+if [ -x node_modules/.bin/vite ]; then
+  npx vite build
+  touch dist/.nojekyll
+else
+  node scripts/build.mjs
+fi
