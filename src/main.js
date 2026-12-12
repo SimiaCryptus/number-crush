@@ -7,6 +7,8 @@ import { AudioManager } from './audio/audioManager.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 import { createSeededRng } from './model/rng.js';
 import { initMultiplayer } from './multiplayer.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
 const BEST_STORAGE_KEY = 'cognotik:number-crush:best';
 
@@ -17,6 +19,8 @@ const gameArea = document.getElementById('game-area');
 const restartBtn = document.getElementById('restart-btn');
 const newBoardBtn = document.getElementById('btn-new-board');
 const startBtn = document.getElementById('btn-start-game');
+const difficultySelect = document.getElementById('cfg-difficulty');
+const difficultyBadge = document.getElementById('difficulty-badge');
 const ruleSelect = document.getElementById('cfg-rule');
 const targetField = document.getElementById('cfg-target-field');
 const targetInput = document.getElementById('cfg-target');
@@ -51,6 +55,7 @@ const helpOkBtn = document.getElementById('btn-help-ok');
 
 let game = null;
 let isClassicMode = false;
+let activeDifficulty = getDifficultyConfig(DEFAULT_DIFFICULTY);
 let lastFocusBeforeModal = null;
 let pausedByHelp = false;
 let mp = { isActive: () => false, leave: () => {} };
@@ -160,6 +165,11 @@ for (const [id, meta] of Object.entries(RULE_REGISTRY)) {
 
 const urlSettings = createUrlSettings({
   schema: {
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
     classic: {
       default: false,
       parse: parsers.bool,
@@ -272,22 +282,29 @@ function readFormState() {
     return Number.isFinite(v) ? v : fallback;
   };
 
-  const cols = Math.max(2, Math.min(16, num('cfg-cols', 8)));
-  const rows = Math.max(2, Math.min(16, num('cfg-rows', 9)));
+  const cols = Math.max(2, Math.min(16, num('cfg-cols', activeDifficulty.cols)));
+  const rows = Math.max(2, Math.min(16, num('cfg-rows', activeDifficulty.rows)));
   const size = Math.max(12, Math.min(48, num('cfg-size', 30)));
-  const valMin = isClassicMode ? 1 : Math.max(-9, Math.min(1, num('cfg-val-min', 1)));
+  const valMin = isClassicMode
+    ? 1
+    : Math.max(-9, Math.min(1, num('cfg-val-min', activeDifficulty.valMin)));
   const valMax = isClassicMode
-    ? 9
-    : Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', 9))));
-  const minSelection = Math.max(1, Math.min(16, num('cfg-min-sel', 2)));
-  const maxSelection = Math.max(minSelection, Math.min(16, num('cfg-max-sel', 4)));
+    ? Math.max(1, Math.min(9, activeDifficulty.valMax))
+    : Math.max(1, Math.min(9, Math.max(valMin, num('cfg-val-max', activeDifficulty.valMax))));
+  const minSelection = Math.max(1, Math.min(16, num('cfg-min-sel', activeDifficulty.minSelection)));
+  const maxSelection = Math.max(
+    minSelection,
+    Math.min(16, num('cfg-max-sel', activeDifficulty.maxSelection))
+  );
   const rule = isClassicMode
     ? 'sumEquals'
     : RULE_REGISTRY[ruleSelect.value]
       ? ruleSelect.value
       : 'sumEquals';
   const meta = RULE_REGISTRY[rule];
-  const target = Math.max(2, Math.min(20, num('cfg-target', meta?.defaultTarget ?? 10)));
+  const fallbackTarget =
+    rule === 'sumEquals' ? activeDifficulty.target : (meta?.defaultTarget ?? 10);
+  const target = Math.max(2, Math.min(20, num('cfg-target', fallbackTarget)));
   const straightLine = isClassicMode
     ? false
     : (document.getElementById('cfg-straight-line')?.checked ?? false);
@@ -296,6 +313,7 @@ function readFormState() {
     : (document.getElementById('cfg-suppress-zero')?.checked ?? false);
 
   return {
+    difficulty: activeDifficulty.id,
     classic: isClassicMode,
     rule,
     target,
@@ -344,33 +362,138 @@ function applyStateToForm(state, { useRuleDefaultTarget = false } = {}) {
 function syncUrlFromForm() {
   const state = readFormState();
   const meta = RULE_REGISTRY[state.rule];
+  const isDefaultDiff = activeDifficulty.id === DEFAULT_DIFFICULTY;
+  const omitIfPreset = (val, presetVal) => (!isDefaultDiff && val === presetVal ? null : val);
+  const rawTarget = meta?.usesTarget || state.classic ? state.target : null;
+  const targetForUrl =
+    rawTarget !== null && (state.rule === 'sumEquals' || state.classic)
+      ? omitIfPreset(rawTarget, activeDifficulty.target)
+      : rawTarget;
+
   urlSettings.write({
-    ...state,
-    target: meta?.usesTarget || state.classic ? state.target : null,
+    difficulty: activeDifficulty.id,
+    classic: state.classic,
+    rule: state.rule,
+    target: targetForUrl,
+    cols: omitIfPreset(state.cols, activeDifficulty.cols),
+    rows: omitIfPreset(state.rows, activeDifficulty.rows),
+    size: state.size,
+    valMin: omitIfPreset(state.valMin, activeDifficulty.valMin),
+    valMax: omitIfPreset(state.valMax, activeDifficulty.valMax),
+    minSelection: omitIfPreset(state.minSelection, activeDifficulty.minSelection),
+    maxSelection: omitIfPreset(state.maxSelection, activeDifficulty.maxSelection),
+    straightLine: omitIfPreset(state.straightLine, activeDifficulty.straightLine),
+    suppressZero: omitIfPreset(state.suppressZero, activeDifficulty.suppressZero),
   });
 }
 
-// Hydrate initial form values from URL query params (supporting ?mode=classic alias).
+function syncDifficultyBadge(info) {
+  if (!difficultyBadge) return;
+  difficultyBadge.textContent = info.shortLabel;
+  difficultyBadge.title = info.label;
+  difficultyBadge.setAttribute('aria-label', `Difficulty: ${info.label}`);
+}
+
+function applyDifficultyToForm(cfg) {
+  document.getElementById('cfg-cols').value = String(cfg.cols);
+  document.getElementById('cfg-rows').value = String(cfg.rows);
+  document.getElementById('cfg-val-min').value = String(cfg.valMin);
+  document.getElementById('cfg-val-max').value = String(cfg.valMax);
+  document.getElementById('cfg-min-sel').value = String(cfg.minSelection);
+  document.getElementById('cfg-max-sel').value = String(cfg.maxSelection);
+  document.getElementById('cfg-straight-line').checked = Boolean(cfg.straightLine);
+  document.getElementById('cfg-suppress-zero').checked = Boolean(cfg.suppressZero);
+  if (isClassicMode || ruleSelect.value === 'sumEquals') {
+    targetInput.value = String(cfg.target);
+  }
+  syncTargetVisibility();
+}
+
+function buildHydratedState(urlState, params, diffCfg) {
+  const classic = params.has('classic')
+    ? urlState.classic
+    : params.get('mode') === 'classic' || false;
+  const rule = params.has('rule') ? urlState.rule : diffCfg.rule;
+  return {
+    classic,
+    rule,
+    target: params.has('target') ? urlState.target : diffCfg.target,
+    cols: params.has('cols') ? urlState.cols : diffCfg.cols,
+    rows: params.has('rows') ? urlState.rows : diffCfg.rows,
+    size: urlState.size,
+    valMin: params.has('min') ? urlState.valMin : diffCfg.valMin,
+    valMax: params.has('max') ? urlState.valMax : diffCfg.valMax,
+    minSelection: params.has('minSel') ? urlState.minSelection : diffCfg.minSelection,
+    maxSelection: params.has('maxSel') ? urlState.maxSelection : diffCfg.maxSelection,
+    straightLine: params.has('straight') ? urlState.straightLine : diffCfg.straightLine,
+    suppressZero: params.has('noZero') ? urlState.suppressZero : diffCfg.suppressZero,
+  };
+}
+
+let bootHydrated = false;
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    const cfg = getDifficultyConfig(info.id);
+    activeDifficulty = cfg;
+    if (difficultySelect) difficultySelect.value = info.id;
+    syncDifficultyBadge(info);
+
+    if (!bootHydrated || source === 'boot' || source === 'url') {
+      return;
+    }
+
+    applyDifficultyToForm(cfg);
+    syncUrlFromForm();
+
+    if (isPlaying() && !mp.isActive()) {
+      game.applyDifficultyPacing(cfg);
+      if (source === 'bar' || source === 'storage') {
+        if (game.score.score === 0) {
+          startGame();
+        } else {
+          game._showIndicator(`Difficulty: ${info.label} — New Board applies grid`, '');
+        }
+      }
+    }
+  },
+});
+
+difficultySync.populateSelect(difficultySelect);
+syncDifficultyBadge(difficultySync.getInfo());
+window.__numberCrushDifficulty = difficultySync;
+
+// Hydrate initial form values from calibrated difficulty + URL query overrides (supporting ?mode=classic alias).
 const bootParams = new URLSearchParams(window.location.search);
 const initialUrlState = urlSettings.read();
-if (bootParams.get('mode') === 'classic' && !bootParams.has('classic')) {
-  initialUrlState.classic = true;
-}
-applyStateToForm(initialUrlState, {
-  useRuleDefaultTarget: bootParams.has('rule') && !bootParams.has('target'),
+const hydratedInitial = buildHydratedState(initialUrlState, bootParams, activeDifficulty);
+applyStateToForm(hydratedInitial, {
+  useRuleDefaultTarget:
+    bootParams.has('rule') && !bootParams.has('target') && hydratedInitial.rule !== 'sumEquals',
 });
+bootHydrated = true;
 if (bootParams.get('mode') === 'classic' && !bootParams.has('classic')) {
   syncUrlFromForm();
 }
 
 urlSettings.onNavigate((next) => {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('mode') === 'classic' && !params.has('classic')) {
-    next.classic = true;
+  const urlDiff = params.get('difficulty') || params.get('diff');
+  const nextDiffId = urlDiff ? normalizeDifficulty(urlDiff) : DEFAULT_DIFFICULTY;
+  if (nextDiffId !== difficultySync.get()) {
+    activeDifficulty = getDifficultyConfig(nextDiffId);
+    if (difficultySelect) difficultySelect.value = activeDifficulty.id;
+    syncDifficultyBadge(activeDifficulty);
   }
-  applyStateToForm(next, {
-    useRuleDefaultTarget: params.has('rule') && !params.has('target'),
+  const hydrated = buildHydratedState(next, params, activeDifficulty);
+  applyStateToForm(hydrated, {
+    useRuleDefaultTarget:
+      params.has('rule') && !params.has('target') && hydrated.rule !== 'sumEquals',
   });
+});
+
+difficultySelect?.addEventListener('change', () => {
+  audio.sfx.playUiClick();
+  difficultySync.set(difficultySelect.value);
 });
 
 modeSignatureBtn?.addEventListener('click', () => {
@@ -387,7 +510,14 @@ modeClassicBtn?.addEventListener('click', () => {
 
 ruleSelect.addEventListener('change', () => {
   const meta = RULE_REGISTRY[ruleSelect.value];
-  if (meta && meta.usesTarget && meta.defaultTarget !== null && meta.defaultTarget !== undefined) {
+  if (ruleSelect.value === 'sumEquals') {
+    targetInput.value = String(activeDifficulty.target);
+  } else if (
+    meta &&
+    meta.usesTarget &&
+    meta.defaultTarget !== null &&
+    meta.defaultTarget !== undefined
+  ) {
     targetInput.value = String(meta.defaultTarget);
   }
   syncTargetVisibility();
@@ -395,7 +525,7 @@ ruleSelect.addEventListener('change', () => {
 });
 
 form.addEventListener('change', (e) => {
-  if (e.target === ruleSelect) return;
+  if (e.target === ruleSelect || e.target === difficultySelect) return;
   syncUrlFromForm();
 });
 
@@ -407,6 +537,7 @@ function isPlaying() {
 function readConfig() {
   const state = readFormState();
   return {
+    difficulty: activeDifficulty.id,
     classic: state.classic,
     topology: state.classic ? 'square' : 'hex',
     cols: state.cols,
@@ -418,6 +549,9 @@ function readConfig() {
     maxSelection: state.maxSelection,
     straightLine: state.straightLine,
     suppressZero: state.suppressZero,
+    comboWindowMs: activeDifficulty.comboWindowMs,
+    showRunningTotal: activeDifficulty.showRunningTotal,
+    showTargetHint: activeDifficulty.showTargetHint,
   };
 }
 
@@ -488,7 +622,7 @@ function pauseGame() {
   game.pause();
   if (pauseSummary) {
     const modeLabel = isClassicMode ? 'Classic Square' : 'Signature Hex';
-    pauseSummary.textContent = `${modeLabel} · ${game.rules.description}`;
+    pauseSummary.textContent = `${modeLabel} · ${activeDifficulty.label} · ${game.rules.description}`;
   }
   if (pauseModal) {
     lastFocusBeforeModal = document.activeElement;

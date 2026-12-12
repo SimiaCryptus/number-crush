@@ -102,6 +102,10 @@
 
       <h2>◆ GAME SETUP ◆</h2>
       <form id="config-form">
+        <div class="cfg-row">
+          <label for="cfg-difficulty">Difficulty</label>
+          <select id="cfg-difficulty" aria-label="Difficulty level"></select>
+        </div>
         <div class="cfg-row signature-only">
           <label for="cfg-rule">Constraint rule</label>
           <select id="cfg-rule"></select>
@@ -158,6 +162,9 @@
     <div id="game-area" style="display: none">
       <div id="rule-bar">
         <span id="classic-badge" class="mode-badge" hidden>CLASSIC</span>
+        <span id="difficulty-badge" class="mode-badge difficulty-badge" title="Grade 10 (Normal)"
+          >Normal</span
+        >
         <div id="rule-desc">&nbsp;</div>
       </div>
       <section id="mp-banner" class="mp-banner" aria-live="polite" hidden>

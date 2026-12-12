@@ -1,10 +1,7 @@
 {
   "id": "number-crush",
   "title": "Number Crush",
-  "tags": [
-    "Puzzle & Math",
-    "Educational"
-  ],
+  "tags": ["Puzzle & Math", "Educational"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",

@@ -42,6 +42,9 @@ export class Game {
       onScoreChange = null,
       onClear = null,
       multiplayer = false,
+      comboWindowMs = 2600,
+      showRunningTotal = true,
+      showTargetHint = false,
     } = config;
 
     this.audio = audio;
@@ -51,6 +54,9 @@ export class Game {
     this.onScoreChange = onScoreChange;
     this.onClear = onClear;
     this.multiplayer = Boolean(multiplayer);
+    this.comboWindowMs = Number.isFinite(comboWindowMs) && comboWindowMs > 0 ? comboWindowMs : 2600;
+    this.showRunningTotal = showRunningTotal !== false;
+    this.showTargetHint = Boolean(showTargetHint);
     this._frozen = false;
     this._clears = 0;
     this._maxCombo = 0;
@@ -115,6 +121,19 @@ export class Game {
 
   isPaused() {
     return this._paused;
+  }
+
+  applyDifficultyPacing({ comboWindowMs, showRunningTotal, showTargetHint } = {}) {
+    if (Number.isFinite(comboWindowMs) && comboWindowMs > 0) {
+      this.comboWindowMs = comboWindowMs;
+    }
+    if (typeof showRunningTotal === 'boolean') {
+      this.showRunningTotal = showRunningTotal;
+    }
+    if (typeof showTargetHint === 'boolean') {
+      this.showTargetHint = showTargetHint;
+    }
+    this._updateIndicator();
   }
 
   isFrozen() {
@@ -277,7 +296,8 @@ export class Game {
     });
     if (this.audio) {
       const remainingMs = Math.max(0, this._comboUntil - now);
-      const comboPressure = this._combo > 0 ? Math.max(0, Math.min(1, 1 - remainingMs / 2600)) : 0;
+      const comboPressure =
+        this._combo > 0 ? Math.max(0, Math.min(1, 1 - remainingMs / this.comboWindowMs)) : 0;
       this.audio.update(dt / 1000, {
         combo: this._combo,
         selectionLen: this.selection.length,
@@ -373,7 +393,7 @@ export class Game {
     const now = performance.now();
     if (now < this._comboUntil) this._combo += 1;
     else this._combo = 1;
-    this._comboUntil = now + 2600;
+    this._comboUntil = now + this.comboWindowMs;
     const multiplier = this._combo;
     this._clears += 1;
     if (multiplier > this._maxCombo) this._maxCombo = multiplier;
@@ -605,7 +625,23 @@ export class Game {
       this._showIndicator('\u00a0', '');
       return;
     }
+    if (!this.showRunningTotal) {
+      this._showIndicator(`${tiles.length} tile${tiles.length === 1 ? '' : 's'} selected`, '');
+      return;
+    }
     const sum = tiles.reduce((a, t) => a + t.value, 0);
+    const rule = this.rules.rule;
+    if (this.showTargetHint && rule?.id === 'sumEquals' && Number.isFinite(rule.target)) {
+      const diff = rule.target - sum;
+      if (diff === 0 && this.selection.hasValidLength()) {
+        this._showIndicator(`Sum: ${sum} / ${rule.target} ✓`, 'valid');
+      } else if (diff > 0) {
+        this._showIndicator(`Sum: ${sum} / ${rule.target} (need +${diff})`, '');
+      } else {
+        this._showIndicator(`Sum: ${sum} / ${rule.target}`, '');
+      }
+      return;
+    }
     this._showIndicator(`Sum: ${sum}`, '');
   }
 

@@ -411,6 +411,12 @@ tartlet-player {
   display: none;
 }
 
+.difficulty-badge {
+  background: color-mix(in oklab, var(--color-accent) 20%, var(--color-surface-2));
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 #rule-desc {
   color: var(--color-brand);
   font-size: 1rem;
