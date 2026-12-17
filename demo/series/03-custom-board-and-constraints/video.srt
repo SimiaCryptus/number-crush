@@ -1,28 +1,28 @@
 1
-00:00:02,867 --> 00:00:09,907
+00:00:02,847 --> 00:00:09,887
 Beyond rules, Number Crush lets you reshape the board geometry, tile value range, and selection constraints.
 
 2
-00:00:10,367 --> 00:00:18,287
+00:00:10,346 --> 00:00:18,266
 Let us build a compact six-by-seven board with larger tiles, a target sum of five, and negative numbers down to minus five.
 
 3
-00:00:23,911 --> 00:00:33,031
+00:00:23,912 --> 00:00:33,032
 We also enable Enforce straight-line selections so chains must stay collinear, and Suppress zero-valued tiles to keep every tile meaningful.
 
 4
-00:00:34,030 --> 00:00:39,630
+00:00:34,054 --> 00:00:39,654
 Start the game to see the larger hex tiles populated with signed positive and negative values.
 
 5
-00:00:40,892 --> 00:00:48,092
+00:00:40,863 --> 00:00:48,063
 Now we can combine a positive tile with a negative tile along a straight axial line to hit our target sum of five.
 
 6
-00:00:49,280 --> 00:00:55,760
+00:00:49,269 --> 00:00:55,749
 Every straight-line clear collapses the columns cleanly and refills with new signed non-zero tiles.
 
 7
-00:00:56,768 --> 00:01:04,848
+00:00:56,779 --> 00:01:04,859
 Custom dimensions, signed integers, and straight-line mode let you dial in everything from casual warmups to tactical brainteasers.
 

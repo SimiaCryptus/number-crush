@@ -3,8 +3,8 @@
   "slug": "04-themes-and-synth-audio",
   "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T05:02:11.317Z",
-  "clockOriginEpochMs": 1797483647130,
+  "generatedAt": "2026-12-17T14:12:05.703Z",
+  "clockOriginEpochMs": 1797516639128,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 76800,
-    "rawVideoDurationMs": 76280
+    "durationMs": 79120,
+    "rawVideoDurationMs": 78600
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2506,
-      "durationMs": 2505,
+      "startMs": 4,
+      "endMs": 2496,
+      "durationMs": 2492,
       "label": "Themes & Adaptive Soundtrack"
     },
     "gameplay": {
-      "startMs": 2506,
-      "endMs": 71648,
-      "durationMs": 69142,
+      "startMs": 2496,
+      "endMs": 74083,
+      "durationMs": 71587,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 71648,
-      "endMs": 76326,
-      "durationMs": 4678,
+      "startMs": 74083,
+      "endMs": 78638,
+      "durationMs": 4555,
       "label": "Explore Number Crush · Hex Arithmetic Puzzle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Live OKLCH theme switching and Tartlet adaptive synth drawer",
         "status": "passed",
         "startMs": 0,
-        "endMs": 76328,
-        "durationMs": 76393
+        "endMs": 78640,
+        "durationMs": 78703
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Adaptive Soundtrack",
-      "startMs": 1,
-      "endMs": 2506,
+      "startMs": 4,
+      "endMs": 2496,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2505
+      "durationMs": 2492
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2877,
-      "endMs": 10797,
+      "startMs": 2899,
+      "endMs": 10819,
       "durationMs": 7920,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11254,
-      "endMs": 20054,
+      "startMs": 11280,
+      "endMs": 20080,
       "durationMs": 8800,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "btn-start-game",
-      "startMs": 12196,
-      "endMs": 12695,
+      "startMs": 12232,
+      "endMs": 12741,
       "point": {
         "x": 720,
         "y": 959.5,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11255
+        "glideStartMs": 11280
       },
       "id": 4,
-      "durationMs": 499
+      "durationMs": 509
     },
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 20518,
-      "endMs": 21097,
+      "startMs": 20612,
+      "endMs": 21240,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Active board rendered in the default Synthwave theme.",
@@ -149,13 +149,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 579
+      "durationMs": 628
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21098,
-      "endMs": 27098,
+      "startMs": 21240,
+      "endMs": 27240,
       "durationMs": 6000,
       "data": {
         "cueIndex": 3,
@@ -168,8 +168,8 @@
     {
       "kind": "click",
       "label": "THEME",
-      "startMs": 22485,
-      "endMs": 22944,
+      "startMs": 22366,
+      "endMs": 22863,
       "point": {
         "x": 1335.3,
         "y": 31,
@@ -193,16 +193,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21098
+        "glideStartMs": 21240
       },
       "id": 7,
-      "durationMs": 459
+      "durationMs": 497
     },
     {
       "kind": "click",
       "label": "Hydro Zone",
-      "startMs": 24102,
-      "endMs": 24731,
+      "startMs": 24010,
+      "endMs": 24688,
       "point": {
         "x": 1268,
         "y": 225.5,
@@ -226,16 +226,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22945
+        "glideStartMs": 22863
       },
       "id": 8,
-      "durationMs": 629
+      "durationMs": 678
     },
     {
       "kind": "screenshot",
       "label": "theme-blueprint",
-      "startMs": 27592,
-      "endMs": 28238,
+      "startMs": 27722,
+      "endMs": 28369,
       "data": {
         "slug": "theme-blueprint",
         "narrative": "Live switch to the Hydro Zone dark OKLCH palette.",
@@ -243,13 +243,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 646
+      "durationMs": 647
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 28238,
-      "endMs": 35118,
+      "startMs": 28369,
+      "endMs": 35249,
       "durationMs": 6880,
       "data": {
         "cueIndex": 4,
@@ -262,8 +262,8 @@
     {
       "kind": "click",
       "label": "THEME",
-      "startMs": 29472,
-      "endMs": 29925,
+      "startMs": 29500,
+      "endMs": 29997,
       "point": {
         "x": 1335.3,
         "y": 31,
@@ -287,16 +287,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28238
+        "glideStartMs": 28369
       },
       "id": 11,
-      "durationMs": 453
+      "durationMs": 497
     },
     {
       "kind": "click",
       "label": "Power Up",
-      "startMs": 31122,
-      "endMs": 31811,
+      "startMs": 31201,
+      "endMs": 31927,
       "point": {
         "x": 1268,
         "y": 333.5,
@@ -320,16 +320,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29925
+        "glideStartMs": 29997
       },
       "id": 12,
-      "durationMs": 689
+      "durationMs": 726
     },
     {
       "kind": "screenshot",
       "label": "theme-matcha",
-      "startMs": 35646,
-      "endMs": 36191,
+      "startMs": 35760,
+      "endMs": 36301,
       "data": {
         "slug": "theme-matcha",
         "narrative": "Live switch to the Power Up light OKLCH palette.",
@@ -337,13 +337,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 545
+      "durationMs": 541
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 36191,
-      "endMs": 42511,
+      "startMs": 36301,
+      "endMs": 42621,
       "durationMs": 6320,
       "data": {
         "cueIndex": 5,
@@ -356,8 +356,8 @@
     {
       "kind": "click",
       "label": "THEME",
-      "startMs": 37372,
-      "endMs": 37856,
+      "startMs": 37599,
+      "endMs": 38093,
       "point": {
         "x": 1335.3,
         "y": 31,
@@ -381,16 +381,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36191
+        "glideStartMs": 36301
       },
       "id": 15,
-      "durationMs": 484
+      "durationMs": 494
     },
     {
       "kind": "click",
       "label": "Hardcore Mode",
-      "startMs": 38985,
-      "endMs": 39636,
+      "startMs": 39367,
+      "endMs": 40047,
       "point": {
         "x": 1268,
         "y": 153.5,
@@ -414,16 +414,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37856
+        "glideStartMs": 38093
       },
       "id": 16,
-      "durationMs": 651
+      "durationMs": 680
     },
     {
       "kind": "screenshot",
       "label": "theme-high-contrast",
-      "startMs": 42986,
-      "endMs": 43459,
+      "startMs": 43135,
+      "endMs": 43639,
       "data": {
         "slug": "theme-high-contrast",
         "narrative": "High Contrast theme for maximum luminance separation.",
@@ -431,13 +431,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 473
+      "durationMs": 504
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 43459,
-      "endMs": 52179,
+      "startMs": 43639,
+      "endMs": 52359,
       "durationMs": 8720,
       "data": {
         "cueIndex": 6,
@@ -450,8 +450,8 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 44591,
-      "endMs": 45313,
+      "startMs": 45048,
+      "endMs": 45702,
       "point": {
         "x": 1241.7,
         "y": 31,
@@ -476,16 +476,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43459
+        "glideStartMs": 43639
       },
       "id": 19,
-      "durationMs": 722
+      "durationMs": 654
     },
     {
       "kind": "screenshot",
       "label": "synth-drawer-open",
-      "startMs": 52678,
-      "endMs": 53284,
+      "startMs": 52911,
+      "endMs": 53403,
       "data": {
         "slug": "synth-drawer-open",
         "narrative": "Tartlet Adaptive Soundtrack drawer expanded above the board.",
@@ -493,13 +493,13 @@
         "index": 5
       },
       "id": 20,
-      "durationMs": 606
+      "durationMs": 492
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 53284,
-      "endMs": 61284,
+      "startMs": 53403,
+      "endMs": 61403,
       "durationMs": 8000,
       "data": {
         "cueIndex": 7,
@@ -512,8 +512,8 @@
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 54365,
-      "endMs": 54884,
+      "startMs": 54772,
+      "endMs": 55317,
       "point": {
         "x": 1132,
         "y": 31,
@@ -538,16 +538,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53284
+        "glideStartMs": 53404
       },
       "id": 22,
-      "durationMs": 519
+      "durationMs": 545
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 56113,
-      "endMs": 56554,
+      "startMs": 56639,
+      "endMs": 57233,
       "point": {
         "x": 1127.6,
         "y": 31,
@@ -572,16 +572,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54981
+        "glideStartMs": 55385
       },
       "id": 23,
-      "durationMs": 441
+      "durationMs": 594
     },
     {
       "kind": "screenshot",
       "label": "synth-and-clear",
-      "startMs": 61869,
-      "endMs": 62361,
+      "startMs": 64155,
+      "endMs": 64720,
       "data": {
         "slug": "synth-and-clear",
         "narrative": "Cleared hex chain while the Tartlet synth drawer is open.",
@@ -589,13 +589,13 @@
         "index": 6
       },
       "id": 24,
-      "durationMs": 492
+      "durationMs": 565
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 62361,
-      "endMs": 71161,
+      "startMs": 64720,
+      "endMs": 73520,
       "durationMs": 8800,
       "data": {
         "cueIndex": 8,
@@ -608,16 +608,16 @@
     {
       "kind": "splash_outro",
       "label": "Explore Number Crush · Hex Arithmetic Puzzle",
-      "startMs": 71648,
-      "endMs": 76326,
+      "startMs": 74083,
+      "endMs": 78638,
       "box": {
-        "x": 160,
-        "y": 215.3,
-        "width": 1120,
+        "x": 160.1,
+        "y": 215.4,
+        "width": 1119.9,
         "height": 569.4,
-        "normX": 0.1111,
-        "normY": 0.2153,
-        "normWidth": 0.7778,
+        "normX": 0.1112,
+        "normY": 0.2154,
+        "normWidth": 0.7777,
         "normHeight": 0.5694
       },
       "data": {
@@ -637,7 +637,7 @@
         }
       },
       "id": 26,
-      "durationMs": 4678
+      "durationMs": 4555
     }
   ]
 }

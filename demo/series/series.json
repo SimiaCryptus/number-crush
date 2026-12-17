@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T05:02:11.584Z",
+  "generatedAt": "2026-12-17T14:12:05.966Z",
   "episodes": [
     {
       "slug": "01-basics-and-combos",
       "title": "Episode 1 — Hex Board Basics & Combos",
-      "duration": "74.2s",
-      "durationSec": 74.24,
+      "duration": "77.8s",
+      "durationSec": 77.76,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-arithmetic-rules",
       "title": "Episode 2 — Constraint Rules Explorer",
-      "duration": "75.3s",
-      "durationSec": 75.32,
+      "duration": "76.6s",
+      "durationSec": 76.64,
       "provider": "elevenlabs",
       "cueCount": 8,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-themes-and-synth-audio",
       "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
-      "duration": "76.8s",
-      "durationSec": 76.8,
+      "duration": "79.1s",
+      "durationSec": 79.12,
       "provider": "elevenlabs",
       "cueCount": 8,
       "hasVideo": true,

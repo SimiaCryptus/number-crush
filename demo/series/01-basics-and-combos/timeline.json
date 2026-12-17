@@ -3,8 +3,8 @@
   "slug": "01-basics-and-combos",
   "title": "Episode 1 — Hex Board Basics & Combos",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T04:58:07.465Z",
-  "clockOriginEpochMs": 1797483405957,
+  "generatedAt": "2026-12-17T14:07:58.377Z",
+  "clockOriginEpochMs": 1797516393384,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 74240,
-    "rawVideoDurationMs": 73720
+    "durationMs": 77760,
+    "rawVideoDurationMs": 77240
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2547,
-      "durationMs": 2538,
+      "startMs": 10,
+      "endMs": 2552,
+      "durationMs": 2542,
       "label": "Hex Board Basics & Combos"
     },
     "gameplay": {
-      "startMs": 2547,
-      "endMs": 69319,
-      "durationMs": 66772,
+      "startMs": 2552,
+      "endMs": 72764,
+      "durationMs": 70212,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69319,
-      "endMs": 73824,
-      "durationMs": 4505,
+      "startMs": 72764,
+      "endMs": 77273,
+      "durationMs": 4509,
       "label": "Explore Number Crush · Hex Arithmetic Puzzle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Hex board basics, backtracking, and combo chains",
         "status": "passed",
         "startMs": 0,
-        "endMs": 73826,
-        "durationMs": 73936
+        "endMs": 77275,
+        "durationMs": 77387
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Hex Board Basics & Combos",
-      "startMs": 9,
-      "endMs": 2547,
+      "startMs": 10,
+      "endMs": 2552,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 1",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2538
+      "durationMs": 2542
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2973,
-      "endMs": 13053,
+      "startMs": 2975,
+      "endMs": 13055,
       "durationMs": 10080,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "setup-menu",
-      "startMs": 13528,
-      "endMs": 14008,
+      "startMs": 13530,
+      "endMs": 14071,
       "data": {
         "slug": "setup-menu",
         "narrative": "Game Setup screen configured for Sum equals 10.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 480
+      "durationMs": 541
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14009,
-      "endMs": 21849,
+      "startMs": 14071,
+      "endMs": 21911,
       "durationMs": 7840,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "btn-start-game",
-      "startMs": 14977,
-      "endMs": 15624,
+      "startMs": 15028,
+      "endMs": 15699,
       "point": {
         "x": 720,
         "y": 959.5,
@@ -146,16 +146,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14009
+        "glideStartMs": 14071
       },
       "id": 5,
-      "durationMs": 647
+      "durationMs": 671
     },
     {
       "kind": "screenshot",
       "label": "initial-board",
-      "startMs": 22401,
-      "endMs": 22882,
+      "startMs": 22413,
+      "endMs": 22932,
       "data": {
         "slug": "initial-board",
         "narrative": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
@@ -163,13 +163,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 481
+      "durationMs": 519
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23109,
-      "endMs": 32549,
+      "startMs": 23153,
+      "endMs": 32593,
       "durationMs": 9440,
       "data": {
         "cueIndex": 3,
@@ -182,22 +182,22 @@
     {
       "kind": "screenshot",
       "label": "first-clear",
-      "startMs": 33143,
-      "endMs": 33644,
+      "startMs": 33221,
+      "endMs": 33821,
       "data": {
         "slug": "first-clear",
-        "narrative": "First valid clear resolved (Score: 30).",
+        "narrative": "First valid clear resolved (Score: 60).",
         "imageRelPath": "screenshots/03-first-clear.png",
         "index": 3
       },
       "id": 8,
-      "durationMs": 501
+      "durationMs": 600
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33846,
-      "endMs": 40006,
+      "startMs": 34004,
+      "endMs": 40164,
       "durationMs": 6160,
       "data": {
         "cueIndex": 4,
@@ -210,8 +210,8 @@
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42946,
-      "endMs": 52626,
+      "startMs": 46241,
+      "endMs": 55921,
       "durationMs": 9680,
       "data": {
         "cueIndex": 5,
@@ -224,8 +224,8 @@
     {
       "kind": "screenshot",
       "label": "combo-chain",
-      "startMs": 46517,
-      "endMs": 47019,
+      "startMs": 50252,
+      "endMs": 50809,
       "data": {
         "slug": "combo-chain",
         "narrative": "Stacked combo multiplier active (×3).",
@@ -233,13 +233,13 @@
         "index": 4
       },
       "id": 11,
-      "durationMs": 502
+      "durationMs": 557
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 53303,
-      "endMs": 60903,
+      "startMs": 56619,
+      "endMs": 64219,
       "durationMs": 7600,
       "data": {
         "cueIndex": 6,
@@ -252,8 +252,8 @@
     {
       "kind": "screenshot",
       "label": "invalid-reject",
-      "startMs": 61473,
-      "endMs": 61951,
+      "startMs": 64766,
+      "endMs": 65336,
       "data": {
         "slug": "invalid-reject",
         "narrative": "Invalid selection is rejected with red burst particles and shake.",
@@ -261,13 +261,13 @@
         "index": 5
       },
       "id": 13,
-      "durationMs": 478
+      "durationMs": 570
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 61951,
-      "endMs": 68831,
+      "startMs": 65336,
+      "endMs": 72216,
       "durationMs": 6880,
       "data": {
         "cueIndex": 7,
@@ -280,8 +280,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Number Crush · Hex Arithmetic Puzzle",
-      "startMs": 69319,
-      "endMs": 73824,
+      "startMs": 72764,
+      "endMs": 77273,
       "box": {
         "x": 160.3,
         "y": 216,
@@ -309,7 +309,7 @@
         }
       },
       "id": 15,
-      "durationMs": 4505
+      "durationMs": 4509
     }
   ]
 }

@@ -3,7 +3,7 @@
   "slug": "03-custom-board-and-constraints",
   "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T05:00:47.021Z",
+  "generatedAt": "2026-12-17T14:10:39.027Z",
   "theme": "synthwave",
   "stats": {
     "sectionsTotal": 1,
@@ -41,18 +41,18 @@
         },
         {
           "kind": "screenshot",
-          "text": "Cleared a signed straight-line sum of 5 (Score: 30).",
+          "text": "Cleared a signed straight-line sum of 5 (Score: 60).",
           "imageRelPath": "screenshots/03-negative-clear.png",
-          "alt": "Cleared a signed straight-line sum of 5 (Score: 30)."
+          "alt": "Cleared a signed straight-line sum of 5 (Score: 60)."
         },
         {
           "kind": "screenshot",
-          "text": "Columns refilled after second straight-line clear (Score: 60).",
+          "text": "Columns refilled after second straight-line clear (Score: 120).",
           "imageRelPath": "screenshots/04-straight-line-cascade.png",
-          "alt": "Columns refilled after second straight-line clear (Score: 60)."
+          "alt": "Columns refilled after second straight-line clear (Score: 120)."
         }
       ],
-      "durationMs": 69615
+      "durationMs": 69683
     }
   ]
 }

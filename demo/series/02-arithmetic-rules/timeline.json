@@ -3,8 +3,8 @@
   "slug": "02-arithmetic-rules",
   "title": "Episode 2 — Constraint Rules Explorer",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T04:59:30.222Z",
-  "clockOriginEpochMs": 1797483487591,
+  "generatedAt": "2026-12-17T14:09:22.399Z",
+  "clockOriginEpochMs": 1797516478494,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 75320,
-    "rawVideoDurationMs": 74800
+    "durationMs": 76640,
+    "rawVideoDurationMs": 76120
   },
   "segments": {
     "introSplash": {
-      "startMs": 4,
-      "endMs": 2498,
-      "durationMs": 2494,
+      "startMs": 2,
+      "endMs": 2505,
+      "durationMs": 2503,
       "label": "Constraint Rules Explorer"
     },
     "gameplay": {
-      "startMs": 2498,
-      "endMs": 70311,
-      "durationMs": 67813,
+      "startMs": 2505,
+      "endMs": 71689,
+      "durationMs": 69184,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 70311,
-      "endMs": 74816,
-      "durationMs": 4505,
+      "startMs": 71689,
+      "endMs": 76215,
+      "durationMs": 4526,
       "label": "Explore Number Crush · Hex Arithmetic Puzzle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Switching between Product, Strictly Ascending, and Shared Factor rules",
         "status": "passed",
         "startMs": 0,
-        "endMs": 74817,
-        "durationMs": 74887
+        "endMs": 76217,
+        "durationMs": 76283
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Constraint Rules Explorer",
-      "startMs": 4,
-      "endMs": 2498,
+      "startMs": 2,
+      "endMs": 2505,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 2",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2494
+      "durationMs": 2503
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2865,
-      "endMs": 10865,
+      "startMs": 2883,
+      "endMs": 10883,
       "durationMs": 8000,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11323,
-      "endMs": 18603,
+      "startMs": 11344,
+      "endMs": 18624,
       "durationMs": 7280,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 11323,
-      "endMs": 12686,
+      "startMs": 11344,
+      "endMs": 12771,
       "point": {
         "x": 781,
         "y": 405.5,
@@ -133,13 +133,13 @@
         "value": "productEquals"
       },
       "id": 4,
-      "durationMs": 1363
+      "durationMs": 1427
     },
     {
       "kind": "click",
       "label": "btn-start-game",
-      "startMs": 13609,
-      "endMs": 14140,
+      "startMs": 13730,
+      "endMs": 14255,
       "point": {
         "x": 720,
         "y": 959.5,
@@ -164,16 +164,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12696
+        "glideStartMs": 12782
       },
       "id": 5,
-      "durationMs": 531
+      "durationMs": 525
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 19381,
-      "endMs": 27621,
+      "startMs": 19457,
+      "endMs": 27697,
       "durationMs": 8240,
       "data": {
         "cueIndex": 3,
@@ -186,8 +186,8 @@
     {
       "kind": "screenshot",
       "label": "rule-product",
-      "startMs": 28151,
-      "endMs": 28632,
+      "startMs": 28260,
+      "endMs": 28866,
       "data": {
         "slug": "rule-product",
         "narrative": "Product equals 12 rule active with a cleared match.",
@@ -195,13 +195,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 481
+      "durationMs": 606
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 28632,
-      "endMs": 36552,
+      "startMs": 28866,
+      "endMs": 36786,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -214,8 +214,8 @@
     {
       "kind": "click",
       "label": "restart-btn",
-      "startMs": 29772,
-      "endMs": 30320,
+      "startMs": 30139,
+      "endMs": 30681,
       "point": {
         "x": 824.9,
         "y": 726.2,
@@ -240,16 +240,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28632
+        "glideStartMs": 28866
       },
       "id": 9,
-      "durationMs": 548
+      "durationMs": 542
     },
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 30327,
-      "endMs": 31801,
+      "startMs": 30691,
+      "endMs": 32091,
       "point": {
         "x": 781,
         "y": 422.5,
@@ -275,13 +275,13 @@
         "value": "ascending"
       },
       "id": 10,
-      "durationMs": 1474
+      "durationMs": 1400
     },
     {
       "kind": "click",
       "label": "btn-start-game",
-      "startMs": 32833,
-      "endMs": 33415,
+      "startMs": 33089,
+      "endMs": 33717,
       "point": {
         "x": 720,
         "y": 924.5,
@@ -306,16 +306,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31808
+        "glideStartMs": 32109
       },
       "id": 11,
-      "durationMs": 582
+      "durationMs": 628
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 37216,
-      "endMs": 43696,
+      "startMs": 37469,
+      "endMs": 43949,
       "durationMs": 6480,
       "data": {
         "cueIndex": 5,
@@ -328,8 +328,8 @@
     {
       "kind": "screenshot",
       "label": "rule-ascending",
-      "startMs": 44667,
-      "endMs": 45244,
+      "startMs": 45486,
+      "endMs": 46075,
       "data": {
         "slug": "rule-ascending",
         "narrative": "Strictly ascending rule with a multi-tile chain cleared.",
@@ -337,13 +337,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 577
+      "durationMs": 589
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 45244,
-      "endMs": 54364,
+      "startMs": 46075,
+      "endMs": 55195,
       "durationMs": 9120,
       "data": {
         "cueIndex": 6,
@@ -356,8 +356,8 @@
     {
       "kind": "click",
       "label": "restart-btn",
-      "startMs": 46457,
-      "endMs": 46929,
+      "startMs": 47374,
+      "endMs": 47910,
       "point": {
         "x": 824.9,
         "y": 726.2,
@@ -382,16 +382,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45244
+        "glideStartMs": 46075
       },
       "id": 15,
-      "durationMs": 472
+      "durationMs": 536
     },
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 46938,
-      "endMs": 48311,
+      "startMs": 47918,
+      "endMs": 49319,
       "point": {
         "x": 781,
         "y": 440.5,
@@ -417,13 +417,13 @@
         "value": "sharedFactor"
       },
       "id": 16,
-      "durationMs": 1373
+      "durationMs": 1401
     },
     {
       "kind": "click",
       "label": "btn-start-game",
-      "startMs": 49243,
-      "endMs": 49795,
+      "startMs": 50259,
+      "endMs": 50799,
       "point": {
         "x": 720,
         "y": 942.5,
@@ -448,16 +448,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48311
+        "glideStartMs": 49320
       },
       "id": 17,
-      "durationMs": 552
+      "durationMs": 540
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 55083,
-      "endMs": 61163,
+      "startMs": 55930,
+      "endMs": 62010,
       "durationMs": 6080,
       "data": {
         "cueIndex": 7,
@@ -470,8 +470,8 @@
     {
       "kind": "screenshot",
       "label": "rule-shared-factor",
-      "startMs": 62605,
-      "endMs": 63141,
+      "startMs": 63976,
+      "endMs": 64551,
       "data": {
         "slug": "rule-shared-factor",
         "narrative": "Shared common factor rule active and scored.",
@@ -479,13 +479,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 536
+      "durationMs": 575
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 63141,
-      "endMs": 69781,
+      "startMs": 64551,
+      "endMs": 71191,
       "durationMs": 6640,
       "data": {
         "cueIndex": 8,
@@ -498,16 +498,16 @@
     {
       "kind": "splash_outro",
       "label": "Explore Number Crush · Hex Arithmetic Puzzle",
-      "startMs": 70311,
-      "endMs": 74816,
+      "startMs": 71689,
+      "endMs": 76215,
       "box": {
-        "x": 160.1,
-        "y": 215.6,
+        "x": 160.2,
+        "y": 215.7,
         "width": 1119.7,
         "height": 569.3,
         "normX": 0.1112,
-        "normY": 0.2156,
-        "normWidth": 0.7776,
+        "normY": 0.2157,
+        "normWidth": 0.7775,
         "normHeight": 0.5693
       },
       "data": {
@@ -527,7 +527,7 @@
         }
       },
       "id": 21,
-      "durationMs": 4505
+      "durationMs": 4526
     }
   ]
 }

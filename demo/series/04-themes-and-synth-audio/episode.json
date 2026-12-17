@@ -3,7 +3,7 @@
   "slug": "04-themes-and-synth-audio",
   "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-17T05:02:11.319Z",
+  "generatedAt": "2026-12-17T14:12:05.705Z",
   "theme": "synthwave",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 76.8,
+    "durationSec": 79.12,
     "cueCount": 8
   },
   "timelineRelPath": "timeline.json",
@@ -64,7 +64,7 @@
           "alt": "Cleared hex chain while the Tartlet synth drawer is open."
         }
       ],
-      "durationMs": 76393
+      "durationMs": 78703
     }
   ]
 }
