@@ -3,8 +3,8 @@
   "slug": "03-custom-board-and-constraints",
   "title": "Episode 3 — Custom Boards, Straight Lines & Negatives",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-10T20:05:35.513Z",
-  "clockOriginEpochMs": 1796933060180,
+  "generatedAt": "2026-12-17T05:00:47.019Z",
+  "clockOriginEpochMs": 1797483570333,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 68600,
-    "rawVideoDurationMs": 68080
+    "durationMs": 70040,
+    "rawVideoDurationMs": 69520
   },
   "segments": {
     "introSplash": {
       "startMs": 1,
-      "endMs": 2492,
-      "durationMs": 2491,
+      "endMs": 2496,
+      "durationMs": 2495,
       "label": "Custom Boards & Straight Lines"
     },
     "gameplay": {
-      "startMs": 2492,
-      "endMs": 63909,
-      "durationMs": 61417,
+      "startMs": 2496,
+      "endMs": 65324,
+      "durationMs": 62828,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 63909,
-      "endMs": 68173,
-      "durationMs": 4264,
+      "startMs": 65324,
+      "endMs": 69549,
+      "durationMs": 4225,
       "label": "Explore Number Crush · Hex Arithmetic Puzzle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Custom grid size, negative tiles, suppress zero, and straight-line mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 68174,
-        "durationMs": 68242
+        "endMs": 69551,
+        "durationMs": 69615
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Custom Boards & Straight Lines",
       "startMs": 1,
-      "endMs": 2492,
+      "endMs": 2496,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -65,17 +65,21 @@
         "badge": "Episode 3",
         "title": "Custom Boards & Straight Lines",
         "subtitle": "Configure negative tiles, zero suppression, custom board sizes, and straight-line hex chains.",
-        "commands": ["6×7 Grid", "Values -5..9", "Straight Line"],
+        "commands": [
+          "6×7 Grid",
+          "Values -5..9",
+          "Straight Line"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2491
+      "durationMs": 2495
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2822,
-      "endMs": 9862,
+      "startMs": 2867,
+      "endMs": 9907,
       "durationMs": 7040,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 10317,
-      "endMs": 18237,
+      "startMs": 10367,
+      "endMs": 18287,
       "durationMs": 7920,
       "data": {
         "cueIndex": 2,
@@ -102,21 +106,21 @@
     {
       "kind": "click",
       "label": "cfg-target",
-      "startMs": 11201,
-      "endMs": 11468,
+      "startMs": 11381,
+      "endMs": 11649,
       "point": {
         "x": 841,
-        "y": 254,
+        "y": 458.5,
         "normX": 0.584,
-        "normY": 0.254
+        "normY": 0.4585
       },
       "box": {
         "x": 801,
-        "y": 235,
+        "y": 439.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.235,
+        "normY": 0.4395,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -126,29 +130,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 10318
+        "glideStartMs": 10367
       },
       "id": 4,
-      "durationMs": 267
+      "durationMs": 268
     },
     {
       "kind": "click",
       "label": "cfg-target",
-      "startMs": 12364,
-      "endMs": 12549,
+      "startMs": 12727,
+      "endMs": 12923,
       "point": {
         "x": 841,
-        "y": 254,
+        "y": 458.5,
         "normX": 0.584,
-        "normY": 0.254
+        "normY": 0.4585
       },
       "box": {
         "x": 801,
-        "y": 235,
+        "y": 439.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.235,
+        "normY": 0.4395,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -158,29 +162,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11493
+        "glideStartMs": 11676
       },
       "id": 5,
-      "durationMs": 185
+      "durationMs": 196
     },
     {
       "kind": "type",
       "label": "cfg-target",
-      "startMs": 12549,
-      "endMs": 12784,
+      "startMs": 12923,
+      "endMs": 13232,
       "point": {
         "x": 841,
-        "y": 254,
+        "y": 458.5,
         "normX": 0.584,
-        "normY": 0.254
+        "normY": 0.4585
       },
       "box": {
         "x": 801,
-        "y": 235,
+        "y": 439.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.235,
+        "normY": 0.4395,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -192,26 +196,26 @@
         "text": "5"
       },
       "id": 6,
-      "durationMs": 235
+      "durationMs": 309
     },
     {
       "kind": "click",
       "label": "cfg-cols",
-      "startMs": 13669,
-      "endMs": 13923,
+      "startMs": 14236,
+      "endMs": 14476,
       "point": {
         "x": 841,
-        "y": 306,
+        "y": 510.5,
         "normX": 0.584,
-        "normY": 0.306
+        "normY": 0.5105
       },
       "box": {
         "x": 801,
-        "y": 287,
+        "y": 491.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.287,
+        "normY": 0.4915,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -221,29 +225,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12784
+        "glideStartMs": 13232
       },
       "id": 7,
-      "durationMs": 254
+      "durationMs": 240
     },
     {
       "kind": "click",
       "label": "cfg-cols",
-      "startMs": 14899,
-      "endMs": 15101,
+      "startMs": 15462,
+      "endMs": 15694,
       "point": {
         "x": 841,
-        "y": 306,
+        "y": 510.5,
         "normX": 0.584,
-        "normY": 0.306
+        "normY": 0.5105
       },
       "box": {
         "x": 801,
-        "y": 287,
+        "y": 491.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.287,
+        "normY": 0.4915,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -253,29 +257,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13948
+        "glideStartMs": 14504
       },
       "id": 8,
-      "durationMs": 202
+      "durationMs": 232
     },
     {
       "kind": "type",
       "label": "cfg-cols",
-      "startMs": 15101,
-      "endMs": 15332,
+      "startMs": 15694,
+      "endMs": 15936,
       "point": {
         "x": 841,
-        "y": 306,
+        "y": 510.5,
         "normX": 0.584,
-        "normY": 0.306
+        "normY": 0.5105
       },
       "box": {
         "x": 801,
-        "y": 287,
+        "y": 491.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.287,
+        "normY": 0.4915,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -287,26 +291,26 @@
         "text": "6"
       },
       "id": 9,
-      "durationMs": 231
+      "durationMs": 242
     },
     {
       "kind": "click",
       "label": "cfg-rows",
-      "startMs": 16206,
-      "endMs": 16440,
+      "startMs": 16914,
+      "endMs": 17180,
       "point": {
         "x": 841,
-        "y": 358,
+        "y": 562.5,
         "normX": 0.584,
-        "normY": 0.358
+        "normY": 0.5625
       },
       "box": {
         "x": 801,
-        "y": 339,
+        "y": 543.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.339,
+        "normY": 0.5435,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -316,29 +320,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15332
+        "glideStartMs": 15936
       },
       "id": 10,
-      "durationMs": 234
+      "durationMs": 266
     },
     {
       "kind": "click",
       "label": "cfg-rows",
-      "startMs": 17359,
-      "endMs": 17578,
+      "startMs": 18131,
+      "endMs": 18362,
       "point": {
         "x": 841,
-        "y": 358,
+        "y": 562.5,
         "normX": 0.584,
-        "normY": 0.358
+        "normY": 0.5625
       },
       "box": {
         "x": 801,
-        "y": 339,
+        "y": 543.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.339,
+        "normY": 0.5435,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -348,29 +352,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16464
+        "glideStartMs": 17206
       },
       "id": 11,
-      "durationMs": 219
+      "durationMs": 231
     },
     {
       "kind": "type",
       "label": "cfg-rows",
-      "startMs": 17578,
-      "endMs": 17809,
+      "startMs": 18362,
+      "endMs": 18602,
       "point": {
         "x": 841,
-        "y": 358,
+        "y": 562.5,
         "normX": 0.584,
-        "normY": 0.358
+        "normY": 0.5625
       },
       "box": {
         "x": 801,
-        "y": 339,
+        "y": 543.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.339,
+        "normY": 0.5435,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -382,26 +386,26 @@
         "text": "7"
       },
       "id": 12,
-      "durationMs": 231
+      "durationMs": 240
     },
     {
       "kind": "click",
       "label": "cfg-size",
-      "startMs": 18672,
-      "endMs": 18901,
+      "startMs": 19523,
+      "endMs": 19821,
       "point": {
         "x": 841,
-        "y": 410,
+        "y": 614.5,
         "normX": 0.584,
-        "normY": 0.41
+        "normY": 0.6145
       },
       "box": {
         "x": 801,
-        "y": 391,
+        "y": 595.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.391,
+        "normY": 0.5955,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -411,29 +415,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17809
+        "glideStartMs": 18602
       },
       "id": 13,
-      "durationMs": 229
+      "durationMs": 298
     },
     {
       "kind": "click",
       "label": "cfg-size",
-      "startMs": 19810,
-      "endMs": 20030,
+      "startMs": 20786,
+      "endMs": 21008,
       "point": {
         "x": 841,
-        "y": 410,
+        "y": 614.5,
         "normX": 0.584,
-        "normY": 0.41
+        "normY": 0.6145
       },
       "box": {
         "x": 801,
-        "y": 391,
+        "y": 595.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.391,
+        "normY": 0.5955,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -443,29 +447,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18927
+        "glideStartMs": 19851
       },
       "id": 14,
-      "durationMs": 220
+      "durationMs": 222
     },
     {
       "kind": "type",
       "label": "cfg-size",
-      "startMs": 20030,
-      "endMs": 20299,
+      "startMs": 21008,
+      "endMs": 21279,
       "point": {
         "x": 841,
-        "y": 410,
+        "y": 614.5,
         "normX": 0.584,
-        "normY": 0.41
+        "normY": 0.6145
       },
       "box": {
         "x": 801,
-        "y": 391,
+        "y": 595.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.391,
+        "normY": 0.5955,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -477,26 +481,26 @@
         "text": "36"
       },
       "id": 15,
-      "durationMs": 269
+      "durationMs": 271
     },
     {
       "kind": "click",
       "label": "cfg-val-min",
-      "startMs": 21160,
-      "endMs": 21429,
+      "startMs": 22212,
+      "endMs": 22474,
       "point": {
         "x": 841,
-        "y": 462,
+        "y": 666.5,
         "normX": 0.584,
-        "normY": 0.462
+        "normY": 0.6665
       },
       "box": {
         "x": 801,
-        "y": 443,
+        "y": 647.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.443,
+        "normY": 0.6475,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -506,29 +510,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20299
+        "glideStartMs": 21279
       },
       "id": 16,
-      "durationMs": 269
+      "durationMs": 262
     },
     {
       "kind": "click",
       "label": "cfg-val-min",
-      "startMs": 22363,
-      "endMs": 22582,
+      "startMs": 23453,
+      "endMs": 23637,
       "point": {
         "x": 841,
-        "y": 462,
+        "y": 666.5,
         "normX": 0.584,
-        "normY": 0.462
+        "normY": 0.6665
       },
       "box": {
         "x": 801,
-        "y": 443,
+        "y": 647.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.443,
+        "normY": 0.6475,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -538,29 +542,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21452
+        "glideStartMs": 22504
       },
       "id": 17,
-      "durationMs": 219
+      "durationMs": 184
     },
     {
       "kind": "type",
       "label": "cfg-val-min",
-      "startMs": 22582,
-      "endMs": 22853,
+      "startMs": 23637,
+      "endMs": 23911,
       "point": {
         "x": 841,
-        "y": 462,
+        "y": 666.5,
         "normX": 0.584,
-        "normY": 0.462
+        "normY": 0.6665
       },
       "box": {
         "x": 801,
-        "y": 443,
+        "y": 647.5,
         "width": 80,
         "height": 38,
         "normX": 0.5563,
-        "normY": 0.443,
+        "normY": 0.6475,
         "normWidth": 0.0556,
         "normHeight": 0.038
       },
@@ -572,13 +576,13 @@
         "text": "-5"
       },
       "id": 18,
-      "durationMs": 271
+      "durationMs": 274
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22853,
-      "endMs": 31973,
+      "startMs": 23911,
+      "endMs": 33031,
       "durationMs": 9120,
       "data": {
         "cueIndex": 3,
@@ -591,21 +595,21 @@
     {
       "kind": "click",
       "label": "cfg-straight-line",
-      "startMs": 23750,
-      "endMs": 24158,
+      "startMs": 24875,
+      "endMs": 25289,
       "point": {
         "x": 871.5,
-        "y": 661,
+        "y": 865.5,
         "normX": 0.6052,
-        "normY": 0.661
+        "normY": 0.8655
       },
       "box": {
         "x": 865,
-        "y": 654.5,
+        "y": 859,
         "width": 13,
         "height": 13,
         "normX": 0.6007,
-        "normY": 0.6545,
+        "normY": 0.859,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -615,29 +619,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22853
+        "glideStartMs": 23911
       },
       "id": 20,
-      "durationMs": 408
+      "durationMs": 414
     },
     {
       "kind": "click",
       "label": "cfg-suppress-zero",
-      "startMs": 25059,
-      "endMs": 25461,
+      "startMs": 26198,
+      "endMs": 26602,
       "point": {
         "x": 871.5,
-        "y": 695,
+        "y": 899.5,
         "normX": 0.6052,
-        "normY": 0.695
+        "normY": 0.8995
       },
       "box": {
         "x": 865,
-        "y": 688.5,
+        "y": 893,
         "width": 13,
         "height": 13,
         "normX": 0.6007,
-        "normY": 0.6885,
+        "normY": 0.893,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -647,16 +651,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24158
+        "glideStartMs": 25289
       },
       "id": 21,
-      "durationMs": 402
+      "durationMs": 404
     },
     {
       "kind": "screenshot",
       "label": "custom-config",
-      "startMs": 32456,
-      "endMs": 32852,
+      "startMs": 33511,
+      "endMs": 34030,
       "data": {
         "slug": "custom-config",
         "narrative": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression.",
@@ -664,13 +668,13 @@
         "index": 1
       },
       "id": 22,
-      "durationMs": 396
+      "durationMs": 519
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32852,
-      "endMs": 38452,
+      "startMs": 34030,
+      "endMs": 39630,
       "durationMs": 5600,
       "data": {
         "cueIndex": 4,
@@ -682,42 +686,43 @@
     },
     {
       "kind": "click",
-      "label": "▶ START GAME",
-      "startMs": 33732,
-      "endMs": 34282,
+      "label": "btn-start-game",
+      "startMs": 34955,
+      "endMs": 35544,
       "point": {
         "x": 720,
-        "y": 755,
+        "y": 959.5,
         "normX": 0.5,
-        "normY": 0.755
+        "normY": 0.9595
       },
       "box": {
         "x": 559,
-        "y": 731,
+        "y": 935.5,
         "width": 322,
         "height": 48,
         "normX": 0.3882,
-        "normY": 0.731,
+        "normY": 0.9355,
         "normWidth": 0.2236,
         "normHeight": 0.048
       },
       "target": {
         "tag": "button",
+        "id": "btn-start-game",
         "className": "primary",
         "text": "▶ START GAME"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32852
+        "glideStartMs": 34030
       },
       "id": 24,
-      "durationMs": 550
+      "durationMs": 589
     },
     {
       "kind": "screenshot",
       "label": "signed-hex-board",
-      "startMs": 38925,
-      "endMs": 39411,
+      "startMs": 40119,
+      "endMs": 40647,
       "data": {
         "slug": "signed-hex-board",
         "narrative": "Compact 6×7 hex board with signed non-zero tiles.",
@@ -725,13 +730,13 @@
         "index": 2
       },
       "id": 25,
-      "durationMs": 486
+      "durationMs": 528
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39537,
-      "endMs": 46737,
+      "startMs": 40892,
+      "endMs": 48092,
       "durationMs": 7200,
       "data": {
         "cueIndex": 5,
@@ -744,22 +749,22 @@
     {
       "kind": "screenshot",
       "label": "negative-clear",
-      "startMs": 47255,
-      "endMs": 47679,
+      "startMs": 48627,
+      "endMs": 49139,
       "data": {
         "slug": "negative-clear",
-        "narrative": "Cleared a signed straight-line sum of 5 (Score: 60).",
+        "narrative": "Cleared a signed straight-line sum of 5 (Score: 30).",
         "imageRelPath": "screenshots/03-negative-clear.png",
         "index": 3
       },
       "id": 27,
-      "durationMs": 424
+      "durationMs": 512
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47879,
-      "endMs": 54359,
+      "startMs": 49280,
+      "endMs": 55760,
       "durationMs": 6480,
       "data": {
         "cueIndex": 6,
@@ -772,22 +777,22 @@
     {
       "kind": "screenshot",
       "label": "straight-line-cascade",
-      "startMs": 54869,
-      "endMs": 55367,
+      "startMs": 56298,
+      "endMs": 56768,
       "data": {
         "slug": "straight-line-cascade",
-        "narrative": "Columns refilled after second straight-line clear (Score: 160).",
+        "narrative": "Columns refilled after second straight-line clear (Score: 60).",
         "imageRelPath": "screenshots/04-straight-line-cascade.png",
         "index": 4
       },
       "id": 29,
-      "durationMs": 498
+      "durationMs": 470
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 55367,
-      "endMs": 63447,
+      "startMs": 56768,
+      "endMs": 64848,
       "durationMs": 8080,
       "data": {
         "cueIndex": 7,
@@ -800,17 +805,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Number Crush · Hex Arithmetic Puzzle",
-      "startMs": 63909,
-      "endMs": 68173,
+      "startMs": 65324,
+      "endMs": 69549,
       "box": {
-        "x": 160.5,
-        "y": 216.5,
-        "width": 1119,
-        "height": 569,
-        "normX": 0.1114,
-        "normY": 0.2165,
-        "normWidth": 0.7771,
-        "normHeight": 0.569
+        "x": 162.3,
+        "y": 221.5,
+        "width": 1115.3,
+        "height": 567.1,
+        "normX": 0.1127,
+        "normY": 0.2215,
+        "normWidth": 0.7745,
+        "normHeight": 0.5671
       },
       "data": {
         "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
@@ -819,17 +824,17 @@
         "theme": "newGame",
         "qrBox": {
           "x": 951.9,
-          "y": 358.8,
+          "y": 358.9,
           "width": 255.9,
           "height": 282.9,
           "normX": 0.6611,
-          "normY": 0.3588,
+          "normY": 0.3589,
           "normWidth": 0.1777,
           "normHeight": 0.2829
         }
       },
       "id": 31,
-      "durationMs": 4264
+      "durationMs": 4225
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "02-arithmetic-rules",
   "title": "Episode 2 — Constraint Rules Explorer",
   "projectName": "Number Crush",
-  "generatedAt": "2026-12-10T20:04:20.070Z",
-  "clockOriginEpochMs": 1796932977972,
+  "generatedAt": "2026-12-17T04:59:30.222Z",
+  "clockOriginEpochMs": 1797483487591,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 74680,
-    "rawVideoDurationMs": 74160
+    "durationMs": 75320,
+    "rawVideoDurationMs": 74800
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2510,
-      "durationMs": 2508,
+      "startMs": 4,
+      "endMs": 2498,
+      "durationMs": 2494,
       "label": "Constraint Rules Explorer"
     },
     "gameplay": {
-      "startMs": 2510,
-      "endMs": 69987,
-      "durationMs": 67477,
+      "startMs": 2498,
+      "endMs": 70311,
+      "durationMs": 67813,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69987,
-      "endMs": 74237,
-      "durationMs": 4250,
+      "startMs": 70311,
+      "endMs": 74816,
+      "durationMs": 4505,
       "label": "Explore Number Crush · Hex Arithmetic Puzzle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Switching between Product, Strictly Ascending, and Shared Factor rules",
         "status": "passed",
         "startMs": 0,
-        "endMs": 74238,
-        "durationMs": 74311
+        "endMs": 74817,
+        "durationMs": 74887
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Constraint Rules Explorer",
-      "startMs": 2,
-      "endMs": 2510,
+      "startMs": 4,
+      "endMs": 2498,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -65,17 +65,21 @@
         "badge": "Episode 2",
         "title": "Constraint Rules Explorer",
         "subtitle": "Switch between Product = 12, Strictly Ascending, and Shared Factor puzzles.",
-        "commands": ["Product = 12", "Ascending", "Shared Factor"],
+        "commands": [
+          "Product = 12",
+          "Ascending",
+          "Shared Factor"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2508
+      "durationMs": 2494
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2822,
-      "endMs": 10822,
+      "startMs": 2865,
+      "endMs": 10865,
       "durationMs": 8000,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11279,
-      "endMs": 18559,
+      "startMs": 11323,
+      "endMs": 18603,
       "durationMs": 7280,
       "data": {
         "cueIndex": 2,
@@ -102,21 +106,21 @@
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 11279,
-      "endMs": 12596,
+      "startMs": 11323,
+      "endMs": 12686,
       "point": {
         "x": 781,
-        "y": 201,
+        "y": 405.5,
         "normX": 0.5424,
-        "normY": 0.201
+        "normY": 0.4055
       },
       "box": {
         "x": 681,
-        "y": 181,
+        "y": 385.5,
         "width": 200,
         "height": 40,
         "normX": 0.4729,
-        "normY": 0.181,
+        "normY": 0.3855,
         "normWidth": 0.1389,
         "normHeight": 0.04
       },
@@ -129,46 +133,47 @@
         "value": "productEquals"
       },
       "id": 4,
-      "durationMs": 1317
+      "durationMs": 1363
     },
     {
       "kind": "click",
-      "label": "▶ START GAME",
-      "startMs": 13483,
-      "endMs": 13964,
+      "label": "btn-start-game",
+      "startMs": 13609,
+      "endMs": 14140,
       "point": {
         "x": 720,
-        "y": 755,
+        "y": 959.5,
         "normX": 0.5,
-        "normY": 0.755
+        "normY": 0.9595
       },
       "box": {
         "x": 559,
-        "y": 731,
+        "y": 935.5,
         "width": 322,
         "height": 48,
         "normX": 0.3882,
-        "normY": 0.731,
+        "normY": 0.9355,
         "normWidth": 0.2236,
         "normHeight": 0.048
       },
       "target": {
         "tag": "button",
+        "id": "btn-start-game",
         "className": "primary",
         "text": "▶ START GAME"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12602
+        "glideStartMs": 12696
       },
       "id": 5,
-      "durationMs": 481
+      "durationMs": 531
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 19580,
-      "endMs": 27820,
+      "startMs": 19381,
+      "endMs": 27621,
       "durationMs": 8240,
       "data": {
         "cueIndex": 3,
@@ -181,8 +186,8 @@
     {
       "kind": "screenshot",
       "label": "rule-product",
-      "startMs": 28341,
-      "endMs": 28881,
+      "startMs": 28151,
+      "endMs": 28632,
       "data": {
         "slug": "rule-product",
         "narrative": "Product equals 12 rule active with a cleared match.",
@@ -190,13 +195,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 540
+      "durationMs": 481
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 28881,
-      "endMs": 36801,
+      "startMs": 28632,
+      "endMs": 36552,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -209,21 +214,21 @@
     {
       "kind": "click",
       "label": "restart-btn",
-      "startMs": 30063,
-      "endMs": 30599,
+      "startMs": 29772,
+      "endMs": 30320,
       "point": {
-        "x": 720,
-        "y": 717.2,
-        "normX": 0.5,
-        "normY": 0.7172
+        "x": 824.9,
+        "y": 726.2,
+        "normX": 0.5728,
+        "normY": 0.7262
       },
       "box": {
-        "x": 584.1,
-        "y": 690.2,
+        "x": 689,
+        "y": 699.2,
         "width": 271.7,
         "height": 54,
-        "normX": 0.4057,
-        "normY": 0.6902,
+        "normX": 0.4785,
+        "normY": 0.6992,
         "normWidth": 0.1887,
         "normHeight": 0.054
       },
@@ -235,29 +240,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28881
+        "glideStartMs": 28632
       },
       "id": 9,
-      "durationMs": 536
+      "durationMs": 548
     },
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 30607,
-      "endMs": 31916,
+      "startMs": 30327,
+      "endMs": 31801,
       "point": {
         "x": 781,
-        "y": 201,
+        "y": 422.5,
         "normX": 0.5424,
-        "normY": 0.201
+        "normY": 0.4225
       },
       "box": {
         "x": 681,
-        "y": 181,
+        "y": 402.5,
         "width": 200,
         "height": 40,
         "normX": 0.4729,
-        "normY": 0.181,
+        "normY": 0.4025,
         "normWidth": 0.1389,
         "normHeight": 0.04
       },
@@ -270,46 +275,47 @@
         "value": "ascending"
       },
       "id": 10,
-      "durationMs": 1309
+      "durationMs": 1474
     },
     {
       "kind": "click",
-      "label": "▶ START GAME",
-      "startMs": 32842,
-      "endMs": 33398,
+      "label": "btn-start-game",
+      "startMs": 32833,
+      "endMs": 33415,
       "point": {
         "x": 720,
-        "y": 703,
+        "y": 924.5,
         "normX": 0.5,
-        "normY": 0.703
+        "normY": 0.9245
       },
       "box": {
         "x": 559,
-        "y": 679,
+        "y": 900.5,
         "width": 322,
         "height": 48,
         "normX": 0.3882,
-        "normY": 0.679,
+        "normY": 0.9005,
         "normWidth": 0.2236,
         "normHeight": 0.048
       },
       "target": {
         "tag": "button",
+        "id": "btn-start-game",
         "className": "primary",
         "text": "▶ START GAME"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31923
+        "glideStartMs": 31808
       },
       "id": 11,
-      "durationMs": 556
+      "durationMs": 582
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 37451,
-      "endMs": 43931,
+      "startMs": 37216,
+      "endMs": 43696,
       "durationMs": 6480,
       "data": {
         "cueIndex": 5,
@@ -322,8 +328,8 @@
     {
       "kind": "screenshot",
       "label": "rule-ascending",
-      "startMs": 44722,
-      "endMs": 45356,
+      "startMs": 44667,
+      "endMs": 45244,
       "data": {
         "slug": "rule-ascending",
         "narrative": "Strictly ascending rule with a multi-tile chain cleared.",
@@ -331,13 +337,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 634
+      "durationMs": 577
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 45356,
-      "endMs": 54476,
+      "startMs": 45244,
+      "endMs": 54364,
       "durationMs": 9120,
       "data": {
         "cueIndex": 6,
@@ -350,21 +356,21 @@
     {
       "kind": "click",
       "label": "restart-btn",
-      "startMs": 46434,
-      "endMs": 46931,
+      "startMs": 46457,
+      "endMs": 46929,
       "point": {
-        "x": 720,
-        "y": 717.2,
-        "normX": 0.5,
-        "normY": 0.7172
+        "x": 824.9,
+        "y": 726.2,
+        "normX": 0.5728,
+        "normY": 0.7262
       },
       "box": {
-        "x": 584.1,
-        "y": 690.2,
+        "x": 689,
+        "y": 699.2,
         "width": 271.7,
         "height": 54,
-        "normX": 0.4057,
-        "normY": 0.6902,
+        "normX": 0.4785,
+        "normY": 0.6992,
         "normWidth": 0.1887,
         "normHeight": 0.054
       },
@@ -376,29 +382,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45356
+        "glideStartMs": 45244
       },
       "id": 15,
-      "durationMs": 497
+      "durationMs": 472
     },
     {
       "kind": "select",
       "label": "cfg-rule",
-      "startMs": 46940,
-      "endMs": 48247,
+      "startMs": 46938,
+      "endMs": 48311,
       "point": {
         "x": 781,
-        "y": 201,
+        "y": 440.5,
         "normX": 0.5424,
-        "normY": 0.201
+        "normY": 0.4405
       },
       "box": {
         "x": 681,
-        "y": 181,
+        "y": 420.5,
         "width": 200,
         "height": 40,
         "normX": 0.4729,
-        "normY": 0.181,
+        "normY": 0.4205,
         "normWidth": 0.1389,
         "normHeight": 0.04
       },
@@ -411,46 +417,47 @@
         "value": "sharedFactor"
       },
       "id": 16,
-      "durationMs": 1307
+      "durationMs": 1373
     },
     {
       "kind": "click",
-      "label": "▶ START GAME",
-      "startMs": 49107,
-      "endMs": 49646,
+      "label": "btn-start-game",
+      "startMs": 49243,
+      "endMs": 49795,
       "point": {
         "x": 720,
-        "y": 703,
+        "y": 942.5,
         "normX": 0.5,
-        "normY": 0.703
+        "normY": 0.9425
       },
       "box": {
         "x": 559,
-        "y": 679,
+        "y": 918.5,
         "width": 322,
         "height": 48,
         "normX": 0.3882,
-        "normY": 0.679,
+        "normY": 0.9185,
         "normWidth": 0.2236,
         "normHeight": 0.048
       },
       "target": {
         "tag": "button",
+        "id": "btn-start-game",
         "className": "primary",
         "text": "▶ START GAME"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48247
+        "glideStartMs": 48311
       },
       "id": 17,
-      "durationMs": 539
+      "durationMs": 552
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 55183,
-      "endMs": 61263,
+      "startMs": 55083,
+      "endMs": 61163,
       "durationMs": 6080,
       "data": {
         "cueIndex": 7,
@@ -463,8 +470,8 @@
     {
       "kind": "screenshot",
       "label": "rule-shared-factor",
-      "startMs": 62316,
-      "endMs": 62850,
+      "startMs": 62605,
+      "endMs": 63141,
       "data": {
         "slug": "rule-shared-factor",
         "narrative": "Shared common factor rule active and scored.",
@@ -472,13 +479,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 534
+      "durationMs": 536
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 62851,
-      "endMs": 69491,
+      "startMs": 63141,
+      "endMs": 69781,
       "durationMs": 6640,
       "data": {
         "cueIndex": 8,
@@ -491,17 +498,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Number Crush · Hex Arithmetic Puzzle",
-      "startMs": 69987,
-      "endMs": 74237,
+      "startMs": 70311,
+      "endMs": 74816,
       "box": {
-        "x": 161.9,
-        "y": 220.3,
-        "width": 1116.2,
-        "height": 567.5,
-        "normX": 0.1124,
-        "normY": 0.2203,
-        "normWidth": 0.7751,
-        "normHeight": 0.5675
+        "x": 160.1,
+        "y": 215.6,
+        "width": 1119.7,
+        "height": 569.3,
+        "normX": 0.1112,
+        "normY": 0.2156,
+        "normWidth": 0.7776,
+        "normHeight": 0.5693
       },
       "data": {
         "heading": "Explore Number Crush · Hex Arithmetic Puzzle",
@@ -510,17 +517,17 @@
         "theme": "newGame",
         "qrBox": {
           "x": 952,
-          "y": 358.7,
+          "y": 358.5,
           "width": 256,
           "height": 283,
           "normX": 0.6611,
-          "normY": 0.3587,
-          "normWidth": 0.1777,
+          "normY": 0.3585,
+          "normWidth": 0.1778,
           "normHeight": 0.283
         }
       },
       "id": 21,
-      "durationMs": 4250
+      "durationMs": 4505
     }
   ]
 }
