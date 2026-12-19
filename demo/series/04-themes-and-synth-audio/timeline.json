@@ -145,7 +145,7 @@
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Active board rendered in the default Synthwave theme.",
-        "imageRelPath": "screenshots/01-theme-synthwave.png",
+        "imageRelPath": "screenshots/01-theme-synthwave.webp",
         "index": 1
       },
       "id": 5,
@@ -239,7 +239,7 @@
       "data": {
         "slug": "theme-blueprint",
         "narrative": "Live switch to the Hydro Zone dark OKLCH palette.",
-        "imageRelPath": "screenshots/02-theme-blueprint.png",
+        "imageRelPath": "screenshots/02-theme-blueprint.webp",
         "index": 2
       },
       "id": 9,
@@ -333,7 +333,7 @@
       "data": {
         "slug": "theme-matcha",
         "narrative": "Live switch to the Power Up light OKLCH palette.",
-        "imageRelPath": "screenshots/03-theme-matcha.png",
+        "imageRelPath": "screenshots/03-theme-matcha.webp",
         "index": 3
       },
       "id": 13,
@@ -427,7 +427,7 @@
       "data": {
         "slug": "theme-high-contrast",
         "narrative": "High Contrast theme for maximum luminance separation.",
-        "imageRelPath": "screenshots/04-theme-high-contrast.png",
+        "imageRelPath": "screenshots/04-theme-high-contrast.webp",
         "index": 4
       },
       "id": 17,
@@ -489,7 +489,7 @@
       "data": {
         "slug": "synth-drawer-open",
         "narrative": "Tartlet Adaptive Soundtrack drawer expanded above the board.",
-        "imageRelPath": "screenshots/05-synth-drawer-open.png",
+        "imageRelPath": "screenshots/05-synth-drawer-open.webp",
         "index": 5
       },
       "id": 20,
@@ -585,7 +585,7 @@
       "data": {
         "slug": "synth-and-clear",
         "narrative": "Cleared hex chain while the Tartlet synth drawer is open.",
-        "imageRelPath": "screenshots/06-synth-and-clear.png",
+        "imageRelPath": "screenshots/06-synth-and-clear.webp",
         "index": 6
       },
       "id": 24,

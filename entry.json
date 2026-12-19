@@ -8,12 +8,12 @@
   "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-basics-and-combos/screenshots/04-combo-chain.png",
-    "demo/series/01-basics-and-combos/screenshots/03-first-clear.png",
-    "demo/series/02-arithmetic-rules/screenshots/01-rule-product.png",
-    "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.png",
-    "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.png",
-    "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.png"
+    "demo/series/01-basics-and-combos/screenshots/04-combo-chain.webp",
+    "demo/series/01-basics-and-combos/screenshots/03-first-clear.webp",
+    "demo/series/02-arithmetic-rules/screenshots/01-rule-product.webp",
+    "demo/series/03-custom-board-and-constraints/screenshots/04-straight-line-cascade.webp",
+    "demo/series/04-themes-and-synth-audio/screenshots/01-theme-synthwave.webp",
+    "demo/series/04-themes-and-synth-audio/screenshots/03-theme-matcha.webp"
   ],
   "display": "catalog-display.js",
   "order": 5,

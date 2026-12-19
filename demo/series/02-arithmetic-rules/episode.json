@@ -30,19 +30,19 @@
         {
           "kind": "screenshot",
           "text": "Product equals 12 rule active with a cleared match.",
-          "imageRelPath": "screenshots/01-rule-product.png",
+          "imageRelPath": "screenshots/01-rule-product.webp",
           "alt": "Product equals 12 rule active with a cleared match."
         },
         {
           "kind": "screenshot",
           "text": "Strictly ascending rule with a multi-tile chain cleared.",
-          "imageRelPath": "screenshots/02-rule-ascending.png",
+          "imageRelPath": "screenshots/02-rule-ascending.webp",
           "alt": "Strictly ascending rule with a multi-tile chain cleared."
         },
         {
           "kind": "screenshot",
           "text": "Shared common factor rule active and scored.",
-          "imageRelPath": "screenshots/03-rule-shared-factor.png",
+          "imageRelPath": "screenshots/03-rule-shared-factor.webp",
           "alt": "Shared common factor rule active and scored."
         }
       ],

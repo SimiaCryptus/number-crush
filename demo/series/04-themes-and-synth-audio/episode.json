@@ -30,37 +30,37 @@
         {
           "kind": "screenshot",
           "text": "Active board rendered in the default Synthwave theme.",
-          "imageRelPath": "screenshots/01-theme-synthwave.png",
+          "imageRelPath": "screenshots/01-theme-synthwave.webp",
           "alt": "Active board rendered in the default Synthwave theme."
         },
         {
           "kind": "screenshot",
           "text": "Live switch to the Hydro Zone dark OKLCH palette.",
-          "imageRelPath": "screenshots/02-theme-blueprint.png",
+          "imageRelPath": "screenshots/02-theme-blueprint.webp",
           "alt": "Live switch to the Hydro Zone dark OKLCH palette."
         },
         {
           "kind": "screenshot",
           "text": "Live switch to the Power Up light OKLCH palette.",
-          "imageRelPath": "screenshots/03-theme-matcha.png",
+          "imageRelPath": "screenshots/03-theme-matcha.webp",
           "alt": "Live switch to the Power Up light OKLCH palette."
         },
         {
           "kind": "screenshot",
           "text": "High Contrast theme for maximum luminance separation.",
-          "imageRelPath": "screenshots/04-theme-high-contrast.png",
+          "imageRelPath": "screenshots/04-theme-high-contrast.webp",
           "alt": "High Contrast theme for maximum luminance separation."
         },
         {
           "kind": "screenshot",
           "text": "Tartlet Adaptive Soundtrack drawer expanded above the board.",
-          "imageRelPath": "screenshots/05-synth-drawer-open.png",
+          "imageRelPath": "screenshots/05-synth-drawer-open.webp",
           "alt": "Tartlet Adaptive Soundtrack drawer expanded above the board."
         },
         {
           "kind": "screenshot",
           "text": "Cleared hex chain while the Tartlet synth drawer is open.",
-          "imageRelPath": "screenshots/06-synth-and-clear.png",
+          "imageRelPath": "screenshots/06-synth-and-clear.webp",
           "alt": "Cleared hex chain while the Tartlet synth drawer is open."
         }
       ],

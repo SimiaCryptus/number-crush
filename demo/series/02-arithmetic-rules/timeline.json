@@ -191,7 +191,7 @@
       "data": {
         "slug": "rule-product",
         "narrative": "Product equals 12 rule active with a cleared match.",
-        "imageRelPath": "screenshots/01-rule-product.png",
+        "imageRelPath": "screenshots/01-rule-product.webp",
         "index": 1
       },
       "id": 7,
@@ -333,7 +333,7 @@
       "data": {
         "slug": "rule-ascending",
         "narrative": "Strictly ascending rule with a multi-tile chain cleared.",
-        "imageRelPath": "screenshots/02-rule-ascending.png",
+        "imageRelPath": "screenshots/02-rule-ascending.webp",
         "index": 2
       },
       "id": 13,
@@ -475,7 +475,7 @@
       "data": {
         "slug": "rule-shared-factor",
         "narrative": "Shared common factor rule active and scored.",
-        "imageRelPath": "screenshots/03-rule-shared-factor.png",
+        "imageRelPath": "screenshots/03-rule-shared-factor.webp",
         "index": 3
       },
       "id": 19,

@@ -7,7 +7,7 @@
 
 > **Drag across connected number tiles on a honeycomb (or classic square) board to clear arithmetic chains, drop fresh tiles, and build fast-paced combos across ten playful rules.**
 
-![Number Crush screenshot](demo/series/01-basics-and-combos/screenshots/04-combo-chain.png)
+![Number Crush screenshot](demo/series/01-basics-and-combos/screenshots/04-combo-chain.webp)
 
 ## Play Online
 

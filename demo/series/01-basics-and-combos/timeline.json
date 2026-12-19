@@ -97,7 +97,7 @@
       "data": {
         "slug": "setup-menu",
         "narrative": "Game Setup screen configured for Sum equals 10.",
-        "imageRelPath": "screenshots/01-setup-menu.png",
+        "imageRelPath": "screenshots/01-setup-menu.webp",
         "index": 1
       },
       "id": 3,
@@ -159,7 +159,7 @@
       "data": {
         "slug": "initial-board",
         "narrative": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
-        "imageRelPath": "screenshots/02-initial-board.png",
+        "imageRelPath": "screenshots/02-initial-board.webp",
         "index": 2
       },
       "id": 6,
@@ -187,7 +187,7 @@
       "data": {
         "slug": "first-clear",
         "narrative": "First valid clear resolved (Score: 60).",
-        "imageRelPath": "screenshots/03-first-clear.png",
+        "imageRelPath": "screenshots/03-first-clear.webp",
         "index": 3
       },
       "id": 8,
@@ -229,7 +229,7 @@
       "data": {
         "slug": "combo-chain",
         "narrative": "Stacked combo multiplier active (×3).",
-        "imageRelPath": "screenshots/04-combo-chain.png",
+        "imageRelPath": "screenshots/04-combo-chain.webp",
         "index": 4
       },
       "id": 11,
@@ -257,7 +257,7 @@
       "data": {
         "slug": "invalid-reject",
         "narrative": "Invalid selection is rejected with red burst particles and shake.",
-        "imageRelPath": "screenshots/05-invalid-reject.png",
+        "imageRelPath": "screenshots/05-invalid-reject.webp",
         "index": 5
       },
       "id": 13,

@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Game Setup screen configured for Sum equals 10.",
-          "imageRelPath": "screenshots/01-setup-menu.png",
+          "imageRelPath": "screenshots/01-setup-menu.webp",
           "alt": "Game Setup screen configured for Sum equals 10."
         },
         {
           "kind": "screenshot",
           "text": "Fresh 8×9 hexagonal board with Score and Combo HUD.",
-          "imageRelPath": "screenshots/02-initial-board.png",
+          "imageRelPath": "screenshots/02-initial-board.webp",
           "alt": "Fresh 8×9 hexagonal board with Score and Combo HUD."
         },
         {
           "kind": "screenshot",
           "text": "First valid clear resolved (Score: 60).",
-          "imageRelPath": "screenshots/03-first-clear.png",
+          "imageRelPath": "screenshots/03-first-clear.webp",
           "alt": "First valid clear resolved (Score: 60)."
         },
         {
           "kind": "screenshot",
           "text": "Stacked combo multiplier active (×3).",
-          "imageRelPath": "screenshots/04-combo-chain.png",
+          "imageRelPath": "screenshots/04-combo-chain.webp",
           "alt": "Stacked combo multiplier active (×3)."
         },
         {
           "kind": "screenshot",
           "text": "Invalid selection is rejected with red burst particles and shake.",
-          "imageRelPath": "screenshots/05-invalid-reject.png",
+          "imageRelPath": "screenshots/05-invalid-reject.webp",
           "alt": "Invalid selection is rejected with red burst particles and shake."
         }
       ],

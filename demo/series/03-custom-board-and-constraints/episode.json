@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression.",
-          "imageRelPath": "screenshots/01-custom-config.png",
+          "imageRelPath": "screenshots/01-custom-config.webp",
           "alt": "Custom 6×7 board with target 5, negative values (-5..9), straight-line mode, and zero suppression."
         },
         {
           "kind": "screenshot",
           "text": "Compact 6×7 hex board with signed non-zero tiles.",
-          "imageRelPath": "screenshots/02-signed-hex-board.png",
+          "imageRelPath": "screenshots/02-signed-hex-board.webp",
           "alt": "Compact 6×7 hex board with signed non-zero tiles."
         },
         {
           "kind": "screenshot",
           "text": "Cleared a signed straight-line sum of 5 (Score: 60).",
-          "imageRelPath": "screenshots/03-negative-clear.png",
+          "imageRelPath": "screenshots/03-negative-clear.webp",
           "alt": "Cleared a signed straight-line sum of 5 (Score: 60)."
         },
         {
           "kind": "screenshot",
           "text": "Columns refilled after second straight-line clear (Score: 120).",
-          "imageRelPath": "screenshots/04-straight-line-cascade.png",
+          "imageRelPath": "screenshots/04-straight-line-cascade.webp",
           "alt": "Columns refilled after second straight-line clear (Score: 120)."
         }
       ],
