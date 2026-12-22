@@ -8,7 +8,7 @@ function makeHexNumTexture(THREE, num, colorHex) {
   const c = document.createElement('canvas');
   c.width = 128;
   c.height = 128;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.clearRect(0, 0, 128, 128);
 
   // Draw hexagon
