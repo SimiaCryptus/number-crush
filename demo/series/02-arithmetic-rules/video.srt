@@ -1,32 +1,32 @@
 1
-00:00:02,883 --> 00:00:10,883
+00:00:02,830 --> 00:00:10,830
 Number Crush ships with ten built-in mathematical rules. Each one turns the same hexagonal grid into a completely different puzzle.
 
 2
-00:00:11,344 --> 00:00:18,624
+00:00:11,294 --> 00:00:18,574
 Let us switch the constraint rule to Product equals target. Notice the target value automatically updates to twelve.
 
 3
-00:00:19,457 --> 00:00:27,697
+00:00:20,311 --> 00:00:28,551
 Now we trace adjacent tiles whose product equals twelve — such as three times four or two times six — to clear them from the board.
 
 4
-00:00:28,866 --> 00:00:36,786
+00:00:30,246 --> 00:00:38,166
 Returning to settings, let us pick Values strictly ascending. Target-less rules automatically hide the Target Value field.
 
 5
-00:00:37,469 --> 00:00:43,949
+00:00:38,874 --> 00:00:45,354
 With strictly ascending active, any connected chain whose numbers rise at every step clears cleanly.
 
 6
-00:00:46,075 --> 00:00:55,195
+00:00:49,595 --> 00:00:58,715
 Finally, let us try Tiles share a common factor greater than one, rewarding players who spot shared divisors like twos, threes, or fives.
 
 7
-00:00:55,930 --> 00:01:02,010
+00:00:59,537 --> 00:01:05,617
 Trace neighboring multiples that share a common divisor to clear the cluster and keep the score climbing.
 
 8
-00:01:04,551 --> 00:01:11,191
+00:01:11,579 --> 00:01:18,219
 From sums and products to sequences and shared factors, Number Crush lets you pick the math challenge you want.
 

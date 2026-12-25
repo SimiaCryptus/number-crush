@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:02.975 --> 00:00:13.055
+00:00:02.998 --> 00:00:13.078
 Welcome to Number Crush, a hexagonal arithmetic puzzle. We start on the Game Setup screen with the default rule: connect adjacent tiles that sum to ten.
 
 2
-00:00:14.071 --> 00:00:21.911
+00:00:14.684 --> 00:00:22.524
 Click Start Game to generate the eight-by-nine hex board, complete with glowing OKLCH tile palettes and live score HUD.
 
 3
-00:00:23.153 --> 00:00:32.593
+00:00:24.329 --> 00:00:33.769
 Drag across neighboring hex tiles to trace a chain. The live indicator tracks your running sum, and releasing a match bursts the tiles and drops fresh ones down.
 
 4
-00:00:34.004 --> 00:00:40.164
+00:00:36.022 --> 00:00:42.182
 Changed your mind mid-drag? Slide back onto the previous tile to undo the last step before releasing.
 
 5
-00:00:46.241 --> 00:00:55.921
+00:00:45.390 --> 00:00:55.070
 Chain two clears within the combo window to build a multiplier. Watch the HUD bump from times one to times two and times three with extra particle bursts.
 
 6
-00:00:56.619 --> 00:01:04.219
+00:00:55.791 --> 00:01:03.391
 If a selection misses the target sum, the board shakes and sparks red so you get immediate feedback without losing your board.
 
 7
-00:01:05.336 --> 00:01:12.216
+00:01:05.139 --> 00:01:12.019
 That is the core loop of Number Crush: trace, clear, cascade, and chain combos across the hex grid.
 
