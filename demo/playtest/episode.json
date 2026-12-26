@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Number Crush — Difficulty Playtest & Calibration Report",
+  "projectName": "Number Crush",
+  "generatedAt": "2026-12-26T19:36:01.775Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "number-crush",
+    "gameTitle": "Number Crush",
+    "archetype": "Hex Arithmetic / Endless Score",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:36:01.611Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 415,
+        "p25Score": 367.5,
+        "p75Score": 462.5,
+        "meanScore": 415,
+        "medianElapsedMs": 7620,
+        "p90ElapsedMs": 7660,
+        "meanMoves": 3.5,
+        "meanProgress": 0.292,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 6,
+          "rows": 6,
+          "valMin": 1,
+          "valMax": 5,
+          "target": 6,
+          "minSelection": 2,
+          "maxSelection": 5,
+          "straightLine": false,
+          "comboWindowMs": 5700
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 355,
+        "p25Score": 327.5,
+        "p75Score": 382.5,
+        "meanScore": 355,
+        "medianElapsedMs": 8675,
+        "p90ElapsedMs": 9025,
+        "meanMoves": 3.5,
+        "meanProgress": 0.292,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 7,
+          "rows": 7,
+          "valMin": 1,
+          "valMax": 7,
+          "target": 9,
+          "minSelection": 2,
+          "maxSelection": 5,
+          "straightLine": false,
+          "comboWindowMs": 4800
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 290,
+        "p25Score": 275,
+        "p75Score": 305,
+        "meanScore": 290,
+        "medianElapsedMs": 7203,
+        "p90ElapsedMs": 7562,
+        "meanMoves": 2.5,
+        "meanProgress": 0.208,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 7,
+          "rows": 8,
+          "valMin": 1,
+          "valMax": 9,
+          "target": 10,
+          "minSelection": 2,
+          "maxSelection": 4,
+          "straightLine": false,
+          "comboWindowMs": 3950
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 150,
+        "p25Score": 120,
+        "p75Score": 180,
+        "meanScore": 150,
+        "medianElapsedMs": 7343,
+        "p90ElapsedMs": 7793,
+        "meanMoves": 2.5,
+        "meanProgress": 0.208,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 8,
+          "rows": 9,
+          "valMin": 1,
+          "valMax": 9,
+          "target": 10,
+          "minSelection": 2,
+          "maxSelection": 4,
+          "straightLine": false,
+          "comboWindowMs": 2600
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 170,
+        "p25Score": 145,
+        "p75Score": 195,
+        "meanScore": 170,
+        "medianElapsedMs": 7741,
+        "p90ElapsedMs": 8252,
+        "meanMoves": 2.5,
+        "meanProgress": 0.208,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 8,
+          "rows": 9,
+          "valMin": 1,
+          "valMax": 9,
+          "target": 12,
+          "minSelection": 2,
+          "maxSelection": 4,
+          "straightLine": false,
+          "comboWindowMs": 2250
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 215,
+        "p25Score": 212.5,
+        "p75Score": 217.5,
+        "meanScore": 215,
+        "medianElapsedMs": 7854,
+        "p90ElapsedMs": 8648,
+        "meanMoves": 2.5,
+        "meanProgress": 0.208,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 8,
+          "rows": 9,
+          "valMin": -2,
+          "valMax": 9,
+          "target": 14,
+          "minSelection": 3,
+          "maxSelection": 5,
+          "straightLine": false,
+          "comboWindowMs": 1850
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "hex",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 130,
+        "p25Score": 115,
+        "p75Score": 145,
+        "meanScore": 130,
+        "medianElapsedMs": 7450,
+        "p90ElapsedMs": 7998,
+        "meanMoves": 1.5,
+        "meanProgress": 0.125,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "cols": 9,
+          "rows": 10,
+          "valMin": -3,
+          "valMax": 9,
+          "target": 16,
+          "minSelection": 3,
+          "maxSelection": 5,
+          "straightLine": true,
+          "comboWindowMs": 1500
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Hard (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (hex) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "hex",
+        "metric": "2/2 timeouts",
+        "message": "Insane (hex) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair pointer-driven bot (average profile: 240ms base scan time, 8% miscalculation rate).",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Number Crush difficulty calibration report. A fair Playwright bot scans only visible hex tile numbers and drags chains using real pointer gestures."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot hex clearing at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot hex clearing at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "hex",
+            "seed": "cal-01",
+            "params": {
+              "cols": 6,
+              "rows": 6,
+              "valMin": 1,
+              "valMax": 5,
+              "target": 6,
+              "minSelection": 2,
+              "maxSelection": 5,
+              "straightLine": false,
+              "comboWindowMs": 5700
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot hex clearing at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot hex clearing at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "hex",
+            "seed": "cal-01",
+            "params": {
+              "cols": 8,
+              "rows": 9,
+              "valMin": 1,
+              "valMax": 9,
+              "target": 10,
+              "minSelection": 2,
+              "maxSelection": 4,
+              "straightLine": false,
+              "comboWindowMs": 2600
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot hex clearing at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live fair-bot hex clearing at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01",
+            "difficultyId": "insane",
+            "levelOrMode": "hex",
+            "seed": "cal-01",
+            "params": {
+              "cols": 9,
+              "rows": 10,
+              "valMin": -3,
+              "valMax": 9,
+              "target": 16,
+              "minSelection": 3,
+              "maxSelection": 5,
+              "straightLine": true,
+              "comboWindowMs": 1500
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, small positive numbers summing to 6 on a compact 6 by 6 grid let an average player chain clears rapidly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01",
+            "difficultyId": "grade-3",
+            "levelOrMode": "hex",
+            "seed": "showcase-01",
+            "params": {
+              "cols": 6,
+              "rows": 6,
+              "valMin": 1,
+              "valMax": 5,
+              "target": 6,
+              "minSelection": 2,
+              "maxSelection": 5,
+              "straightLine": false,
+              "comboWindowMs": 5700
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, an 8 by 9 hex board summing to 10 with a 2.6 second combo window balances pace and mental arithmetic."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01",
+            "difficultyId": "grade-10",
+            "levelOrMode": "hex",
+            "seed": "showcase-01",
+            "params": {
+              "cols": 8,
+              "rows": 9,
+              "valMin": 1,
+              "valMax": 9,
+              "target": 10,
+              "minSelection": 2,
+              "maxSelection": 4,
+              "straightLine": false,
+              "comboWindowMs": 2600
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, negative numbers, a target sum of 16, straight-line constraints, and hidden running totals demand deliberate scanning."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01",
+            "difficultyId": "insane",
+            "levelOrMode": "hex",
+            "seed": "showcase-01",
+            "params": {
+              "cols": 9,
+              "rows": 10,
+              "valMin": -3,
+              "valMax": 9,
+              "target": 16,
+              "minSelection": 3,
+              "maxSelection": 5,
+              "straightLine": true,
+              "comboWindowMs": 1500
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}

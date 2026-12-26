@@ -54,6 +54,7 @@ const helpCloseBtn = document.getElementById('btn-help-close');
 const helpOkBtn = document.getElementById('btn-help-ok');
 
 let game = null;
+let gameStartedAt = 0;
 let isClassicMode = false;
 let activeDifficulty = getDifficultyConfig(DEFAULT_DIFFICULTY);
 let lastFocusBeforeModal = null;
@@ -564,8 +565,11 @@ function startGame() {
   if (pauseBtn) pauseBtn.hidden = false;
   if (newBoardBtn) newBoardBtn.hidden = false;
   const config = readConfig();
+  const urlSeed = new URLSearchParams(window.location.search).get('seed');
+  gameStartedAt = Date.now();
   game = new Game(canvas, {
     ...config,
+    ...(urlSeed ? { rng: createSeededRng(urlSeed) } : {}),
     audio,
     onScoreChange: (newScore) => {
       const best = recordScore(isClassicMode, newScore);
@@ -877,3 +881,92 @@ if (shouldAutostart) {
 } else if (!bootParams.has('room')) {
   startBtn?.focus();
 }
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'number-crush',
+  getConfig() {
+    const state = readFormState();
+    const diffId = activeDifficulty.id || difficultySync.get();
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (state.classic) params.set('classic', '1');
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: state.classic ? 'classic' : 'hex',
+      seed: seed || undefined,
+      params: {
+        cols: state.cols,
+        rows: state.rows,
+        valMin: state.valMin,
+        valMax: state.valMax,
+        target: state.target,
+        minSelection: state.minSelection,
+        maxSelection: state.maxSelection,
+        straightLine: state.straightLine,
+        comboWindowMs: activeDifficulty.comboWindowMs,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (!isPlaying()) return 'title';
+    if (game.isPaused()) return 'paused';
+    return 'playing';
+  },
+  getMetrics() {
+    const clears = game?._clears ?? 0;
+    return {
+      score: game?.score?.score ?? 0,
+      elapsedMs: gameStartedAt > 0 ? Math.max(0, Date.now() - gameStartedAt) : 0,
+      moves: clears,
+      progress: Math.min(1, clears / 12),
+      mistakes: 0,
+      custom: {
+        clears,
+        combo: game?._combo ?? 0,
+        maxCombo: game?._maxCombo ?? 0,
+      },
+    };
+  },
+  getVisibleState() {
+    if (!game || !game.board || !game.board.grid || !canvas) {
+      return { ready: false, animating: false, cells: [] };
+    }
+    const grid = game.board.grid;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width > 0 ? rect.width / canvas.width : 1;
+    const scaleY = canvas.height > 0 ? rect.height / canvas.height : 1;
+    const state = readFormState();
+    const cells = grid.allCells().map((coord) => {
+      const p = grid.toPixel(coord);
+      const tile = game.board.getTile(coord);
+      return {
+        q: coord.q,
+        r: coord.r,
+        value: tile ? tile.value : null,
+        locked: tile?.special === 'stone',
+        x: Math.round(rect.left + p.x * scaleX),
+        y: Math.round(rect.top + p.y * scaleY),
+        neighbors: grid.neighbors(coord).map((n) => ({ q: n.q, r: n.r })),
+      };
+    });
+    return {
+      ready: true,
+      animating: Boolean(game._animating),
+      topology: game.topology,
+      rule: {
+        id: state.rule,
+        target: state.target,
+        minSelection: game.selection.minLength,
+        maxSelection: game.selection.maxLength,
+        straightLine: Boolean(game.selection.straightLine),
+      },
+      cells,
+    };
+  },
+});
